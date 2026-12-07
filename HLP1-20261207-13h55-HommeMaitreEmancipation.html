@@ -595,3 +595,332 @@ function saveChat(){
   });
   if(!n){alert('Aucune question posée pour le moment.');return;}
   var blob=new Blob([lines.join('\n')],{type:'text/plain'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=dlBase()+'-QuestionsReponses.txt';
+  document.body.appendChild(a);a.click();a.remove();
+}
+/* Convertit le markdown des réponses en texte brut pour les exports texte */
+function mdPlain(t){
+  return String(t).replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1 ($2)').replace(/\*\*/g,'').replace(/^\s*#+\s*/gm,'').replace(/^\s*[-*]\s+/gm,'- ').replace(/^\s*•\s+/gm,'- ');
+}
+/* Enregistre tout le résultat du QCM (réponses, explications) + toutes les questions posées et leurs réponses */
+function saveResult(){
+  var n=QUIZ.questions.length;
+  var lines=[QUIZ.title+(QUIZ.sub?' — '+QUIZ.sub:''),'Résultat du QCM : '+st.score+' / '+n+' ('+Math.round(100*st.score/Math.max(1,n))+'%)',''];
+  QUIZ.questions.forEach(function(q,k){
+    var a=st.ans[k]||{ok:false,given:null};
+    var g=Array.isArray(a.given)?a.given.filter(Boolean).join(' ; '):(a.given||'—');
+    lines.push('——— Question '+(k+1)+' : '+q.name+' ———');
+    lines.push('Réponse donnée : '+g);
+    lines.push(a.ok?'Résultat : réussie ✔':'Résultat : manquée ✖');
+    var exp='',corr='';
+    if(q.type==='single'||q.type==='multi'){
+      corr=q.options.filter(function(o){return o.correct;}).map(function(o){return o.text;}).join(' ; ');
+      exp=q.options.filter(function(o){return o.correct&&o.feedback;}).map(function(o){return o.feedback;}).join('\n\n');
+    }else if(q.type==='short'){
+      corr=q.answers.join(' ; ');
+      exp=q.feedback||'';
+    }else if(q.type==='matching'){
+      corr=q.pairs.map(function(p){return p.q+' → '+p.a;}).join(' ; ');
+    }else{
+      corr=q.segs.map(function(s){return s.t!==undefined?s.t:(s.blank?s.blank[0]:'');}).join('');
+    }
+    lines.push('Réponse attendue : '+corr);
+    if(exp)lines.push('Explication : '+mdPlain(exp));
+    lines.push('');
+  });
+  if(QUIZ.questions.some(function(qq,k){return loadChat(k).length;})){
+    lines.push('====================','Questions posées et réponses obtenues','');
+    QUIZ.questions.forEach(function(q,k){
+      var c=loadChat(k);
+      if(!c.length)return;
+      lines.push('——— Question '+(k+1)+' du QCM : '+q.name+' ———');
+      c.forEach(function(x){
+        lines.push('Question posée : '+x.q);
+        lines.push('Réponse :');
+        lines.push(mdPlain(x.a));
+        if(x.urls&&x.urls.length)lines.push('Pages consultées : '+x.urls.join(' , '));
+        lines.push('');
+      });
+    });
+  }
+  var blob=new Blob([lines.join('\n')],{type:'text/plain'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=dlBase()+'-Resultat.txt';
+  document.body.appendChild(a);a.click();a.remove();
+}
+function aiGo(e,k){
+  if(!e||e.key!=='Enter')return;
+  if(e.preventDefault)e.preventDefault();
+  aiAsk(k);
+}
+function aiContext(k){
+  var q=QUIZ.questions[k];
+  var ctx='Question du QCM : '+q.name+'\n';
+  if(q.options)ctx+='Explication du cours : '+q.options.filter(function(o){return o.correct;}).map(function(o){return o.feedback||o.text;}).join('\n');
+  if(q.answers)ctx+='Réponses acceptées : '+q.answers.join(' ; ')+'\nExplication du cours : '+(q.feedback||'');
+  if(q.pairs)ctx+='Associations correctes : '+q.pairs.map(function(p){return p.q+' → '+p.a;}).join(' ; ');
+  if(q.segs)ctx+='Texte à trous corrigé : '+q.segs.map(function(s){return s.t!==undefined?s.t:'['+s.blank[0]+']';}).join('');
+  return ctx;
+}
+/* ---- Recherche internet de sources académiques pour les questions des élèves ---- */
+/* Sites et sources exclusivement français */
+function isFrUrl(u){
+  u=String(u||'');
+  return /^https?:\/\/[^\/]*\.fr(\/|$)/i.test(u)||/fr\.wikipedia\.org|cairn\.info|cairn\.fr|openedition\.org|revues\.org|philomag\.com|hal\.science|erudit\.org|classiques\.uqac\.ca|le-philosophe\.|la-philosophie\.fr|noes\.|persee\.fr|universalis\.fr|lemonde\.fr|lemonde\.com/i.test(u);
+}
+function aiSearch(q){
+  var terms=(q+' '+QUIZ.title).replace(/[«»"]/g,'').slice(0,200);
+  function wiki(){
+    return fetch('https://fr.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(terms)+'&srlimit=2&format=json&origin=*')
+      .then(function(r){return r.json();})
+      .then(function(j){
+        var hits=(j&&j.query&&j.query.search)||[];
+        return hits.map(function(h){return '« '+h.title+' » (Wikipedia : https://fr.wikipedia.org/wiki/'+encodeURIComponent(h.title)+')';}).join('\n');
+      }).catch(function(){return '';});
+  }
+  function openalex(){
+    return fetch('https://api.openalex.org/works?search='+encodeURIComponent(terms)+'&per-page=5&language=fre&mailto=prof.c2phi.fr@gmail.com')
+      .then(function(r){return r.json();})
+      .then(function(j){
+        var hits=(j&&j.results)||[];
+        return hits.filter(function(w){return w.title;}).map(function(w){
+          var url=w.doi?w.doi:(w.id||'');
+          var auth=w.authorships&&w.authorships[0]&&w.authorships[0].author&&w.authorships[0].author.display_name;
+          return '« '+w.title+' »'+(w.publication_year?(' ('+w.publication_year+')'):'')+(auth?(' — '+auth):'')+' (source académique : '+url+')';
+        }).join('\n');
+      }).catch(function(){return '';});
+  }
+  function ddg(){
+    return fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(terms)+'&kl=fr-fr&format=json&no_html=1&skip_disambig=1')
+      .then(function(r){return r.json();})
+      .then(function(j){
+        var out=[];
+        var topics=(j&&(j.RelatedTopics||[]))||[];
+        topics.forEach(function(t){
+          var u=t.FirstURL||(t.topics&&t.topics[0]&&t.topics[0].FirstURL);
+          var x=t.Text||(t.topics&&t.topics[0]&&t.topics[0].Text);
+          if(u&&x&&/https?:/.test(u)&&isFrUrl(u))out.push('« '+String(x).split(' - ')[0].slice(0,90)+' » ('+u+')');
+        });
+        return out.slice(0,3).join('\n');
+      }).catch(function(){return '';});
+  }
+  return Promise.all([openalex(),wiki(),ddg()]).then(function(r){
+    var lines=(r[0]+'\n'+r[1]+'\n'+r[2]).split('\n');
+    /* OpenAlex : ne conserver que les œuvres en français dont le lien est un site français ou un DOI */
+    lines=lines.filter(function(l){return l&&(/doi\.org|source académique/.test(l)?(/doi\.org/.test(l)||isFrUrl(l)):isFrUrl(l)||/Wikipedia : https:\/\/fr\.wikipedia\.org/.test(l));});
+    return lines.slice(0,7).join('\n');
+  }).catch(function(){return '';});
+}
+function aiSourcesLinks(sources){
+  var urls=String(sources||'').match(/https?:\/\/[^\s)»]+/g)||[];
+  var seen={},out=[];
+  urls.forEach(function(u){if(!seen[u]){seen[u]=1;out.push(u);}});
+  return out.slice(0,7).map(function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>';}).join('<br>');
+}
+function chatUrls(sources){
+  var urls=String(sources||'').match(/https?:\/\/[^\s)»]+/g)||[];
+  var seen={},out=[];
+  urls.forEach(function(u){if(!seen[u]){seen[u]=1;out.push(u);}});
+  return out.slice(0,7);
+}
+function aiAsk(k){
+  if(st.ai>=AI_MAX){document.getElementById('aibox'+k).innerHTML=aiChatHtml(k)+'<div class="fb no">Limite de '+AI_MAX+' questions par session atteinte.</div>';return;}
+  var q=document.getElementById('aiq'+k).value.trim();
+  if(!q)return;
+  var b=document.getElementById('aibox'+k);
+  if(quotaLeft()<=0){b.innerHTML=aiChatHtml(k)+'<div class="fb no">Limite quotidienne d\'utilisation atteinte pour ce QCM.</div>';return;}
+  b.innerHTML=aiChatHtml(k)+'<div class="fb ok" id="aistat'+k+'">🔎 Recherche de sources…</div>';
+  st.ai++;
+  aiSearch(q).then(function(sources){
+    var el=document.getElementById('aistat'+k); if(el)el.innerHTML='⏳ Recherche d\'une réponse…';
+    var sys='Tu es un professeur de philosophie au lycée. Réponds en français, en 120 mots maximum, de façon claire et pédagogique. Fonde-toi d\'abord sur l\'explication de la séance fournie ; tu peux la compléter avec les sources trouvées sur internet ci-dessous : sources académiques (articles, DOI) et sites sérieux sur le sujet (encyclopédies, universités, ressources de référence). Si tu t\'appuies sur une source, cite-la explicitement entre parenthèses (auteur ou site, titre) et donne le lien exact de la page consultée. Markdown simple autorisé (**gras**, listes, [libellé](https://lien)).';
+    var usr=aiContext(k)+'\n\nSources trouvées sur internet :\n'+(sources||'(aucune source trouvée)')+'\n\nQuestion de l\'élève : '+q;
+    aiCall(sys,usr,300,0.3,function(txt){
+      if(txt){
+        var a=loadChat(k);
+        a.push({q:q,a:txt,urls:chatUrls(sources)});
+        lsSet('chat_'+qid()+'_'+k,JSON.stringify(a));
+        b.innerHTML=aiChatHtml(k)+aiInput(k);
+      }
+      else{b.innerHTML=aiChatHtml(k)+'<div class="fb no">Impossible de répondre pour le moment (connexion). Reformulez ou réessayez plus tard.</div>'+aiInput(k);}
+    });
+  });
+}
+
+/* ---- Cheat code : 3 clics rapides sur Valider -> mode édition ---- */
+function openEditor(){
+  var p=document.getElementById('editpanel');
+  var h='<h2>Mode édition du QCM</h2>';
+  h+=quotaPanelHtml();
+  h+='<span class="lbl">Titre</span><input type="text" id="etitle" value="'+esc(QUIZ.title)+'">';
+  h+='<span class="lbl">Sous-titre (classe et date)</span><input type="text" id="esub" value="'+esc(QUIZ.sub||document.getElementById('qsub').textContent)+'">';
+  QUIZ.questions.forEach(function(q,k){
+    h+='<div class="eq"><button class="mini danger" onclick="delQ('+k+')">Supprimer cette question</button>';
+    h+='<span class="lbl">Intitulé / texte de la question</span><textarea rows="3" id="eq'+k+'">'+esc(q.type==='cloze'?q.segs.map(clozeRaw).join(''):q.name)+'</textarea>';
+    h+='<span class="lbl">Type : '+(q.type==='single'?'choix unique':q.type==='multi'?'choix multiple':q.type==='short'?'réponse courte':q.type==='matching'?'association':'texte à trous')+'</span>';
+    if(q.type==='single'||q.type==='multi'){
+      q.options.forEach(function(o,j){
+        h+='<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px">';
+        h+='<span class="lbl">Option '+(j+1)+'</span>';
+        h+='<input type="text" id="eo'+k+'_'+j+'" value="'+esc(o.text)+'">';
+        h+='<label><input type="'+(q.type==='single'?'radio':'checkbox')+'" id="ec'+k+'_'+j+'" '+(o.correct?'checked':'')+' onchange="singleFix('+k+','+j+')"> Bonne réponse</label> ';
+        h+='<span class="lbl">Explication (feedback)</span><textarea rows="2" id="ef'+k+'_'+j+'">'+esc(o.feedback)+'</textarea>';
+        h+='<button class="mini" onclick="delOpt('+k+','+j+')">Retirer cette option</button></div>';
+      });
+      h+='<button class="mini" onclick="addOpt('+k+')">Ajouter une option</button>';
+    }else if(q.type==='short'){
+      h+='<span class="lbl">Réponses acceptées (séparées par des points-virgules)</span><input type="text" id="ea'+k+'" value="'+esc(q.answers.join(' ; '))+'">';
+      h+='<span class="lbl">Explication</span><textarea rows="3" id="ef'+k+'">'+esc(q.feedback)+'</textarea>';
+    }else if(q.type==='matching'){
+      q.pairs.forEach(function(pr,j){
+        h+='<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px"><input type="text" id="epq'+k+'_'+j+'" value="'+esc(pr.q)+'"> <input type="text" id="epa'+k+'_'+j+'" value="'+esc(pr.a)+'"> <button class="mini" onclick="delPair('+k+','+j+')">Retirer</button></div>';
+      });
+      h+='<button class="mini" onclick="addPair('+k+')">Ajouter une paire</button>';
+    }else{
+      h+='<span class="lbl">Texte à trous (syntaxe {1:SHORTANSWER:=réponse~~variante})</span><textarea rows="4" id="eq'+k+'">'+esc(q.segs.map(clozeRaw).join(''))+'</textarea>';
+    }
+    h+='</div>';
+  });
+  h+='<button class="ghost" onclick="addQ()">Ajouter une question (choix unique)</button><br>';
+  h+='<div class="eq"><span class="lbl">Page d\'aide (affichée par le bouton « ? »)</span><textarea rows="8" id="ehelp">'+esc(HELP)+'</textarea></div>';
+  h+='<button onclick="applyEdit()">Appliquer les modifications</button> ';
+  h+='<button class="ghost" onclick="downloadJson()">Télécharger le QCM (JSON)</button> ';
+  h+='<button class="ghost" onclick="downloadHtml()">Télécharger le QCM (HTML)</button> ';
+  h+='<button class="danger" onclick="document.getElementById(\'editor\').classList.add(\'hidden\')">Fermer sans appliquer</button>';
+  h+=quotaPanelHtml();
+  p.innerHTML=h;
+  document.getElementById('editor').classList.remove('hidden');
+}
+/* Panneau d'information sur la limite d'utilisation (affiché en tête et en pied du mode édition) */
+function quotaPanelHtml(){
+  var used=AI_DAILY_MAX-quotaLeft();
+  var left=Math.max(0,AI_DAILY_MAX-used);
+  var pct=Math.min(100,Math.round(100*used/AI_DAILY_MAX));
+  var h='<div class="eq" style="border:1px solid var(--line);padding:10px;margin:10px 0">';
+  h+='<strong>Limite d\'utilisation — données prises en compte</strong>';
+  h+='<p style="margin:6px 0">QCM : '+esc(QUIZ.title)+' (identifiant : '+qid()+')<br>';
+  h+='Jour : '+dayKey()+' — Identifiant de l\'appareil : '+esc(devId())+' — Adresse IP : '+esc(AI_IP)+'<br>';
+  h+='Clé de comptage : '+esc(quotaKey())+'</p>';
+  h+='<p style="margin:6px 0">Plafond : '+AI_DAILY_MAX+' utilisations par jour / appareil / IP / QCM — ';
+  h+='<strong>Niveau atteint : '+used+' / '+AI_DAILY_MAX+' ('+pct+'%)</strong> — Restant au total : <strong>'+left+'</strong></p>';
+  h+='<div style="background:var(--line);height:8px;border-radius:4px;overflow:hidden"><div style="background:var(--accent,#4a7);height:8px;width:'+pct+'%"></div></div>';
+  h+='<p style="margin:6px 0">Limite de session : '+AI_MAX+' questions — posées dans cette session : '+st.ai+'</p>';
+  h+='</div>';
+  return h;
+}
+function clozeRaw(seg){
+  return seg.t!==undefined?seg.t:'{1:SHORTANSWER:='+seg.blank.join('~~')+'}';
+}
+function singleFix(k,j){
+  if(QUIZ.questions[k].type!=='single')return;
+  QUIZ.questions[k].options.forEach(function(o,x){if(x!==j)document.getElementById('ec'+k+'_'+x).checked=false;});
+}
+function delQ(k){if(confirm('Supprimer cette question ?')){QUIZ.questions.splice(k,1);openEditor();}}
+function delOpt(k,j){QUIZ.questions[k].options.splice(j,1);openEditor();}
+function addOpt(k){QUIZ.questions[k].options.push({text:'Nouvelle option',correct:false,feedback:''});openEditor();}
+function delPair(k,j){QUIZ.questions[k].pairs.splice(j,1);openEditor();}
+function addPair(k){QUIZ.questions[k].pairs.push({q:'Élément',a:'Associé'});openEditor();}
+function addQ(){QUIZ.questions.push({type:'single',name:'Nouvelle question',options:[{text:'Bonne réponse',correct:true,feedback:''},{text:'Mauvaise réponse 1',correct:false,feedback:''},{text:'Mauvaise réponse 2',correct:false,feedback:''},{text:'Mauvaise réponse 3',correct:false,feedback:''}]});openEditor();}
+
+function applyEdit(){
+  QUIZ.title=document.getElementById('etitle').value||QUIZ.title;
+  var nh=document.getElementById('ehelp');
+  if(nh){HELP=nh.value;lsSet('qcm_help_'+qid(),HELP);}
+  document.getElementById('qtitle').textContent=QUIZ.title;
+  document.title=QUIZ.title;
+  QUIZ.sub=document.getElementById('esub').value||'';
+  document.getElementById('qsub').textContent=QUIZ.sub;
+  QUIZ.questions.forEach(function(q,k){
+    if(q.type==='single'||q.type==='multi'){
+      q.name=document.getElementById('eq'+k).value;
+      q.options.forEach(function(o,j){
+        o.text=document.getElementById('eo'+k+'_'+j).value;
+        o.correct=!!document.getElementById('ec'+k+'_'+j).checked;
+        o.feedback=document.getElementById('ef'+k+'_'+j).value;
+      });
+    }else if(q.type==='short'){
+      q.name=document.getElementById('eq'+k).value;
+      q.answers=document.getElementById('ea'+k).value.split(';').map(function(s){return s.trim();}).filter(Boolean);
+      q.feedback=document.getElementById('ef'+k).value;
+    }else if(q.type==='matching'){
+      q.name=document.getElementById('eq'+k).value;
+      q.pairs.forEach(function(p,j){
+        p.q=document.getElementById('epq'+k+'_'+j).value;
+        p.a=document.getElementById('epa'+k+'_'+j).value;
+      });
+    }else{
+      var raw=document.getElementById('eq'+k).value;
+      var segs=[],i=0,re=/\{1:(?:SHORTANSWER|MULTICHOICE|NUMERICAL):([^}]*)\}/g,m;
+      while((m=re.exec(raw))!==null){
+        if(m.index>i)segs.push({t:raw.slice(i,m.index)});
+        segs.push({blank:m[1].split(/~~|~/).map(function(a){return a.replace(/^=/,'').trim();})});
+        i=re.lastIndex;
+      }
+      if(i<raw.length)segs.push({t:raw.slice(i)});
+      q.segs=segs;
+    }
+  });
+  document.getElementById('editor').classList.add('hidden');
+  st.i=Math.min(st.i,QUIZ.questions.length-1);st.score=0;st.clicks=[];render();
+}
+/* Nom de fichier des téléchargements : ClasseMoisJour-Notion (ex. TG51116-ImperatifCategorique.html).
+   Classe extraite du sous-titre ou du titre ; mois et jour extraits de la date de la séance
+   dans le sous-titre (sinon date du jour) ; notion = dernière partie du titre, sans accents,
+   sans petits mots (l', le, de, …), chaque mot commençant par une majuscule. */
+function dlBase(){
+  var t=QUIZ.title||'qcm',sub=QUIZ.sub||'';
+  var m=sub.match(/([A-Z]{2,4}\d(?:\/[A-Z]{2,4}\d)*)/)||t.match(/([A-Z]{2,4}\d)/);
+  var cls=m?m[1].replace(/[^A-Za-z0-9]/g,''):'';
+  var mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var dm=sub.toLowerCase().match(/(\d{1,2})(?:er)?\s+([a-zéû]+)/);
+  var mo=dm?mois.indexOf(dm[2]):-1,mmdd;
+  if(dm&&mo>=0){mmdd=('0'+(mo+1)).slice(-2)+('0'+parseInt(dm[1],10)).slice(-2);}
+  else{var d=new Date();mmdd=('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);}
+  var notion=t.split(/ : | - | — /).pop().trim();
+  var stop={l:1,d:1,n:1,s:1,j:1,le:1,la:1,les:1,de:1,du:1,des:1,un:1,une:1,a:1,au:1,aux:1,et:1,en:1,y:1,ce:1,cet:1,cette:1,que:1,qui:1,est:1,il:1,elle:1,on:1,comme:1,autre:1,autres:1};
+  var slug=notion.replace(/[\u0027\u2019]/g,' ');
+  try{slug=slug.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){}
+  slug=slug.split(/[^A-Za-z0-9]+/).filter(function(w){return w&&!stop[w.toLowerCase()];}).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join('');
+  if(!slug)slug=t.replace(/[^A-Za-z0-9]/g,'')||'qcm';
+  return (cls?cls:'')+mmdd+'-'+slug;
+}
+function downloadJson(){
+  var blob=new Blob([JSON.stringify(QUIZ,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=dlBase()+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+}
+/* Enregistre la page HTML complète avec le QCM modifié :
+   exige que la déclaration « var QUIZ = {...}; » occupe une ligne unique. */
+function downloadHtml(){
+  applyEdit();
+  var sc=document.getElementsByTagName('script'),si=-1;
+  for(var i=0;i<sc.length;i++){if(sc[i].textContent.indexOf('var QUIZ = ')>=0){si=i;break;}}
+  if(si<0){alert('Enregistrement impossible : script du QCM introuvable.');return;}
+  var lines=sc[si].textContent.split('\n'),done=false;
+  for(var L=0;L<lines.length;L++){
+    if(lines[L].indexOf('var QUIZ = ')===0){lines[L]='var QUIZ = '+JSON.stringify(QUIZ)+';';done=true;break;}
+  }
+  if(!done){alert('Enregistrement impossible : la déclaration du QCM doit rester sur une ligne unique.');return;}
+  for(var L2=0;L2<lines.length;L2++){
+    if(lines[L2].indexOf('var HELP_DEF = ')===0){lines[L2]='var HELP_DEF = '+JSON.stringify(HELP)+';';break;}
+  }
+  var clone=document.documentElement.cloneNode(true);
+  clone.getElementsByTagName('script')[si].textContent=lines.join('\n');
+  var c=clone.querySelector('#quizcard'); if(c)c.innerHTML='';
+  var ed=clone.querySelector('#editor'); if(ed){ed.classList.add('hidden');var ep=clone.querySelector('#editpanel');if(ep)ep.innerHTML='';}
+  var blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=dlBase()+'.html';
+  document.body.appendChild(a);a.click();a.remove();
+}
+(function(){try{
+  document.getElementById('qtitle').textContent=QUIZ.title;
+  document.title=QUIZ.title;
+  document.getElementById('qsub').textContent=QUIZ.sub||'';
+}catch(e){}})();
+render();
+</script>
+</body>
+</html>
