@@ -8,14 +8,17 @@
 body{margin:0;background:#fff;color:#202020;font:16px/1.65 Georgia,"Times New Roman",serif}
 main{max-width:38em;margin:1.4em auto;padding:0 1.3em 4em}
 .view{display:none}.view.active{display:block}
-a{color:#0645ad}a:visited{color:#0b0080}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;cursor:default}
+a:visited{color:inherit}
+a:hover,a.revealed{color:#0645ad;text-decoration:underline;cursor:pointer}
 p{margin:.2em 0}
 .nav{margin-top:2.6em}.sous{font-style:italic;color:#444}
 label.opt{display:block;cursor:pointer;padding:1px 0}
 label.opt.sel{background:#eef}
 input[type=text]{border:1px solid #999;border-radius:0;padding:3px 6px;font:inherit;width:100%;background:#fff}
 select.pairsel{font:inherit;border:1px solid #999;border-radius:0;background:#fff}
-button{background:none;border:none;padding:0;margin:0;color:#0645ad;text-decoration:underline;cursor:pointer;font:inherit}
+button{background:none;border:none;padding:0;margin:0;color:inherit;text-decoration:none;cursor:default;font:inherit;-webkit-tap-highlight-color:transparent}
+button:hover{color:#0645ad;text-decoration:underline;cursor:pointer}
 .qtags{font-size:.85em;color:#666}
 .rq{margin:.1em 0 .1em 1.2em}
 </style>
@@ -239,6 +242,18 @@ function route(){var h=location.hash||"#accueil";
  if(h==="#qcm"){CUR=LECONS[0];activate("qcm");qInit();return;}
  if(h==="#sommaire"){CUR=LECONS[0];activate("lecon");renderLecon(LECONS[0],null);return;}
  activate("accueil");}
+function nav(a){var href=a.getAttribute("href")||"";
+ if(href.indexOf("#")===0){location.hash=href;}
+ else if(href.indexOf("http")===0){window.open(href,"_blank","noopener");}
+ else{location.href=href;}}
+var pd=null;var tUntil=0;
+document.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;var a=e.target.closest?e.target.closest("a"):null;if(!a)return;pd={a:a,t:Date.now()};});
+document.addEventListener("pointerup",function(e){if(e.pointerType==="mouse")return;if(!pd)return;var a=pd.a;var dt=Date.now()-pd.t;pd=null;tUntil=Date.now()+700;
+ if(!a.isConnected)return;
+ if(dt>=520){e.preventDefault();nav(a);}
+ else{e.preventDefault();if(a.classList.contains("revealed")){nav(a);}else{a.classList.add("revealed");}}});
+document.addEventListener("pointercancel",function(){pd=null;});
+document.addEventListener("click",function(e){if(Date.now()<tUntil){e.preventDefault();e.stopPropagation();}},true);
 renderAccueil();
 window.addEventListener("hashchange",route);
 route();
