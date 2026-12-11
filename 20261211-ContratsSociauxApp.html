@@ -115,7 +115,7 @@ function renderAccueil(){var d=$("leclist");d.innerHTML="";
   var r=document.createElement("div");r.className="rowbtns";
   function bt(t,ghost,hash){var b=document.createElement("button");if(ghost)b.className="ghost";b.textContent=t;b.onclick=function(){location.hash=hash;};return b;}
   r.appendChild(bt(TXT.menuSommaire,false,"#lecon/"+Lx.id));
-  r.appendChild(bt(TXT.lireCours,false,"cours"===""?"":"#cours/"+Lx.id+"/an-titre"));
+  r.appendChild(bt(TXT.lireCours,false,"#cours/"+Lx.id+"/an-titre"));
   r.appendChild(bt(TXT.faireQcm,true,"#qcm/"+Lx.id));
   c.appendChild(r);d.appendChild(c);});}
 function renderSommaire(Lx){$("s-titre").textContent=Lx.titre;$("s-soustitre").textContent=Lx.sousTitre;
@@ -276,7 +276,7 @@ function route(){var h=location.hash||"#accueil";
  var m=h.match(new RegExp("^#lecon/([a-z0-9-]+)$"));
  if(m){var L0=leconById(m[1]);if(L0){CUR=L0;activate("sommaire");renderSommaire(L0);}else{activate("accueil");}return;}
  m=h.match(new RegExp("^#cours/([a-z0-9-]+)/([a-zA-Z0-9-]+)$"));
- if(m){var L1=leconById(m[1]);var anc=m[2];if(!L1){L1=LECONS[0];}else{anc=m[2];}
+ if(m){var L1=leconById(m[1])||LECONS[0];var anc=m[2];
   if(L1){CUR=L1;activate("cours");renderCours(L1);var e=document.getElementById(anc);if(e){setTimeout(function(){e.scrollIntoView();},50);}}return;}
  m=h.match(new RegExp("^#cours/([a-zA-Z0-9-]+)$"));
  if(m){CUR=LECONS[0];activate("cours");renderCours(CUR);var e2=document.getElementById(m[1]);if(e2){setTimeout(function(){e2.scrollIntoView();},50);}return;}
