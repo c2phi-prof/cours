@@ -182,7 +182,7 @@ function qCheck(){
   if(q.type==="single"){ok=q.options[given[0]].correct;}
   else{var corr=q.options.map(function(o,j){return o.correct?j:-1;}).filter(function(j){return j>=0;});
    ok=corr.length===given.length&&corr.every(function(j){return given.indexOf(j)>=0;});}}
- }else if(q.type==="short"){var v=$("shortin").value;given=v;ok=q.answers.some(function(a){return qNorm(a)===qNorm(v);});}
+ else if(q.type==="short"){var v=$("shortin").value;given=v;ok=q.answers.some(function(a){return qNorm(a)===qNorm(v);});}
  else if(q.type==="matching"){given=[];var sels=$("qcard").querySelectorAll("select.pairsel");
   for(var z=0;z<sels.length;z++)given.push(sels[z].value);
   ok=q.pairs.every(function(p,k){return given[k]===p.a;});}
