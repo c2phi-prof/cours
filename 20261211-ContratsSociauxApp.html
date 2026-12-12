@@ -5,29 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Philosophie : leçons et QCM</title>
 <style>
-body{margin:0;background:#fff;color:#202020;font:16px/1.65 Georgia,"Times New Roman",serif}
-main{max-width:38em;margin:1.4em auto;padding:0 1.3em 4em}
+body{margin:0;background:#fff;color:#333;font:16px/1.6 Arial,Helvetica,"Segoe UI",sans-serif}
+main{max-width:760px;margin:24px auto;padding:22px 26px;background:#fafafa;border:1px solid #c9c9c9;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
 .view{display:none}.view.active{display:block}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;cursor:default}
 a:visited{color:inherit}
-a:hover,a.revealed{color:#0645ad;text-decoration:underline;cursor:pointer}
-p{margin:.2em 0}
-.nav{margin-top:2.6em}.sous{font-style:italic;color:#444}
-label.opt{display:block;cursor:pointer;padding:1px 0}
-label.opt.sel{background:#eef}
-input[type=text]{border:1px solid #999;border-radius:0;padding:3px 6px;font:inherit;width:100%;background:#fff}
-select.pairsel{font:inherit;border:1px solid #999;border-radius:0;background:#fff}
-button:hover{color:#0645ad;text-decoration:underline;cursor:pointer}
-.qtags{font-size:.85em;color:#666}
-.rq{margin:.1em 0 .1em 1.2em}
-@keyframes qblink{0%,100%{opacity:1;box-shadow:0 2px 4px rgba(0,0,0,.1)}50%{opacity:.45;box-shadow:0 0 2px rgba(0,0,0,.05)}}
+a:hover,a.revealed{color:#006400;text-decoration:underline;cursor:pointer}
+p{margin:.35em 0}
+.ptitle{font-size:1.45em;font-weight:bold;color:#006400;text-align:center;margin:.2em 0 .3em}
+.phead{font-weight:bold;color:#006400;margin-top:1em}
+.pverdict{font-weight:bold}
+.sous{font-style:italic;color:#333;opacity:.65;text-align:center;margin-bottom:14px}
+.psep{border-top:1px solid #c9c9c9;height:0;margin:1.2em 0}
+.nav{margin-top:2.4em;background:#f0f0f0;border:1px solid #c9c9c9;border-radius:8px;padding:10px 14px}
+label.opt{display:block;cursor:pointer;padding:10px 12px;margin:8px 0;border:1px solid #c9c9c9;border-radius:5px;background:#fff;line-height:1.4;transition:background .2s,border-color .2s}
+label.opt:hover{border-color:#4a9d4a}
+label.opt.sel{border-color:#006400;background:rgba(0,100,0,.1)}
+input[type=text]{border:1px solid #c9c9c9;border-radius:7px;padding:9px 11px;font:inherit;color:#333;width:100%;background:#fff}
+select.pairsel{font:inherit;border:1px solid #c9c9c9;border-radius:7px;padding:8px;background:#fff;color:#333;width:100%;max-width:24em}
+button{font:inherit;font-weight:bold;background:#006400;color:#fff;border:none;border-radius:6px;padding:10px 22px;cursor:pointer;margin-top:12px;transition:filter .2s,transform .15s}
+button:hover{filter:brightness(1.15)}
+button:active{transform:scale(.97)}
+@keyframes qblink{0%,100%{opacity:1}50%{opacity:.45}}
 #qval.blink{animation:qblink 1.1s ease-in-out infinite}
-.rappel{opacity:0;transition:opacity .7s ease-in}
+.rappel{opacity:0;transition:opacity .7s ease-in;margin-top:12px;padding:12px 14px;border:1px solid #2e7d32;border-radius:9px;background:rgba(46,125,50,.1);line-height:1.5;font-size:.95em}
 .rappel.on{opacity:1}
-
-button{background:linear-gradient(145deg,#0645ad,#0062cc);color:#fff;border:1px solid #003d7a;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.1)}
-button:hover{background:linear-gradient(145deg,#0062cc,#0645ad);box-shadow:0 4px 8px rgba(0,0,0,.2)}
-button:disabled{opacity:.5;cursor:default;background:linear-gradient(145deg,#ccc,#aaa);color:#333;border-color:#999}</style>
+.qtags{font-size:.75em;color:#006400;background:rgba(0,100,0,.1);border-radius:12px;padding:2px 9px}
+.rq{border:1px solid #c9c9c9;border-radius:10px;padding:14px;margin:14px 0;background:rgba(0,100,0,.03)}
+</style>
 </head>
 <body>
 <main>
@@ -88,7 +93,7 @@ function renderAccueil(){var d=$("accbody");d.innerHTML="";
   d.appendChild(a2);});
  d.appendChild(navP());}
 function renderLecon(Lx,anc){var d=$("leconbody");d.innerHTML="";
- var t=document.createElement("p");t.textContent=Lx.titre;d.appendChild(t);
+ var t=document.createElement("p");t.className="ptitle";t.textContent=Lx.titre;d.appendChild(t);
  var s=document.createElement("p");s.className="sous";s.textContent=Lx.sousTitre;d.appendChild(s);
  Lx.somm.forEach(function(ent){var pe=document.createElement("p");
   ent.forEach(function(seg){if(seg.a){pe.appendChild(mkA(seg.x,"#lecon/"+Lx.id+"/"+seg.a));}
@@ -96,10 +101,10 @@ function renderLecon(Lx,anc){var d=$("leconbody");d.innerHTML="";
    else if(seg.url){var au=mkA(seg.x,seg.url);au.target="_blank";au.rel="noopener";pe.appendChild(au);}
    else{pe.appendChild(document.createTextNode(seg.x));}});
   d.appendChild(pe);});
- var sep=document.createElement("p");sep.textContent="_______________";d.appendChild(sep);
+ var sep=document.createElement("p");sep.className="psep";d.appendChild(sep);
  Lx.cours.forEach(function(bk){
   if(bk.t==="linkqcm"){var pl=document.createElement("p");pl.appendChild(mkA(TXT.accesQcm,"#qcm/"+Lx.id));d.appendChild(pl);return;}
-  var pe2=document.createElement("p");if(bk.id)pe2.id=bk.id;
+  var pe2=document.createElement("p");if(bk.id)pe2.id=bk.id;if(bk.t==="h1"||bk.t==="h2"||bk.t==="h3")pe2.className="phead";
   var txt=linkify(esc(bk.x),Lx);
   if(bk.em){pe2.innerHTML="<em>"+txt+"</em>";}else{pe2.innerHTML=txt;}
   d.appendChild(pe2);});
@@ -108,7 +113,7 @@ function renderLecon(Lx,anc){var d=$("leconbody");d.innerHTML="";
 var qst={init:false,i:0,score:0,ans:{}};
 function qInit(){QZ=CUR.quiz;qst={init:true,i:0,score:0,ans:{}};qIntro();}
 function qIntro(){var c=$("qcard"),h="";
- h+='<p>'+TXT.qcmTitre+' — '+esc(CUR.titre)+'</p>';
+ h+='<p class="ptitle">'+TXT.qcmTitre+' — '+esc(CUR.titre)+'</p>';
  h+='<p>';
  (CUR.intro||[]).forEach(function(seg){
   if(seg.a){h+='<a href="#lecon/'+CUR.id+'/'+seg.a+'">'+esc(seg.x)+'</a>';}
@@ -159,7 +164,7 @@ function qCheck(){
  var last=(qst.i===QZ.questions.length-1);
  var fb=fbOf(q);
  var card=$("qcard");var btnrow=card.querySelector("p:last-child");
- var d=document.createElement("p");
+ var d=document.createElement("p");d.className="pverdict";
  d.innerHTML=(ok?TXT.acceptee:TXT.aRevoir)+" (score : "+qst.score+" / "+(qst.i+1)+")";
  card.insertBefore(d,btnrow);
  var bv=$("qval");bv.textContent=TXT.voirRep;bv.className="blink";bv.onclick=function(){
