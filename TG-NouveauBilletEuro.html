@@ -1,158 +1,2522 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Le Vote du Billet : Des Modèles en Compétition à la Révélation</title>
-  <style>
-    :root {
-      --bg: #f8f9fa;
-      --surface: #ffffff;
-      --text: #1a1d20;
-      --muted: #5c6470;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --border: #e2e8f0;
-      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-      --pro: #15803d;
-      --pro-soft: #f0fdf4;
-      --con: #b91c1c;
-      --con-soft: #fef2f2;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leçon — La nature ou les grands hommes pour représenter l'humanité ?</title>
+<style>
+  :root{
+    --ink:#14181f; --paper:#faf9f6; --gold:#c9a227; --eublue:#003399;
+    --muted:#6b7280; --ok:#1e7a45; --lock:#9aa2b2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.75}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  h2.seq-title{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  h3{font-size:1.45rem;margin-bottom:18px}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  /* HERO (identité du blog) */
+  header.hero{
+    background:linear-gradient(160deg,#0b1c3d 0%,#123c7a 55%,#1d5c8f 100%);
+    color:#fff;padding:60px 0 48px;text-align:center;position:relative;overflow:hidden;
+  }
+  header.hero .stars{position:absolute;inset:0;opacity:.25;background:
+    radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,transparent 51%),
+    radial-gradient(2px 2px at 78% 14%,#ffd873 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 32%,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 33% 78%,#ffe9a8 50%,transparent 51%),
+    radial-gradient(2px 2px at 44% 10%,#fff 50%,transparent 51%);}
+  .hero .kicker{font-family:system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:#ffd873;position:relative}
+  .hero h1{font-size:clamp(1.6rem,4.6vw,2.8rem);font-weight:700;margin:16px 0 12px;line-height:1.18;position:relative;text-wrap:balance}
+  .hero h1 em{font-style:italic;color:#ffd873}
+  .hero p.sub{max-width:640px;margin:0 auto;font-size:1.02rem;color:#dbe6ff;position:relative}
+  .hero .byline{margin-top:20px;font-family:system-ui,sans-serif;font-size:.82rem;color:#9db4e0;position:relative}
 
-    html {
-      scroll-behavior: smooth;
-    }
+  /* PROBLÉMATIQUE */
+  .problem{background:#fff;border-radius:14px;padding:26px 30px;margin:34px auto;max-width:820px;
+    box-shadow:0 12px 40px rgba(15,22,40,.12),0 0 0 1px rgba(15,22,40,.06)}
+  .problem h4{font-family:system-ui,sans-serif;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:#a07d10;margin-bottom:10px}
+  .problem p{margin-bottom:12px}
+  .problem .pq{font-weight:700;color:var(--eublue);font-size:1.06rem}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 2rem;
-    }
+  /* FIL DES NIVEAUX */
+  .levels{display:flex;gap:10px;margin:36px auto 8px;max-width:820px;flex-wrap:wrap}
+  .lvl{flex:0 1 auto;min-width:0;font-family:system-ui,sans-serif;font-size:.68rem;border-radius:999px;padding:7px 13px;
+    background:#fff;border:1px solid #dfe4ee;color:var(--lock);display:flex;gap:8px;align-items:center}
+  .lvl .num{width:26px;height:26px;border-radius:50%;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+  .lvl.active{border-color:var(--eublue);color:var(--ink);box-shadow:0 0 0 3px rgba(0,51,153,.12)}
+  .lvl.active .num{background:var(--eublue);color:#fff}
+  .lvl.done{border-color:var(--gold);color:#7a6210}
+  .lvl.done .num{background:var(--gold);color:#fff}
+  .lvl .st{margin-left:8px;font-size:.85rem}
+  /* ---------- DIAPORAMA HORIZONTAL ---------- */
+  .slider{position:relative;max-width:880px;margin:0 auto}
+  .track{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:stretch;
+  }
+  .track::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+  .slide .read-block{margin:0;height:100%}
+  .nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0 4px;font-family:system-ui,sans-serif}
+  .nav .arrow{
+    width:40px;height:40px;border-radius:50%;border:1px solid #d5dcee;background:#fff;cursor:pointer;
+    font-size:1.1rem;color:var(--eublue);display:flex;align-items:center;justify-content:center;transition:.15s;
+  }
+  .nav .arrow:hover{background:var(--eublue);color:#fff}
+  .nav .arrow:disabled{opacity:.3;cursor:default}
+  .nav .arrow:disabled:hover{background:#fff;color:var(--eublue)}
+  .nav .dots{display:flex;gap:7px;align-items:center}
+  .nav .dot2{width:9px;height:9px;border-radius:50%;background:#cfd6e4;cursor:pointer;border:none;padding:0;transition:.15s}
+  .nav .dot2.on{background:var(--gold);transform:scale(1.3)}
+  .nav .counter{font-size:.78rem;color:var(--muted);min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
 
-    header.hero {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
+  /* LEÇON */
+  .part{display:none;animation:fade .5s ease}
+  .part.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .read-block{background:#fff;border-radius:12px;padding:22px 26px;margin:18px 0;
+    box-shadow:0 6px 24px rgba(15,22,40,.08),0 0 0 1px rgba(15,22,40,.05)}
+  .read-block .strong-tag{font-family:system-ui,sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--eublue);display:block;margin-bottom:8px}
+  .read-block p{margin-bottom:12px}
+  .read-block p:last-child{margin-bottom:0}
+  .comp-table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:.85rem;margin-top:8px}
+  .comp-table th,.comp-table td{border:1px solid #c9c9c9;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.5}
+  .comp-table th{background:#fafafa;color:#006400;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+  .comp-table td:first-child{font-weight:bold;color:#2c3550;white-space:nowrap}
+  .check-row{margin-top:14px;display:flex;align-items:center;gap:10px;font-family:system-ui,sans-serif;font-size:.84rem;color:var(--muted)}
+  .check-row input{width:18px;height:18px;accent-color:var(--gold);cursor:pointer}
+  /* Réactions emoji */
+  .reactions{display:inline-flex;gap:6px;margin-left:14px}
+  .reactions button{
+    font-size:1.25rem;background:#fff;border:1px solid #dfe4ee;border-radius:999px;
+    width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:transform .15s, border-color .15s, box-shadow .15s;
+  }
+  .reactions button:hover{transform:scale(1.15)}
+  .reactions button.on{
+    border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.25);background:#fffdf5;
+  }
+  .reactions button.pop{animation:pop .45s ease}
+  .slide-nav{display:inline-flex;gap:6px;margin-left:12px}
+  .slide-nav button{
+    width:32px;height:32px;border-radius:50%;border:1px solid #d5dcee;background:#fff;cursor:pointer;
+    color:var(--eublue);font-size:.95rem;display:flex;align-items:center;justify-content:center;
+    transition:.15s;padding:0;font-family:system-ui,sans-serif;
+  }
+  .slide-nav button:hover{background:var(--eublue);color:#fff;border-color:var(--eublue)}
+  @keyframes pop{
+    0%{transform:scale(1)}40%{transform:scale(1.5) rotate(-8deg)}
+    70%{transform:scale(.9) rotate(4deg)}100%{transform:scale(1)}
+  }
+  .export-btn{
+    position:fixed;bottom:22px;right:22px;z-index:50;font-family:system-ui,sans-serif;font-size:.85rem;
+    background:var(--eublue);color:#fff;border:none;border-radius:999px;padding:12px 20px;cursor:pointer;
+    box-shadow:0 10px 30px rgba(11,28,61,.35);display:flex;align-items:center;gap:8px;font-weight:600;
+  }
+  .export-btn:hover{background:#0a2a7a}
+  .gate{
+    font-family:system-ui,sans-serif;font-size:.85rem;color:#7a6210;background:rgba(201,162,39,.1);
+    border:1px dashed #c9a227;border-radius:10px;padding:12px 16px;margin:16px 0;text-align:center;
+  }
+  .btn{
+    font-family:system-ui,sans-serif;display:inline-block;border:none;cursor:pointer;font-weight:600;
+    background:var(--eublue);color:#fff;border-radius:999px;padding:12px 26px;font-size:.9rem;transition:.2s;
+  }
+  .btn:hover:not(:disabled){background:#0a2a7a}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.gold{background:var(--gold);color:#1c1503}
+  .btn.gold:hover:not(:disabled){background:#b08d1a}
 
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 1.25rem;
-    }
+  /* QCM */
+  .qcm{background:#eef3fc;border-radius:14px;padding:24px 28px;margin:26px 0}
+  .qcm h4{font-family:system-ui,sans-serif;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--eublue);margin-bottom:4px}
+  .qcm h5{font-size:1.05rem;margin-bottom:16px}
+  .q{margin-bottom:20px}
+  .q .qtxt{font-weight:700;margin-bottom:10px}
+  .opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #d5dcee;border-radius:10px;
+    padding:10px 14px;margin-bottom:8px;cursor:pointer;font-size:.95rem;transition:.15s}
+  .opt:hover{border-color:var(--eublue)}
+  .opt input{margin-top:5px;accent-color:var(--eublue)}
+  .opt.good{border-color:var(--ok);background:#eaf6ef}
+  .opt.bad{border-color:#c0392b;background:#fdeeec}
+  .opt .fb{display:block;font-size:.8rem;color:var(--muted);margin-top:4px;font-style:italic}
+  .qcm .verdict{font-family:system-ui,sans-serif;font-size:.88rem;margin-top:6px;padding:10px 14px;border-radius:10px;display:none}
+  .verdict.ok{display:block;background:#eaf6ef;color:var(--ok);border:1px solid var(--ok)}
+  .verdict.ko{display:block;background:#fdeeec;color:#a03026;border:1px solid #c0392b}
+  .qcm.locked{opacity:.55;pointer-events:none;filter:saturate(.6)}
 
-    h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-      cursor: pointer;
-      user-select: text;
-    }
+  /* ---------- MINI-DÉBAT CIRCULAIRE ---------- */
+  .debate{background:#eef3fc;border-radius:14px;padding:24px 28px;margin:26px 0}
+  .debate.locked{opacity:.55;pointer-events:none;filter:saturate(.6)}
+  .debate h4{font-family:system-ui,sans-serif;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--eublue);margin-bottom:4px}
+  .debate h5{font-size:1.05rem;margin-bottom:10px}
+  .debate .consigne{font-family:system-ui,sans-serif;font-size:.84rem;color:var(--muted);margin-bottom:12px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 4px;font-family:system-ui,sans-serif;font-size:.82rem;color:#2c3550}
+  .legend .dot{width:14px;height:14px;border-radius:4px;display:inline-block;vertical-align:-2px;margin-right:6px}
+  .dsvg svg{width:100%;max-width:540px;display:block;margin:6px auto 2px}
+  .dsvg .slot{cursor:pointer;transition:filter .15s, opacity .15s}
+  .dsvg .slot:hover{filter:brightness(1.1)}
+  .dsvg .slot.good{stroke:#1e7a45;stroke-width:3}
+  .dsvg .slot.bad{stroke:#c0392b;stroke-width:3;animation:flash 1s ease}
+  @keyframes flash{0%,100%{opacity:1}50%{opacity:.35}}
+  .dsvg .qtext{font-family:Georgia,serif;font-style:italic;font-size:16px;fill:#1a2440}
+  .dsvg .slotnum{font-family:system-ui,sans-serif;font-weight:700;font-size:20px;fill:#4b5563;pointer-events:none}
+  .dsvg .camplegend{font-family:system-ui,sans-serif;font-size:13.5px;font-weight:600;pointer-events:none}
+  .dsvg .sidelab{font-family:system-ui,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.06em;pointer-events:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px;justify-content:center}
+  .chip{font-family:system-ui,sans-serif;font-size:.8rem;background:#fff;border:1px solid #d5dcee;border-radius:999px;
+    padding:8px 14px;cursor:pointer;transition:.15s;text-align:left;line-height:1.4}
+  .chip:hover{border-color:var(--eublue);transform:translateY(-1px)}
+  .chip.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.28);background:#fffdf5;transform:scale(1.03)}
+  .chip.placed{opacity:.3;pointer-events:none}
+  .chip{touch-action:none;user-select:none}
+  .dsvg svg.inviting .slot{stroke:#003399;stroke-width:2.5;stroke-dasharray:7 5}
+  .dsvg svg.inviting .slot:hover{stroke-dasharray:none}
+  .dsvg .slot.pop{transform-box:fill-box;transform-origin:center;animation:slotpop .45s ease}
+  @keyframes slotpop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+  .dtoolbar{display:flex;gap:14px;align-items:center;justify-content:center;font-family:system-ui,sans-serif;
+    font-size:.82rem;color:var(--muted);margin:4px 0 12px}
+  .dtoolbar .mini{
+    font-family:inherit;font-size:.78rem;background:#fff;border:1px solid #d5dcee;border-radius:999px;
+    padding:6px 14px;cursor:pointer;color:#2c3550;font-weight:600;transition:.15s;
+  }
+  .dtoolbar .mini:hover{border-color:var(--eublue)}
+  .ghost{
+    position:fixed;z-index:999;pointer-events:none;background:#fffdf5;border:1.5px solid var(--gold);
+    border-radius:999px;padding:7px 13px;font-family:system-ui,sans-serif;font-size:.78rem;color:#1a2440;
+    box-shadow:0 10px 28px rgba(10,14,25,.35);max-width:280px;line-height:1.3;
+  }
+  .pos-row{margin-top:16px;font-family:system-ui,sans-serif;font-size:.85rem;text-align:center;display:none}
+  .pos-row.on{display:block;animation:fade .5s ease}
+  .pos-row .pos-lbl{display:block;margin-bottom:10px;color:#2c3550;font-weight:600}
+  .pos-row button{
+    font-family:inherit;font-size:.82rem;background:#fff;border:1px solid #d5dcee;border-radius:999px;
+    padding:9px 16px;margin:0 5px 6px;cursor:pointer;transition:.15s;font-weight:600;color:#2c3550;
+  }
+  .pos-row button.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.25);background:#fffdf5;color:#7a6210}
+  .debate .verdict{font-family:system-ui,sans-serif;font-size:.88rem;margin-top:6px;padding:10px 14px;border-radius:10px;display:none}
+  .verdict.ok{display:block;background:#eaf6ef;color:var(--ok);border:1px solid var(--ok)}
+  .verdict.ko{display:block;background:#fdeeec;color:#a03026;border:1px solid #c0392b}
 
-    .subtitle {
-      font-size: 1.2rem;
-      color: var(--muted);
-      max-width: 760px;
-    }
+  /* BILAN DE PARTIE */
+  .part-ok{
+    display:none;background:#fffdf5;border:1px solid var(--gold);border-radius:12px;padding:16px 20px;margin:18px 0;
+    font-family:system-ui,sans-serif;font-size:.88rem;color:#7a6210;text-align:center;
+  }
+  .part-ok.on{display:block;animation:fade .5s ease}
 
-    main {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 5rem;
-    }
+  /* RETOUR AU BLOG */
+  .blog-return{margin-top:44px}
+  .lede{font-size:1.1rem;color:#2c3340}
+  .timeline{display:flex;gap:0;margin:30px 0 6px;flex-wrap:wrap}
+  .tl-step{flex:1;min-width:150px;padding:14px;border-top:3px solid #dfe4ee;position:relative}
+  .tl-step::before{content:'';position:absolute;top:-7px;left:0;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--eublue)}
+  .tl-step.done{border-top-color:var(--gold)}
+  .tl-step.done::before{border-color:var(--gold)}
+  .tl-step b{display:block;font-family:system-ui,sans-serif;font-size:.82rem}
+  .tl-step span{font-size:.78rem;color:var(--muted)}
+  blockquote{margin:28px 0;padding:20px 26px;background:#eef3fc;border-radius:12px;font-style:italic;color:#2a3a5e}
+  .list-card{background:#fff;border-radius:12px;padding:22px 28px;margin:22px 0;box-shadow:0 8px 30px rgba(15,22,40,.08)}
+  .list-card ol,.list-card ul{padding-left:22px}
+  .list-card li{margin-bottom:10px}
+  .note-foot{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--muted);border-top:1px solid #e7e0cf;padding-top:16px;margin-top:30px}
+  footer{background:#0b1c3d;color:#9db4e0;padding:38px 0;text-align:center;font-family:system-ui,sans-serif;font-size:.82rem}
+  .sep{text-align:center;color:#c9a227;font-size:1.3rem;letter-spacing:.6em;margin:34px 0 8px;user-select:none}
+  .final-badge{
+    display:none;text-align:center;margin:10px 0 34px;font-family:system-ui,sans-serif;
+  }
+  .final-badge.on{display:block;animation:fade .6s ease}
+  .final-badge .medal{font-size:2.6rem}
+  .final-badge b{color:#006400;display:block;font-size:1.05rem;margin-top:6px}
+  .final-badge span{color:#666;font-size:.85rem}
 
-    .story-row {
-      display: grid;
-      grid-template-columns: 1fr 315px;
-      gap: 2.5rem;
-      align-items: center;
-      margin: 3rem 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      box-shadow: var(--shadow);
-    }
+  /* ================= HABILLAGE PRONOTE ================= */
+  :root{
+    --ink:#333; --paper:#ffffff; --gold:#006400; --eublue:#006400; --muted:#666;
+    --ok:#2e7d32; --lock:#999;
+  }
+  body{font-family:Arial,Helvetica,'Segoe UI',sans-serif;background:#ffffff;color:#333}
+  header.hero{background:#f0f0f0;border-bottom:1px solid #c9c9c9;padding:26px 0 22px}
+  header.hero .stars{display:none}
+  .hero .kicker{color:#006400}
+  .hero h1{color:#006400}
+  .hero h1 em{color:#006400;font-style:normal}
+  .hero p.sub{color:#333;opacity:.75}
+  .hero .byline{color:#666}
+  .scroll-cue{color:#006400;border-color:#006400}
+  .problem{background:#fafafa;border:1px solid #c9c9c9;box-shadow:none;border-radius:6px}
+  .problem h4{color:#006400}
+  .problem .pq{color:#006400}
+  .levels{gap:8px}
+  .lvl{background:#fafafa;border:1px solid #c9c9c9;border-radius:6px;font-weight:bold}
+  .lvl.active{border-color:#006400;box-shadow:0 0 0 2px rgba(0,100,0,.15)}
+  .lvl.active .num{background:#006400}
+  .lvl.done{border-color:#006400;color:#006400}
+  .lvl.done .num{background:#006400}
+  .read-block{background:#fafafa;border:1px solid #c9c9c9;box-shadow:none;border-radius:6px;animation:fadeUp .4s ease}
+  .read-block .strong-tag{color:#006400}
+  .lede::first-letter{color:#006400}
+  .gate{color:#006400;background:rgba(0,100,0,.06);border:1px dashed #006400;font-family:Arial;font-weight:bold}
+  .btn{background:#006400;border-radius:6px;font-weight:bold;font-family:Arial}
+  .btn:hover:not(:disabled){background:#0b7a0b}
+  .btn.gold{background:#006400;color:#fff}
+  .btn.gold:hover:not(:disabled){background:#0b7a0b}
+  .part-ok{background:#fafafa;border:1px solid #006400;color:#006400;font-weight:bold;border-radius:6px}
+  .debate{background:#fafafa;border:1px solid #c9c9c9;border-radius:6px;animation:cardIn .45s ease}
+  .debate h4{color:#006400}
+  .debate .consigne{color:#666}
+  .chip{border-radius:5px;border:1px solid #c9c9c9;background:#fff}
+  .chip.sel{border-color:#006400;background:rgba(0,100,0,.08);box-shadow:0 0 0 2px rgba(0,100,0,.15)}
+  .dtoolbar .mini{border-radius:6px;font-weight:bold;border:1px solid #c9c9c9;background:#fff}
+  .dtoolbar .mini:hover{border-color:#006400;color:#006400}
+  .pos-row button{border-radius:6px;font-weight:bold;border:1px solid #c9c9c9;background:#fff}
+  .pos-row button.on{border-color:#006400;box-shadow:0 0 0 2px rgba(0,100,0,.15);background:rgba(0,100,0,.08)}
+  .verdict.ok{background:rgba(46,125,50,.1);border:1px solid #2e7d32;color:#2e7d32;font-weight:bold}
+  .verdict.ko{background:rgba(176,48,48,.08);border:1px solid #b03030;color:#b03030;font-weight:bold}
+  .nav .arrow{border-radius:6px;border:1px solid #c9c9c9;color:#006400;font-weight:bold}
+  .nav .arrow:hover{background:#006400;color:#fff;border-color:#006400}
+  .nav .dot2{background:#c9c9c9}
+  .nav .dot2.on{background:#006400}
 
-    .story-row.reverse {
-      grid-template-columns: 315px 1fr;
-    }
+  /* ---------- BARRE DE PROGRESSION DES DIAPORAMAS ---------- */
+  .pbar{
+    position:relative;height:12px;margin:24px 2px 16px;border-radius:999px;background:#e5e5e5;
+    overflow:hidden;cursor:pointer;box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+  }
+  .pbar-fill{
+    height:100%;width:0;border-radius:999px;position:relative;
+    background:linear-gradient(90deg,#006400,#4a9d4a);
+    transition:width .45s cubic-bezier(.25,.9,.3,1);
+  }
+  .pbar-fill::after{
+    content:'';position:absolute;inset:0;transform:translateX(-100%);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+    animation:shine 2.6s ease infinite;
+  }
+  @keyframes shine{55%{transform:translateX(100%)}100%{transform:translateX(100%)}}
+  .pbar-seg{
+    position:absolute;top:0;bottom:0;border-right:1px solid rgba(255,255,255,.85);
+    transition:background .15s;
+  }
+  .pbar-seg:hover{background:rgba(0,100,0,.18)}
+  .pbar-seg.seg-deb::before{
+    content:'';position:absolute;top:2px;bottom:2px;left:50%;margin-left:-4px;width:8px;height:8px;
+    border-radius:50%;background:rgba(0,0,0,.18);
+  }
+  .pbar-lbl{
+    position:absolute;right:0;top:-20px;font:700 .72rem Arial,sans-serif;color:#006400;
+    font-variant-numeric:tabular-nums;
+  }
+  .slide-nav button{border-radius:6px;border:1px solid #c9c9c9;color:#006400;font-weight:bold}
+  .slide-nav button:hover{background:#006400;color:#fff;border-color:#006400}
+  .reactions button{border:1px solid #c9c9c9;background:#fff;border-radius:5px}
+  .reactions button.on{border-color:#006400;box-shadow:0 0 0 2px rgba(0,100,0,.2)}
+  .check-row{color:#666}
+  .list-card{background:#fafafa;border:1px solid #c9c9c9;box-shadow:none;border-radius:6px}
+  .tl-step b{color:#006400}
+  .export-btn{background:#006400;border-radius:6px;font-weight:bold;font-family:Arial}
+  .export-btn:hover{background:#0b7a0b}
+  footer{background:#f0f0f0;color:#333;border-top:1px solid #c9c9c9}
+  .sep{color:#006400}
+  .note-foot{border-top:1px solid #c9c9c9}
 
-    .story-copy h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 0.85rem;
-      letter-spacing: -0.01em;
-    }
+  /* ================= EFFETS (apps Pronote) ================= */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+  @keyframes goodGlow{0%,100%{box-shadow:0 0 0 rgba(0,0,0,0)}50%{box-shadow:0 0 22px rgba(46,125,50,.6)}}
+  .part-ok.on{animation:cardIn .45s ease, goodGlow 1.1s ease 2}
+  .dsvg .slot.bad{animation:flash .8s ease, slotshake .45s ease;transform-box:fill-box;transform-origin:center}
+  .dsvg .claim{cursor:pointer;transition:filter .15s;touch-action:none}
+  .dsvg .claim.selarc{stroke:#006400;stroke-width:3;stroke-dasharray:6 4}
+  .dsvg .claim.hovering, .dsvg .slot.hovering{filter:brightness(1.15)}
+  .kialo-tip{
+    position:fixed;z-index:97;background:#fff;border:1.5px solid #006400;border-radius:8px;
+    padding:12px 14px;max-width:320px;font:.8rem/1.55 Arial,sans-serif;color:#333;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);animation:cardIn .3s ease;
+  }
+  .kialo-tip b{color:#006400}
+  .kialo-tip i{color:#2c3550}
+  .kialo-tip small{display:block;margin-top:8px;color:#888;font-size:.7rem}
+  .kialo-tip .tip-act{
+    margin-top:10px;background:#006400;color:#fff;border:none;border-radius:6px;
+    padding:8px 12px;font:700 .78rem Arial,sans-serif;cursor:pointer;
+  }
+  .kialo-tip .tip-act:hover{background:#0b7a0b}
+  .dsvg .claim:hover{filter:brightness(1.12)}
+  .dsvg .claim.good{stroke:#1e7d32;stroke-width:3}
+  .dsvg .claim.bad{stroke:#c0392b;stroke-width:3;animation:flash .8s ease, slotshake .45s ease;transform-box:fill-box;transform-origin:center}
+  @keyframes slotshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+  .btn.blink{animation:blinkA .9s ease infinite}
+  @keyframes blinkA{50%{opacity:.55;box-shadow:0 0 18px rgba(0,100,0,.55)}}
+  @keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg) scale(1);opacity:1}100%{transform:translateY(130px) rotate(560deg) scale(.6);opacity:0}}
+  .party{position:relative;height:0;overflow:visible;text-align:center;pointer-events:none}
+  .party i{position:absolute;top:0;display:block;width:10px;height:15px;border-radius:2px;animation:confettiFall 1s ease-in forwards}
+  @keyframes bigTick{0%{transform:translate(-50%,-50%) scale(0) rotate(-40deg);opacity:0}55%{transform:translate(-50%,-50%) scale(1.35) rotate(8deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}}
+  .bigtick{position:fixed;left:50%;top:38%;font-size:64px;z-index:60;pointer-events:none;animation:bigTick .85s ease forwards;filter:drop-shadow(0 6px 14px rgba(46,125,50,.6))}
 
-    .story-copy p {
-      color: #334155;
-      margin-bottom: 0.5rem;
-    }
+  /* ================= MODE ÉDITION / MENU HAMBURGER ================= */
+  .edit-badge{
+    position:fixed;top:14px;left:14px;z-index:85;background:#006400;color:#fff;font-family:Arial,sans-serif;
+    font-weight:bold;font-size:.8rem;border-radius:6px;padding:8px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);
+    display:none;
+  }
+  .edit-badge.on{display:block;animation:cardIn .4s ease}
+  .edit-line{
+    display:none;align-items:center;gap:8px;margin-top:8px;font-family:Arial,sans-serif;font-size:.78rem;
+    color:#999;flex-wrap:wrap;border-top:1px dashed #e0e0e0;padding-top:6px;
+  }
+  body.editing .edit-line{display:flex}
+  body.editing [data-eid]{outline:1px dashed rgba(0,100,0,.35);outline-offset:2px;cursor:text}
+  body.editing [data-eid]:hover{outline-color:#006400;background:rgba(0,100,0,.04)}
+  .edit-line button{
+    width:30px;height:30px;border-radius:5px;border:1px solid #c9c9c9;background:#fff;cursor:pointer;
+    font-size:.95rem;padding:0;line-height:1;
+  }
+  .edit-line button:hover{border-color:#006400}
+  .edit-line .trans-sel{font-family:Arial,sans-serif;font-size:.75rem;padding:5px 6px;border:1px solid #c9c9c9;border-radius:5px;background:#fff;cursor:pointer}
+  .edit-line .edit-key{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem}
+  .ai-wrap{display:inline-flex;gap:6px}
+  .ai-wrap input{font-family:Arial,sans-serif;font-size:.78rem;padding:5px 8px;border:1px solid #c9c9c9;border-radius:5px;width:230px}
+  .toast{
+    position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;
+    font-family:Arial,sans-serif;font-size:.82rem;padding:10px 18px;border-radius:6px;z-index:95;
+    animation:fadeUp .3s ease;max-width:80vw;
+  }
+  .hamb{position:fixed;top:14px;right:14px;z-index:85;font-family:Arial,sans-serif}
+  .hamb-btn{
+    width:44px;height:44px;border-radius:6px;border:1px solid #c9c9c9;background:#fafafa;font-size:1.3rem;
+    cursor:pointer;color:#006400;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.12);
+  }
+  .hamb-btn:hover{background:#006400;color:#fff}
+  .hamb-menu{
+    display:none;position:absolute;top:52px;right:0;background:#fff;border:1px solid #c9c9c9;
+    border-radius:6px;min-width:270px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px 0;max-height:72vh;overflow:auto;
+  }
+  .hamb-menu.open{display:block;animation:cardIn .3s ease}
+  .hamb-menu button.mi{
+    display:block;width:100%;text-align:left;background:none;border:none;padding:10px 16px;
+    font-family:Arial,sans-serif;font-size:.88rem;cursor:pointer;color:#333;
+  }
+  .hamb-menu button.mi:hover{background:rgba(0,100,0,.08);color:#006400}
+  .hamb-menu .msep{border-top:1px solid #e5e5e5;margin:6px 0}
+  .hamb-menu .mhead{padding:6px 16px;font-size:.72rem;color:#999;letter-spacing:.08em;text-transform:uppercase}
+  .slide.anim-fade{animation:fadeUp .6s ease}
+  .slide.anim-zoom{animation:zoomIn .6s ease}
+  .slide.anim-flip{animation:flipIn .6s ease}
+  @keyframes zoomIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+  @keyframes flipIn{from{opacity:0;transform:perspective(900px) rotateY(50deg)}to{opacity:1;transform:none}}
 
-    .step-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.4rem;
-    }
+  /* ================= GESTION DES BLOCS (mode édition) ================= */
+  body.editing [data-bid]{position:relative}
+  .bhandle{
+    display:none;position:absolute;top:-15px;left:0;z-index:30;background:#fff;
+    border:1px solid #c9c9c9;border-radius:6px;padding:2px;gap:3px;box-shadow:0 2px 8px rgba(0,0,0,.15);
+  }
+  body.editing [data-bid]:hover > .bhandle{display:flex}
+  .bhandle button{
+    width:26px;height:26px;border-radius:5px;border:1px solid #e0e0e0;background:#fafafa;
+    cursor:pointer;font-size:.8rem;padding:0;line-height:1;
+  }
+  .bhandle button:hover{background:#006400;color:#fff}
+  .ghostblock{
+    position:fixed;z-index:96;opacity:.75;pointer-events:none;overflow:hidden;max-width:420px;
+    border:1px solid #006400;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.3);background:#fff;
+  }
+  .drag-ind{
+    height:4px;background:#006400;border-radius:2px;margin:4px 0;
+    box-shadow:0 0 0 2px rgba(0,100,0,.3);animation:blinkA .8s infinite;
+  }
+  .dragging{opacity:.35;outline:2px dashed #006400 !important}
+  .cols{
+    display:flex;gap:12px;flex-wrap:wrap;border:1px dashed #c9c9c9;border-radius:6px;
+    padding:12px;background:rgba(0,100,0,.03);
+  }
+  .col{
+    flex:1;min-width:170px;min-height:60px;border:1px dashed #d9d9d9;border-radius:6px;padding:10px;
+  }
+  body.editing .col:empty::after{
+    content:'Zone de dépôt : glissez des blocs ici';display:block;color:#999;
+    font:.75rem Arial,sans-serif;padding:14px 4px;text-align:center;
+  }
+  .pal{
+    display:none;position:fixed;bottom:14px;left:14px;z-index:88;background:#fff;
+    border:1px solid #c9c9c9;border-radius:6px;padding:8px 10px;gap:6px;align-items:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.2);font-family:Arial,sans-serif;font-size:.72rem;flex-wrap:wrap;max-width:70vw;
+  }
+  body.editing .pal{display:flex}
+  .pal button{
+    border:1px solid #c9c9c9;background:#fafafa;border-radius:6px;padding:7px 10px;cursor:pointer;
+    font-size:.75rem;font-weight:bold;color:#006400;
+  }
+  .pal button:hover{background:#006400;color:#fff}
+  .pal .pal-lbl{color:#999}
+  .chart-block{border:1px solid #c9c9c9;border-radius:6px;padding:10px;background:#fff;text-align:center}
+  .chart-block svg{max-width:100%;height:auto}
 
-    .video-screen {
-      width: 315px;
-      height: 560px;
-      background: #0b0f19;
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
-      border: 1px solid #1e293b;
-    }
+  /* ================= BIBLIOTHÈQUE WIX ================= */
+  .libpanel{
+    display:none;position:fixed;top:64px;left:14px;bottom:14px;width:250px;z-index:86;background:#fff;
+    border:1px solid #c9c9c9;border-radius:8px;box-shadow:0 10px 34px rgba(0,0,0,.2);
+    overflow-y:auto;padding-bottom:12px;font-family:Arial,sans-serif;
+  }
+  body.editing .libpanel{display:block;animation:cardIn .35s ease}
+  .libpanel-head{
+    padding:12px 16px;font-weight:bold;color:#006400;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;
+  }
+  .libpanel-cat{padding:10px 16px 4px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#999}
+  .libpanel-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 12px}
+  .libpanel-grid button{
+    border:1px solid #e0e0e0;background:#fafafa;border-radius:6px;padding:9px 6px;cursor:pointer;
+    font-size:.7rem;color:#333;line-height:1.25;display:flex;flex-direction:column;gap:4px;align-items:flex-start;
+  }
+  .libpanel-grid button:hover{border-color:#006400;color:#006400;background:rgba(0,100,0,.05)}
+  .libpanel-grid .lib-ic{font-size:1.05rem}
 
-    .video-screen iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
+  .wix-strip{
+    border-radius:8px;padding:44px 34px;text-align:center;background:#f0f0f0;
+    margin:22px calc(50% - 50vw);width:100vw;box-sizing:border-box;
+  }
+  .wix-strip h2{color:#333;margin-bottom:8px}
+  .wix-strip p{color:#555;max-width:640px;margin:0 auto}
+  .wix-strip.dark h2{color:#ffd873}
+  .wix-strip.dark p{color:#dbe6ff}
+  .wix-divider{border:none;border-top:1px solid #c9c9c9;margin:26px 0}
+  .wix-spacer{height:46px}
+  .wix-note{
+    background:rgba(0,100,0,.06);border-left:4px solid #006400;border-radius:6px;padding:14px 18px;margin:16px 0;
+  }
+  .wix-faq details{
+    background:#fafafa;border:1px solid #c9c9c9;border-radius:6px;padding:12px 16px;margin:8px 0;
+  }
+  .wix-faq summary{cursor:pointer;font-weight:bold;color:#006400}
+  .wix-faq summary::marker{color:#006400}
+  .wix-image{margin:18px 0;text-align:center}
+  .wix-image svg,.wix-thumb svg{max-width:100%;height:auto;border-radius:6px}
+  .wix-image figcaption{font-style:italic;color:#666;font-size:.85rem;margin-top:6px}
+  .wix-gallery{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+  .wix-thumb{flex:1;min-width:150px}
+  .wix-video{margin:18px 0;text-align:center}
+  .wix-video-frame{
+    position:relative;padding-top:56.25%;background:#101418;border-radius:8px;overflow:hidden;max-width:640px;margin:0 auto;
+  }
+  .wix-video-frame::after{
+    content:'▶  Emplacement vidéo';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#8b95a5;font:700 .9rem Arial,sans-serif;letter-spacing:.06em;
+  }
+  .wix-video .wix-video-btn{margin:8px 0}
+  .wix-stats{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0;justify-content:center}
+  .wix-stat{
+    flex:1;min-width:140px;text-align:center;background:#fafafa;border:1px solid #c9c9c9;border-radius:8px;padding:16px 10px;
+  }
+  .wix-stat b{display:block;font-size:1.6rem;color:#006400}
+  .wix-stat span{font-size:.78rem;color:#666}
+  .wix-cta{text-align:center;margin:18px 0}
+  .wix-cards{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0}
+  .wix-card{
+    flex:1;min-width:200px;background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:18px;text-align:center;
+  }
+  .wix-card h4{color:#006400;margin-bottom:8px}
+  .wix-card .price{display:block;font-size:1.5rem;color:#333;margin:8px 0}
+  .wix-card ul{list-style:none;padding:0;margin:8px 0 14px;font-size:.85rem;color:#555}
+  .wix-card.featured{border-color:#006400;box-shadow:0 0 0 3px rgba(0,100,0,.12)}
+  .wix-testi{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fafafa;border:1px solid #c9c9c9;
+    border-radius:8px;padding:18px;margin:16px 0;
+  }
+  .wix-avatar{width:64px;flex:none}
+  .wix-avatar svg{width:100%;height:auto;border-radius:50%}
+  .wix-testi blockquote{flex:1;min-width:200px;margin:0}
+  .testi-name{width:100%;color:#666;font-size:.85rem;font-family:Arial,sans-serif}
+  .wix-steps{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0}
+  .wix-step{flex:1;min-width:180px;text-align:center}
+  .wix-step i{
+    width:34px;height:34px;border-radius:50%;background:#006400;color:#fff;font-style:normal;font-weight:bold;
+    display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px;
+  }
+  .wix-step b{display:block;color:#333;margin-bottom:4px}
+</style>
+</head>
+<body>
 
-    .video-caption {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 0.6rem;
-    }
+<header class="hero">
+  <div class="stars"></div>
+  <p class="kicker">Leçon de philosophie · Euro 2030</p>
+  <h1>La nature ou les <em>grands hommes</em> ?</h1>
+  <p class="sub">Une leçon en trois niveaux sur le symbole choisi pour les futurs billets en euros. Cochez chaque paragraphe lu, reconstituez le mini-débat circulaire de fin de partie pour déverrouiller le niveau suivant.</p>
+  <p class="byline">Fils conducteur : la refonte des billets en euros (design « Fleuves et oiseaux », 14 décembre 2026)</p>
+</header>
 
-    .resizable-youtube-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
+<div class="wrap">
 
-    .resizable-youtube-stage {
-      resize: both;
-      overflow: hidden;
-      width: 100%;
-      min-width: 240px;
+  <div class="problem">
+    <h4>Problématique</h4>
+    <p>Le 14 décembre 2026, la BCE a choisi de représenter l'Europe par des fleuves et des oiseaux plutôt que par des figures majeures des arts et des sciences (Marie Curie, Beethoven, Léonard de Vinci figuraient parmi les propositions concurrentes). Un billet de banque est aussi un objet philosophique : signe monétaire, il circule anonymement entre les mains de tous, et c'est la seule « image commune » que des centaines de millions d'Européens manipulent chaque jour.</p>
+    <p class="pq">La nature est-elle un symbole plus universaliste que les grands hommes pour représenter l'humanité ? Et quelle définition de l'humanisme fonde implicitement chacun de ces choix ?</p>
+    <p style="margin-bottom:0">En apparence, le choix de la nature semble relever d'un « universalisme » : un martin-pêcheur n'a pas de nationalité. Mais en apparence seulement : peut-être est-ce l'humanisme des grands hommes qui est le plus exigeant, car il affirme que ce qui unit les hommes, ce n'est pas ce qu'ils partagent avec tout le vivant, mais ce qu'aucun autre être ne fait. Inversement, peut-être le portrait des « grands hommes » est-il toujours particulariste : il choisit certains hommes, certaines nations, certaines époques, et exclut les autres.</p>
+    <p style="margin-top:16px"><strong>Le billet de banque comme problème anthropologique.</strong> Un billet de banque n'est pas seulement un instrument d'échange économique : il est le support matériel d'une représentation collective. En choisissant ce qui figure sur sa monnaie, une communauté politique répond implicitement à une question philosophique fondamentale : qu'est-ce qui nous unit et qu'est-ce qui est digne de représenter l'humain ?</p>
+    <p><strong>De l'architecture aux visages, puis aux oiseaux.</strong> L'évolution de l'iconographie de l'euro offre un laboratoire philosophique remarquable : des architectures imaginaires (2002) aux figures historiques envisagées, puis au choix final du thème « Fleuves et oiseaux : force et diversité », s'opère un déplacement complet de la définition de l'Europe : d'un universel technique (des ponts qui n'existent nulle part) à un universel biographique (des personnes réelles), puis à un universel naturaliste (des oiseaux qui existent partout).*1</p>
+  </div>
+
+  <div class="levels">
+    <div class="lvl active" id="lvl1"><span class="num">I</span> Les grands hommes<span class="st">●</span></div>
+    <div class="lvl" id="lvl2"><span class="num">II</span> Le symbolisme naturaliste<span class="st">🔒</span></div>
+    <div class="lvl" id="lvl3"><span class="num">III</span> Qu'est-ce que l'humanisme ?<span class="st">🔒</span></div>
+    <div class="lvl" id="lvl4"><span class="num">✦</span> Conclusion<span class="st">🔒</span></div>
+  </div>
+
+  <!-- ================= NIVEAU 1 ================= -->
+  <section class="part on" id="part1">
+    <h2 class="seq-title">Niveau 1 / 3</h2>
+    <h3>I. L'humanisme des « grands hommes »</h3>
+    <div class="read-block">
+      <span class="strong-tag">1. La thèse humaniste classique (Renaissance)</span>
+      <p>Au sens philosophique issu de la Renaissance italienne (XIV<sup>e</sup>-XVI<sup>e</sup> siècles), le mot « humaniste » désigne le lettré qui étudie les <em>humanae litterae</em> et affirme que l'homme s'élève par l'étude et l'œuvre. Dans le <em>Discours de la dignité de l'homme</em> (1486), Pic de la Mirandole fait dire à Dieu à l'homme : « Tu te façonneras toi-même à ta façon. » Ni ange ni simple bête, l'homme n'a pas d'essence figée : il se fait lui-même.</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="1" onchange="updateGate(1)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="read-block">
+      <span class="strong-tag">Raison 1 : la grandeur humaine est exemplaire et éducative</span>
+      <p>Représenter Marie Curie ou Beethoven sur un billet, c'est dire : voici ce dont un être humain est capable. Ces figures sont des modèles qui élèvent l'humanité au lieu de simplement la refléter. Le symbole n'est plus descriptif mais normatif : il ne dit pas ce que l'homme est statistiquement, mais ce qu'il peut devenir.</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="1" onchange="updateGate(1)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="read-block">
+      <span class="strong-tag">Raison 2 : l'universalité de l'œuvre (Kant et les Lumières)</span>
+      <p>La découverte du radium ou la Neuvième Symphonie appartiennent à tous : une vérité scientifique vaut pour tout esprit ; une œuvre d'art touche au-delà des frontières. Chez Kant (« Qu'est-ce que les Lumières ? », 1784), l'universalité réside dans l'usage public de la raison (<em>Sapere aude</em>). L'universel des Lumières n'est pas un fait déjà donné, c'est une tâche vers laquelle les grandes figures orientent l'humanité.</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="1" onchange="updateGate(1)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="read-block">
+      <span class="strong-tag">Raison 3 : l'humanité se reconnaît dans l'histoire (Hegel)</span>
+      <p>Hegel (<em>La Raison dans l'histoire</em>, 1830) pense l'histoire universelle comme le progrès de la conscience de la liberté. Ce qui représente l'humanité, c'est son œuvre historique : l'État de droit, la science, l'art. La nature ne progresse pas ; l'esprit humain, oui. Mettre des fleuves sur les billets, dirait un hégélien, revient à photographier le décor et à oublier l'acteur.</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="1" onchange="updateGate(1)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="read-block">
+      <span class="strong-tag">2. La culture sans visages (les billets de 2002)</span>
+      <p>Les premiers billets en euros (2002) avaient choisi de ne représenter <strong>aucune personne réelle</strong>, mais des ponts, fenêtres et portails imaginaires. L'Europe s'y représentait par des constructions, donc par de la technique et de la culture, mais désindividualisées pour éviter toute querelle nationale.*1</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="1" onchange="updateGate(1)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="gate" id="gate1">Cochez les 5 paragraphes pour activer le mini-débat.</div>
+
+    <div class="debate locked" id="deb1">
+      <h4>Mini-débat</h4>
+      <h5>Niveau 1 : les grands hommes peuvent-ils représenter l'humanité ?</h5>
+      <p class="consigne">Niveau de jeu 1 · L'attachement. Logique Kialo : chaque argument se rattache POUR ou CONTRE un autre point du débat. La thèse centrale est au centre ; chaque point posé ouvre deux zones d'ajout, verte (+) et rouge (−). Cliquez un argument, puis la zone + ou − du point auquel il se rattache : l'arbre s'étend vers l'extérieur. Cliquez ou appuyez sur n'importe quel élément du cercle (zone ou point) pour ouvrir une bulle d'indice. Les arguments placés se déplacent aussi : glissez-en un vers une autre zone, ou cliquez-le puis « Renvoyer dans la pioche ».</p>
+      <div class="legend" id="legend1"></div>
+      <div class="dsvg" id="svg1"></div>
+      <div class="chips" id="chips1"></div>
+      <button class="btn" onclick="validateDebate(1)">Vérifier ma carte</button>
+      <div class="verdict" id="verdict1"></div>
+      <div class="pos-row" id="pos1"></div>
+    </div>
+
+    <div class="part-ok" id="ok1">✔ Niveau 1 validé : passez au niveau 2. <button class="btn gold" onclick="goPart(2)">Continuer →</button></div>
+  </section>
+
+  <!-- ================= NIVEAU 2 ================= -->
+  <section class="part" id="part2">
+    <h2 class="seq-title">Niveau 2 / 3</h2>
+    <h3>II. Le symbolisme naturaliste</h3>
+    <div class="read-block">
+      <span class="strong-tag">1. L'inclusivité transfrontalière du vivant</span>
+      <p>Un grand homme divise : Marie Curie est polonaise et française, Beethoven allemand, Léonard italien. Choisir des personnes, c'est toujours exclure d'autres nations, époques ou genres. Un martin-pêcheur n'est ni français ni allemand ; il vit sur tout le continent. Comme l'affirme Christine Lagarde : « les oiseaux comme les rivières ignorent les frontières ».</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="2" onchange="updateGate(2)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="read-block">
+      <span class="strong-tag">2. La profondeur temporelle et l'urgence écologique (Jonas)</span>
+      <p>Un fleuve coulait avant l'Europe et coulera après : le symbole naturaliste déplace l'humanité de l'histoire vers la durée. Avec l'urgence écologique, ce qui unit les hommes est d'abord une condition de survie au sein d'un milieu menacé. Hans Jonas (<em>Le Principe responsabilité</em>, 1979) théorise ce tournant : l'éthique doit penser l'humanité comme une espèce fragile dont l'existence même doit être sauvegardée.</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="2" onchange="updateGate(2)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="read-block">
+      <span class="strong-tag">Objection 1 : un symbole anthropologiquement vide (Rousseau)</span>
+      <p>Un oiseau sur un billet ne dit rien de l'homme ; il dit quelque chose du monde. Rousseau remarquait (<em>Discours sur l'origine de l'inégalité</em>, 1755) que l'homme se distingue de l'animal par sa perfectibilité. En choisissant la nature, on célèbre ce que l'homme partage avec le martin-pêcheur, non ce qu'il a de singulier. Le symbole naturaliste est universaliste parce qu'il est anthropologiquement vide.</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="2" onchange="updateGate(2)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="read-block">
+      <span class="strong-tag">Objection 2 : de la culture déguisée en nature</span>
+      <p>C'est l'homme qui décide que la nature a valeur de symbole et qui interprète le fleuve comme métaphore de la liberté. La nature sur le billet n'est jamais de la nature brute : c'est de la culture déguisée. L'universalité affichée reste une décision humaine, datée et argumentée, qui déplace seulement le particularisme du contenu vers le critère de choix.</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="2" onchange="updateGate(2)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="read-block">
+      <span class="strong-tag">Objection 3 : faux universalisme et refus de la différence (Lévi-Strauss)</span>
+      <p>Dans <em>Race et histoire</em> (1952), Claude Lévi-Strauss démonte les « faux universalismes » mais refuse l'indifférenciation : c'est la contribution de chaque culture, dans sa différence, qui fait progresser l'humanité. Paradoxe : le billet « Fleuves et oiseaux » célèbre la diversité des écosystèmes parce que la diversité des cultures humaines a été jugée trop explosive pour figurer sur les coupures.</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="2" onchange="updateGate(2)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="gate" id="gate2">Cochez les 5 paragraphes pour activer le mini-débat.</div>
+
+    <div class="debate locked" id="deb2">
+      <h4>Mini-débat</h4>
+      <h5>Niveau 2 : la nature est-elle un symbole plus universaliste ?</h5>
+      <p class="consigne">Niveau de jeu 2 · L'ordre. Tous les arguments sont déjà attachés à la carte, mais la progression du débat a été brouillée. Déplacez les arguments dans la carte : glissez un argument sur un autre du même point pour les échanger, ou cliquez-en un puis un second. Retrouvez l'ordre exact de l'argumentation pour débloquer le niveau de jeu 3.</p>
+      <div class="legend" id="legend2"></div>
+      <div class="dsvg" id="svg2"></div>
+      <div class="chips" id="chips2"></div>
+      <button class="btn" onclick="validateDebate(2)">Vérifier ma carte</button>
+      <div class="verdict" id="verdict2"></div>
+      <div class="pos-row" id="pos2"></div>
+    </div>
+
+    <div class="part-ok" id="ok2">✔ Niveau 2 validé : passez au niveau 3. <button class="btn gold" onclick="goPart(3)">Continuer →</button></div>
+  </section>
+
+  <!-- ================= NIVEAU 3 ================= -->
+  <section class="part" id="part3">
+    <h2 class="seq-title">Niveau 3 / 3</h2>
+    <h3>III. Trois définitions de l'humanisme</h3>
+    <div class="read-block">
+      <span class="strong-tag">Tableau comparatif des trois humanismes en concurrence</span>
+      <table class="comp-table">
+        <tr><th>Conception</th><th>Fondement philosophique</th><th>Portée et limites</th></tr>
+        <tr>
+          <td>Humanisme de l'excellence</td>
+          <td>L'humanité se reconnaît dans ses sommets intellectuels, artistiques et scientifiques (Renaissance, Kant).</td>
+          <td>Exigeant mais aristocratique ; canon historiquement biaisé (Simone de Beauvoir, <em>Le Deuxième Sexe</em>, 1949).</td>
+        </tr>
+        <tr>
+          <td>Humanisme de la condition</td>
+          <td>L'humanité se reconnaît dans la naissance, la mortalité, la vulnérabilité et le vivant (Jonas).</td>
+          <td>Inclusif mais peu exigeant : unit au niveau de ce qui est subi sans être choisi.</td>
+        </tr>
+        <tr>
+          <td>Humanisme critique / réflexif</td>
+          <td>L'humanité réside dans ses rapports sociaux et son pouvoir d'auto-institution (Marx, Heidegger).</td>
+          <td>Déplace la question : qui décide de ce qu'est l'humain et par quel acte collectif ?</td>
+        </tr>
+      </table>
+      <label class="check-row"><input type="checkbox" class="read" data-part="3" onchange="updateGate(3)"> J'ai lu ce tableau</label>
+    </div>
+
+    <div class="read-block">
+      <span class="strong-tag">Marx et Heidegger : l'échange et le pouvoir de définir</span>
+      <p>Pour Marx (VI<sup>e</sup> thèse sur Feuerbach, 1845), l'essence humaine est « l'ensemble des rapports sociaux » : le billet se représente lui-même comme support matériel de l'échange. Pour Heidegger (<em>Lettre sur l'humanisme</em>, 1946), tout humanisme présuppose une métaphysique : la vraie question est de savoir qui a le pouvoir de décider de l'humanité, et au nom de quoi.</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="3" onchange="updateGate(3)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="read-block">
+      <span class="strong-tag">Vers un dépassement : l'acte démocratique comme événement humaniste</span>
+      <p>Une communauté humaine s'est effectivement formée non pas autour du martin-pêcheur lui-même, mais autour du choix collectif du martin-pêcheur (avec deux tiers de votants de moins de 35 ans). L'universalité résidait dans l'usage public de la raison à l'échelle continentale : l'humanisme n'est pas un contenu figé à imprimer, c'est un geste démocratique à répéter.</p>
+      <label class="check-row"><input type="checkbox" class="read" data-part="3" onchange="updateGate(3)"> J'ai lu ce paragraphe</label>
+    </div>
+
+    <div class="gate" id="gate3">Cochez les 3 paragraphes pour activer le mini-débat.</div>
+
+    <div class="debate locked" id="deb3">
+      <h4>Mini-débat</h4>
+      <h5>Niveau 3 : quelle définition de l'humanisme fonde le choix d'un symbole ?</h5>
+      <p class="consigne">Niveau de jeu 3 · Le grand débat. L'épreuve finale combine tout : rattachez chaque argument au bon point, du bon côté, puis ordonnez la carte. Glissez les arguments placés d'une zone à l'autre ou échangez-les au sein d'un même point. Quand rattachements et ordre sont exacts, la partie est gagnée.</p>
+      <div class="legend" id="legend3"></div>
+      <div class="dsvg" id="svg3"></div>
+      <div class="chips" id="chips3"></div>
+      <button class="btn" onclick="validateDebate(3)">Vérifier ma carte</button>
+      <div class="verdict" id="verdict3"></div>
+      <div class="pos-row" id="pos3"></div>
+    </div>
+
+    <div class="part-ok" id="ok3">✔ Niveau 3 validé : la conclusion de la leçon est déverrouillée. <button class="btn gold" onclick="goPart(4)">Voir la conclusion →</button></div>
+  </section>
+
+  <!-- ================= CONCLUSION : RETOUR AU BLOG ================= -->
+  <div class="blog-return" id="part4" style="display:none">
+    <div class="final-badge on">
+      <div class="medal">🏅</div>
+      <b>Leçon terminée</b>
+      <span>Les trois niveaux sont validés. Retour au fil du blog.</span>
+    </div>
+
+    <p class="sep">◆ ◆ ◆</p>
+
+    <section>
+      <h2 class="seq-title">Conclusion</h2>
+      <h3>Universalité de la condition / universalité de la tâche</h3>
+      <p class="lede">La nature n'est pas « plus universaliste » que les grands hommes : elle est plus <em>indifférenciée</em>. Son universalité est celle de la condition (donnée à tous les vivants), tandis que celle des créateurs est celle de la tâche (exigée par la liberté). Mais la philosophie retiendra que l'événement proprement humaniste fut la délibération publique elle-même par laquelle des millions de citoyens ont choisi ce qui les représente.</p>
+    </section>
+
+    <p class="sep">◆ ◆ ◆</p>
+
+    <section>
+      <h2 class="seq-title">Pour aller plus loin</h2>
+      <div class="list-card">
+        <h3 style="font-size:1.1rem">Textes à étudier (extraits)</h3>
+        <ol>
+          <li><strong>Pico della Mirandola</strong>, <em>Discours de la dignité de l'homme</em> (1486) : l'homme comme être qui se fait lui-même.</li>
+          <li><strong>Kant</strong>, « Réponse à la question : qu'est-ce que les Lumières ? » (1784) : l'universel comme tâche, l'usage public de la raison.</li>
+          <li><strong>Marx</strong>, <em>Thèses sur Feuerbach</em> (1845), thèse VI : l'essence humaine comme ensemble des rapports sociaux.</li>
+          <li><strong>Lévi-Strauss</strong>, <em>Race et histoire</em> (1952) : faux universalismes et contribution des cultures.</li>
+          <li><strong>Heidegger</strong>, <em>Lettre sur l'humanisme</em> (1946) : toute définition de l'homme présuppose une métaphysique.</li>
+          <li><strong>Jonas</strong>, <em>Le Principe responsabilité</em> (1979) : l'humanité comme espèce à sauvegarder.</li>
+        </ol>
+      </div>
+      <div class="list-card">
+        <h3 style="font-size:1.1rem">Questions de révision</h3>
+        <ol>
+          <li>Pourquoi le choix d'un symbole pour un billet de banque pose-t-il un problème philosophique spécifique ?</li>
+          <li>Distinguer l'universalité de la condition et l'universalité de la tâche.</li>
+          <li>Pourquoi un symbole naturaliste peut-il être qualifié d'« anthropologiquement vide » ? Discuter l'objection.</li>
+          <li>Expliquer la thèse de Lévi-Strauss sur les faux universalismes et l'appliquer au cas des billets.</li>
+          <li>En quel sens le vote lui-même, plutôt que son résultat, constitue-t-il l'événement humaniste ?</li>
+        </ol>
+      </div>
+      <div class="list-card">
+        <h3 style="font-size:1.1rem">Sujets de dissertation possibles</h3>
+        <ul>
+          <li>La nature peut-elle représenter l'humanité ?</li>
+          <li>Faut-il des modèles pour être humain ?</li>
+          <li>L'universel s'oppose-t-il toujours au particulier ?</li>
+          <li>Peut-on fonder une communauté sur ce qu'on exclut de la représenter ?</li>
+        </ul>
+      </div>
+      <div class="timeline">
+        <div class="tl-step done"><b>2021</b><span>Lancement de la refonte des billets</span></div>
+        <div class="tl-step done"><b>Déc. 2024</b><span>Choix des deux thèmes (culture / nature)</span></div>
+        <div class="tl-step done"><b>Juillet 2026</b><span>Dévoilement des dix finalistes</span></div>
+        <div class="tl-step done"><b>Sept. 2026</b><span>Clôture du vote : ~10 M de participations</span></div>
+        <div class="tl-step done"><b>14 déc. 2026</b><span>Le design H est déclaré gagnant</span></div>
+        <div class="tl-step"><b>Début des années 2030</b><span>Mise en circulation</span></div>
+      </div>
+      <p class="note-foot">*1 Le passage des billets « architecture imaginaire » (2002) aux figures réelles envisagées (2026), puis au refus final des deux au profit de la nature, se lit comme le déplacement complet d'une définition de l'Europe : d'un universel technique (des ponts qui n'existent nulle part), à un universel biographique (des personnes réelles), puis à un universel naturaliste (des oiseaux qui existent partout).</p>
+    </section>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Euro 2030 — le récit d'une consultation.</strong> Leçon de philosophie en trois niveaux d'après le cours « Représenter l'humanité : la nature ou les grands hommes ? ».</p>
+  </div>
+</footer>
+
+<script>
+  var needed = {1:5, 2:5, 3:3};
+  var validated = {1:false, 2:false, 3:false};
+
+  function updateGate(part){
+    var boxes = document.querySelectorAll('.read[data-part="'+part+'"]');
+    var done = 0;
+    boxes.forEach(function(b){ if(b.checked) done++; });
+    var gate = document.getElementById('gate'+part);
+    var qcm = document.getElementById('deb'+part);
+    if(done >= needed[part]){
+      gate.style.display = 'none';
+      qcm.classList.remove('locked');
+    } else {
+      gate.style.display = 'block';
+      gate.textContent = 'Cochez les ' + needed[part] + ' paragraphes pour activer le mini-débat. (' + done + '/' + needed[part] + ')';
+      qcm.classList.add('locked');
+    }
+  }
+
+  /* ---------- MINI-DÉBAT CIRCULAIRE ---------- */
+  /* ---------- MOTEUR KIALO : arbre de claims, POUR / CONTRE un point parent ---------- */
+  var DEBATES = {
+    1: { mode:'attach', question: ['Les grands hommes','peuvent-ils','représenter','l\u2019humanité ?'],
+      claims: [
+        {id:'a',  t:'Représenter l\u2019humanité par ses grands hommes', parent:'root', s:'pour'},
+        {id:'a1', t:'Le symbole est normatif : des modèles qui élèvent, non un décor qui reflète', parent:'a', s:'pour'},
+        {id:'a2', t:'La découverte du radium ou la Neuvième Symphonie appartiennent à tous', parent:'a', s:'pour'},
+        {id:'a3', t:'Kant : l\u2019universel est une tâche, l\u2019usage public de la raison', parent:'a', s:'pour'},
+        {id:'a4', t:'Hegel : l\u2019humanité se reconnaît dans son \u0153uvre historique', parent:'a', s:'pour'},
+        {id:'a5', t:'Un grand homme divise : nations, époques et domaines exclus', parent:'a', s:'contre'},
+        {id:'a6', t:'Beauvoir : des visages historiquement trop semblables', parent:'a', s:'contre'},
+        {id:'b',  t:'La culture sans visages (2002) suffit', parent:'root', s:'contre'},
+        {id:'b1', t:'Éviter toute querelle nationale, ne choisir que du bâti humain', parent:'b', s:'pour'}
+      ]},
+    2: { mode:'order', question: ['La nature est-elle un symbole','plus universaliste','que les grands hommes ?'],
+      claims: [
+        {id:'a',  t:'La nature, symbole universaliste', parent:'root', s:'pour'},
+        {id:'a1', t:'« Les oiseaux comme les rivières ignorent les frontières » (Lagarde)', parent:'a', s:'pour'},
+        {id:'a2', t:'Un fleuve coulait avant l\u2019Europe : la durée contre la précarité', parent:'a', s:'pour'},
+        {id:'a3', t:'Jonas : l\u2019humanité comme espèce fragile à sauvegarder', parent:'a', s:'pour'},
+        {id:'a4', t:'Rousseau : la perfectibilité ; l\u2019oiseau ne dit rien de l\u2019homme', parent:'a', s:'contre'},
+        {id:'b',  t:'C\u2019est de la culture déguisée', parent:'root', s:'contre'},
+        {id:'b1', t:'C\u2019est l\u2019homme qui attribue un sens à la nature : une universalité choisie, datée', parent:'b', s:'pour'},
+        {id:'c',  t:'Un universel sans différences (Lévi-Strauss)', parent:'root', s:'contre'},
+        {id:'c1', t:'On célèbre la diversité des écosystèmes, pas celle des cultures', parent:'c', s:'pour'}
+      ]},
+    3: { mode:'full', question: ['Quelle définition de','l\u2019humanisme fonde le choix','d\u2019un symbole ?'],
+      claims: [
+        {id:'h1', t:'Humanisme de l\u2019excellence', parent:'root', s:'pour'},
+        {id:'e1', t:'L\u2019éducation par les modèles : l\u2019humanité en tâche vers son universel', parent:'h1', s:'pour'},
+        {id:'e2', t:'Représenter l\u2019humanité par ses exceptions, ses sommets', parent:'h1', s:'pour'},
+        {id:'e3', t:'Aristocratique : il expose tous les autres à n\u2019être que la moyenne', parent:'h1', s:'contre'},
+        {id:'e4', t:'Beauvoir : l\u2019universalisme des visages a exclu la moitié de l\u2019humanité', parent:'h1', s:'contre'},
+        {id:'h2', t:'Humanisme de la condition', parent:'root', s:'pour'},
+        {id:'c1', t:'La condition commune : naissance, vulnérabilité, mortalité, monde', parent:'h2', s:'pour'},
+        {id:'c2', t:'Jonas : l\u2019humanité se reconnaît dans sa vulnérabilité partagée', parent:'h2', s:'pour'},
+        {id:'c3', t:'Peu exigeant : le niveau de ce qu\u2019on n\u2019a pas choisi', parent:'h2', s:'contre'},
+        {id:'h3', t:'Humanisme critique', parent:'root', s:'pour'},
+        {id:'k1', t:'Marx : l\u2019essence humaine est l\u2019ensemble des rapports sociaux', parent:'h3', s:'pour'},
+        {id:'k2', t:'Heidegger : toute définition de l\u2019homme présuppose une métaphysique', parent:'h3', s:'pour'},
+        {id:'k3', t:'Le vote : l\u2019universel se joue dans le geste de délibérer publiquement', parent:'h3', s:'pour'}
+      ]}
+  };
+
+  var dstate = {};
+  function polar(cx, cy, r, a){
+    var t = (a - 90) * Math.PI / 180;
+    return [cx + r * Math.cos(t), cy + r * Math.sin(t)];
+  }
+  function bandPath(cx, cy, r1, r2, a1, a2){
+    var p1 = polar(cx, cy, r2, a1), p2 = polar(cx, cy, r2, a2),
+        p3 = polar(cx, cy, r1, a2), p4 = polar(cx, cy, r1, a1);
+    var la = (a2 - a1) > 180 ? 1 : 0;
+    return 'M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) +
+           ' A' + r2 + ' ' + r2 + ' 0 ' + la + ' 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) +
+           ' L' + p3[0].toFixed(1) + ' ' + p3[1].toFixed(1) +
+           ' A' + r1 + ' ' + r1 + ' 0 ' + la + ' 0 ' + p4[0].toFixed(1) + ' ' + p4[1].toFixed(1) + ' Z';
+  }
+
+  var KI_COL = {pour:'#3fa06a', contre:'#c0504d'};
+  var KI_FILL = {pour:'#e6f4ec', contre:'#fbeae8'};
+
+  function buildDebate(n){
+    var d = DEBATES[n];
+    var NS = 'http://www.w3.org/2000/svg';
+    var st = { chips: [], selChip: null, selPlaced: null, validated: false, position: null, attempts: 0,
+               placed: {}, slots: [], mode: d.mode || 'attach', seqN: 0 };
+    dstate[n] = st;
+    if(st.mode === "order"){ initPlacement(n); }
+
+    var lg = document.getElementById('legend' + n);
+    lg.innerHTML = '<span class="dot" style="background:#3fa06a"></span>POUR le point parent &nbsp; ' +
+                   '<span class="dot" style="background:#c0504d"></span>CONTRE le point parent &nbsp; ' +
+                   '<span style="color:#666">◌ zone d\u2019ajout (pointillés) : chaque argument se rattache à un autre, comme sur Kialo</span>';
+
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 600 600');
+    document.getElementById('svg' + n).appendChild(svg);
+    st.svgEl = svg;
+
+    var chipsBox = document.getElementById('chips' + n);
+    var tool = document.createElement('div');
+    tool.className = 'dtoolbar';
+    tool.innerHTML = '<span id="rest' + n + '"></span><span id="tries' + n + '" style="display:none"></span>';
+    var reset = document.createElement('button');
+    reset.type = 'button'; reset.className = 'mini'; reset.textContent = '↺ Recommencer la carte';
+    reset.title = 'Tout détacher et remélanger les arguments';
+    reset.onclick = function(){ resetDebate(n); };
+    tool.appendChild(reset);
+    chipsBox.parentNode.insertBefore(tool, chipsBox);
+
+    st.order = d.claims.map(function(_, i){ return i; }).sort(function(){ return Math.random() - .5; });
+    buildChips(n);
+    if(st.mode === "order"){ st.chips.forEach(function(c){ c.classList.add('placed'); }); }
+    renderKialo(n);
+    updateRest(n);
+  }
+
+  /* niveaux de jeu 2 et 3 : tous les arguments sont déjà attachés, mais dans le désordre */
+  function initPlacement(n){
+    var st = dstate[n], d = DEBATES[n];
+    st.placed = {}; st.seqN = 0; st.selPlaced = null;
+    d.claims.forEach(function(c, i){
+      st.placed[i] = {id: i, parent: c.parent, stance: c.s, seq: i};
+    });
+    var groups = {};
+    Object.keys(st.placed).forEach(function(k){
+      var p = st.placed[k].parent;
+      if(!groups[p]) groups[p] = [];
+      groups[p].push(st.placed[k]);
+    });
+    Object.keys(groups).forEach(function(g){
+      var seqs = groups[g].map(function(r){ return r.seq; }).sort(function(){ return Math.random() - .5; });
+      groups[g].forEach(function(r, i){ r.seq = seqs[i]; });
+    });
+    st.seqN = d.claims.length;
+  }
+
+  /* rendu complet de l'arbre Kialo (recalculé à chaque placement) */
+  function renderKialo(n){
+    var d = DEBATES[n], st = dstate[n];
+    var NS = 'http://www.w3.org/2000/svg';
+    var C = 300;
+    st.svgEl.innerHTML = '';
+    st.slots = [];
+
+    // enfants placés, groupés par parent
+    var kids = {};
+    Object.keys(st.placed).forEach(function(k){
+      var p = st.placed[k];
+      if(!kids[p.parent]) kids[p.parent] = [];
+      kids[p.parent].push({i: p.id, s: p.stance});
+    });
+
+    // centre : la thèse
+    var circ = document.createElementNS(NS, 'circle');
+    circ.setAttribute('cx', C); circ.setAttribute('cy', C); circ.setAttribute('r', 104);
+    circ.setAttribute('fill', '#fff'); circ.setAttribute('stroke', '#006400'); circ.setAttribute('stroke-width', 2.5);
+    st.svgEl.appendChild(circ);
+    var qt = document.createElementNS(NS, 'text');
+    qt.setAttribute('x', C); qt.setAttribute('y', C - 18);
+    qt.setAttribute('text-anchor', 'middle'); qt.setAttribute('class', 'qtext');
+    d.question.forEach(function(line, i){
+      var ts = document.createElementNS(NS, 'tspan');
+      ts.setAttribute('x', C); ts.setAttribute('dy', i === 0 ? 0 : 20);
+      ts.textContent = line; qt.appendChild(ts);
+    });
+    st.svgEl.appendChild(qt);
+
+    // plateau à compléter : anneaux fantômes du disque entier, encore vides
+    [[116, 158], [166, 228]].forEach(function(bd){
+      var tr = document.createElementNS(NS, 'path');
+      tr.setAttribute('d', bandPath(C, C, bd[0], bd[1], 0, 359.9));
+      tr.setAttribute('fill', '#f3f5f8');
+      tr.setAttribute('stroke', '#fff'); tr.setAttribute('stroke-width', '2');
+      st.svgEl.appendChild(tr);
+    });
+
+    // anneau de progression autour de la thèse : la carte se remplit visuellement
+    var totalC = d.claims.length;
+    var placedN = Object.keys(st.placed).length;
+    var frac = totalC ? placedN / totalC : 0;
+    var CIRC = 2 * Math.PI * 109;
+    var trackR = document.createElementNS(NS, 'circle');
+    trackR.setAttribute('cx', C); trackR.setAttribute('cy', C); trackR.setAttribute('r', 109);
+    trackR.setAttribute('fill', 'none'); trackR.setAttribute('stroke', '#e5e5e5'); trackR.setAttribute('stroke-width', '7');
+    st.svgEl.appendChild(trackR);
+    var ringR = document.createElementNS(NS, 'circle');
+    ringR.setAttribute('cx', C); ringR.setAttribute('cy', C); ringR.setAttribute('r', 109);
+    ringR.setAttribute('fill', 'none'); ringR.setAttribute('stroke', '#006400'); ringR.setAttribute('stroke-width', '7');
+    ringR.setAttribute('stroke-linecap', 'round');
+    ringR.setAttribute('stroke-dasharray', (frac * CIRC).toFixed(1) + ' ' + CIRC.toFixed(1));
+    ringR.setAttribute('transform', 'rotate(-90 ' + C + ' ' + C + ')');
+    ringR.style.transition = 'stroke-dasharray .5s ease';
+    st.svgEl.appendChild(ringR);
+    var cnt = document.createElementNS(NS, 'text');
+    cnt.setAttribute('x', C); cnt.setAttribute('y', C + 56);
+    cnt.setAttribute('text-anchor', 'middle');
+    cnt.setAttribute('style', 'font:700 16px Arial,sans-serif;fill:#006400');
+    cnt.textContent = placedN + ' / ' + totalC;
+    st.svgEl.appendChild(cnt);
+
+    function drawNode(parentId, a1, a2, depth){
+      var band = depth === 0 ? [116, 158] : (depth === 1 ? [166, 228] : [236, 282]);
+      var ch = kids[parentId] || [];
+      ch.sort(function(a, b){
+        return (st.placed[a.i].seq || 0) - (st.placed[b.i].seq || 0);
+      });
+      var pourKids = ch.filter(function(x){ return x.s === 'pour'; });
+      var contreKids = ch.filter(function(x){ return x.s === 'contre'; });
+      var nKids = pourKids.length + contreKids.length;
+      /* partage du secteur : les arguments se répartissent l'essentiel de l'arc,
+         les zones d'ajout ne prennent qu'une petite part fixe (jamais un « enfant » entier).
+         En niveau 2 (ordre), aucune zone d'ajout : le disque est entièrement aux arguments. */
+      var orderMode = (st.mode === 'order');
+      var slotW = 0, claimW = 0;
+      if(orderMode){
+        claimW = nKids > 0 ? (a2 - a1) / nKids : 0;
+      } else {
+        slotW = Math.min(16, Math.max(4, 0.35 * ((a2 - a1) / (nKids + 0.7))));
+        claimW = nKids > 0 ? ((a2 - a1) - 2 * slotW) / nKids : 0;
+      }
+      var unit = claimW;
+      var cursor = a1;
+
+      function drawClaim(idx, stance){
+        var b1 = cursor + 1.2, b2 = Math.max(cursor + 2, cursor + claimW - 1.2);
+        cursor += claimW;
+        var el = document.createElementNS(NS, 'path');
+        el.setAttribute('d', bandPath(C, C, band[0], band[1], b1, b2));
+        el.setAttribute('fill', KI_COL[stance]); el.setAttribute('fill-opacity', '.8');
+        el.setAttribute('stroke', '#fff'); el.setAttribute('stroke-width', '2');
+        el.setAttribute('class', 'claim');
+        el.dataset.id = idx;
+        el.title = d.claims[idx].t;
+        st.svgEl.appendChild(el);
+        var pos = polar(C, C, (band[0] + band[1]) / 2, (b1 + b2) / 2);
+        var num = document.createElementNS(NS, 'text');
+        num.setAttribute('x', pos[0]); num.setAttribute('y', pos[1] + 7);
+        num.setAttribute('text-anchor', 'middle'); num.setAttribute('class', 'slotnum');
+        num.setAttribute('fill', '#fff');
+        num.textContent = (idx + 1);
+        st.svgEl.appendChild(num);
+        el.addEventListener('pointerdown', function(ev0){
+          if(ev0.button !== undefined && ev0.button !== 0 && ev0.pointerType === 'mouse') return;
+          ev0.preventDefault();
+          el.setPointerCapture(ev0.pointerId);
+          var sx = ev0.clientX, sy = ev0.clientY, moved = false, ghost = null;
+          function mv(e2){
+            if(!moved && Math.hypot(e2.clientX - sx, e2.clientY - sy) < 8) return;
+            moved = true;
+            if(!ghost){
+              ghost = document.createElement('div');
+              ghost.className = 'ghostblock';
+              ghost.style.width = '150px';
+              ghost.textContent = 'Argument ' + (idx + 1);
+              document.body.appendChild(ghost);
+            }
+            ghost.style.left = (e2.clientX - 18) + 'px';
+            ghost.style.top = (e2.clientY - 14) + 'px';
+            st.svgEl.querySelectorAll('.slot,.claim').forEach(function(x){ x.classList.remove('hovering'); });
+            var over = document.elementFromPoint(e2.clientX, e2.clientY);
+            var tgt = over && over.closest ? (over.closest('.slot') || over.closest('.claim')) : null;
+            if(tgt) tgt.classList.add('hovering');
+          }
+          function up(e2){
+            el.removeEventListener('pointermove', mv);
+            el.removeEventListener('pointerup', up);
+            el.removeEventListener('pointercancel', up);
+            if(ghost) ghost.remove();
+            st.svgEl.querySelectorAll('.slot,.claim').forEach(function(x){ x.classList.remove('hovering'); });
+            if(moved){
+              var over = document.elementFromPoint(e2.clientX, e2.clientY);
+              var slot = over && over.closest ? over.closest('.slot') : null;
+              var claim = over && over.closest ? over.closest('.claim') : null;
+              if(slot && st.mode !== 'order'){
+                var rec = st.slots.filter(function(x){ return x.el === slot; })[0];
+                if(rec && st.placed[idx]){ moveClaim(n, idx, rec.parent, rec.stance); }
+              } else if(claim && st.mode !== 'attach'){
+                var other = Number(claim.dataset.id);
+                if(other !== idx && st.placed[other] && st.placed[idx] &&
+                   st.placed[other].parent === st.placed[idx].parent){
+                  swapPlaced(n, idx, other);
+                } else if(st.mode !== 'order' && !st.placed[idx]){
+                  /* rien : argument non placé */
+                }
+              } else if(!slot && !claim && st.mode === 'attach'){
+                unplaceClaim(n, idx);
+              }
+            } else {
+              // bulle d'indice ; si un argument est déjà sélectionné pour échange, compléter l'échange
+              if(st.mode !== 'attach' && st.selPlaced !== null && st.selPlaced !== undefined &&
+                 st.placed[st.selPlaced] && st.placed[idx] &&
+                 st.placed[st.selPlaced].parent === st.placed[idx].parent){
+                swapPlaced(n, st.selPlaced, idx);
+                st.selPlaced = null;
+              } else {
+                showClaimTip(n, idx, e2.clientX, e2.clientY);
+              }
+            }
+          }
+          el.addEventListener('pointermove', mv);
+          el.addEventListener('pointerup', up);
+          el.addEventListener('pointercancel', up);
+        });
+        if(st.selPlaced === idx) el.classList.add('selarc');
+        st['arc' + idx] = el;
+        drawNode(d.claims[idx].id, b1, b2, depth + 1);
+      }
+      function drawSlot(stance){
+        if(st.mode === 'order') return;   // niveau 2 : pas de rattachement possible, pas de zone
+        var b1 = cursor + .8, b2 = Math.max(cursor + 1.5, cursor + slotW - .8);
+        cursor += slotW;
+        if(b2 - b1 < 1) return;
+        var el = document.createElementNS(NS, 'path');
+        el.setAttribute('d', bandPath(C, C, band[0], band[1], b1, b2));
+        el.setAttribute('fill', KI_FILL[stance]);
+        el.setAttribute('stroke', KI_COL[stance]);
+        el.setAttribute('stroke-width', '2');
+        el.setAttribute('stroke-dasharray', '6 4');
+        el.setAttribute('class', 'slot');
+        el.dataset.parent = parentId;
+        el.dataset.stance = stance;
+        el.dataset.color = KI_COL[stance];
+        el.dataset.fill = KI_FILL[stance];
+        el.title = 'Ajouter un argument ' + (stance === 'pour' ? 'POUR' : 'CONTRE') +
+                   (parentId === 'root' ? ' la thèse centrale' : ' le point « ' + tipText(n, parentId) + ' »');
+        st.svgEl.appendChild(el);
+        var pos = polar(C, C, (band[0] + band[1]) / 2, (b1 + b2) / 2);
+        var sign = document.createElementNS(NS, 'text');
+        sign.setAttribute('x', pos[0]); sign.setAttribute('y', pos[1] + 5);
+        sign.setAttribute('text-anchor', 'middle');
+        sign.setAttribute('class', 'sidelab'); sign.setAttribute('fill', KI_COL[stance]);
+        sign.textContent = stance === 'pour' ? '+' : '\u2212';
+        sign.style.pointerEvents = 'none';
+        st.svgEl.appendChild(sign);
+        st.slots.push({ el: el, parent: parentId, stance: stance });
+        el.addEventListener('click', function(ev){
+          if(st.selChip !== null){ placeClaim(n, parentId, stance, st.selChip); }
+          else { showSlotTip(n, parentId, stance, ev.clientX, ev.clientY); }
+        });
+      }
+
+      pourKids.forEach(function(k){ drawClaim(k.i, 'pour'); });
+      drawSlot('pour');
+      contreKids.forEach(function(k){ drawClaim(k.i, 'contre'); });
+      drawSlot('contre');
+    }
+    drawNode('root', 0, 360, 0);
+
+    if(st.selChip !== null) st.svgEl.classList.add('inviting');
+  }
+
+  function placeClaim(n, parent, stance, i){
+    var st = dstate[n];
+    if(st.placed[i]) return;
+    st.placed[i] = {id: i, parent: parent, stance: stance, seq: st.seqN++};
+    st.chips[i].classList.remove('sel');
+    st.chips[i].classList.add('placed');
+    st.selChip = null;
+    renderKialo(n);
+    updateRest(n);
+  }
+
+  function moveClaim(n, i, parent, stance){
+    var st = dstate[n];
+    if(!st.placed[i]) return;
+    st.placed[i] = {id: i, parent: parent, stance: stance, seq: st.seqN++};
+    renderKialo(n);
+    updateRest(n);
+  }
+
+  function swapPlaced(n, a, b){
+    var st = dstate[n];
+    if(!st.placed[a] || !st.placed[b]) return;
+    var t = st.placed[a].seq;
+    st.placed[a].seq = st.placed[b].seq;
+    st.placed[b].seq = t;
+    EDITS.layout.push({op: 'swap', level: n, a: a, b: b, at: new Date().toISOString()});
+    renderKialo(n);
+    toast('Arguments ' + (a + 1) + ' et ' + (b + 1) + ' échangés.');
+  }
+
+  function selectPlacedClaim(n, i){
+    var st = dstate[n];
+    if(st.selPlaced === i){ st.selPlaced = null; }
+    else if(st.selPlaced !== null && st.selPlaced !== undefined && st.placed[st.selPlaced]){
+      var a = st.selPlaced;
+      if(st.placed[a].parent === st.placed[i].parent && a !== i){
+        swapPlaced(n, a, i);
+        st.selPlaced = null;
+      } else {
+        st.selPlaced = i;
+        toast('Ces deux arguments n\u2019ont pas le même point parent. Sélectionnez un argument du même point pour l\u2019échanger.');
+      }
+    } else {
+      st.selPlaced = i;
+      toast('Argument ' + (i + 1) + ' sélectionné : cliquez un autre argument du même point pour les échanger, ou glissez-le directement.');
+    }
+    renderKialo(n);
+  }
+
+  /* ---------- BULLES D'INDICE ---------- */
+  var kialoTip = null;
+  function closeTip(){ if(kialoTip){ kialoTip.remove(); kialoTip = null; } }
+  document.addEventListener('pointerdown', function(e){
+    if(kialoTip && !kialoTip.contains(e.target)) closeTip();
+  }, true);
+  window.addEventListener('scroll', closeTip, true);
+
+  function tipText(n, parentId){
+    if(parentId === 'root') return DEBATES[n].question.join(' ');
+    var c = DEBATES[n].claims.filter(function(x){ return x.id === parentId; })[0];
+    return c ? c.t : '';
+  }
+
+  function showTip(x, y, html){
+    closeTip();
+    var t = document.createElement('div');
+    t.className = 'kialo-tip';
+    t.innerHTML = html;
+    document.body.appendChild(t);
+    var w = t.offsetWidth || 280, h = t.offsetHeight || 100;
+    t.style.left = Math.max(8, Math.min(window.innerWidth - w - 10, x - w / 2)) + 'px';
+    t.style.top = Math.max(8, Math.min(window.innerHeight - h - 10, y + 14)) + 'px';
+    kialoTip = t;
+    setTimeout(closeTip, 9000);
+  }
+
+  function showSlotTip(n, parent, stance, x, y){
+    var lbl = stance === 'pour' ? 'POUR' : 'CONTRE';
+    var verb = stance === 'pour' ? 'soutient' : 's\u2019oppose à';
+    showTip(x, y,
+      '<b>Zone d\u2019ajout ' + lbl + '</b><br>' +
+      'Indice : cherchez dans la pioche un argument qui <b>' + verb + '</b> ce point :<br>' +
+      '<i>« ' + tipText(n, parent) + ' »</i>' +
+      '<small>Cliquez un argument de la pioche, puis cette zone.</small>');
+  }
+
+  function showClaimTip(n, idx, x, y){
+    var st = dstate[n], d = DEBATES[n], c = d.claims[idx];
+    var p = st.placed[idx];
+    var html = '<b>Argument ' + (idx + 1) + '</b><br><i>« ' + c.t + ' »</i>';
+    if(p){
+      html += '<br>Il est posé comme argument <b>' + (p.stance === 'pour' ? 'POUR' : 'CONTRE') +
+              '</b> le point : <i>« ' + tipText(n, p.parent) + ' »</i>';
+    }
+    var acts = '';
+    if(p && st.mode === 'attach'){
+      acts = '<button type="button" class="tip-act" data-act="detach">↩ Renvoyer dans la pioche</button>';
+    } else if(p && st.mode !== 'attach'){
+      if(st.selPlaced === idx){
+        acts = '<button type="button" class="tip-act" data-act="unselect">✕ Annuler la sélection</button>';
+      } else {
+        acts = '<button type="button" class="tip-act" data-act="swap">⇄ Sélectionner pour échanger</button>';
+      }
+    }
+    showTip(x, y, html + acts);
+    if(!kialoTip) return;
+    var btn = kialoTip.querySelector('.tip-act');
+    if(btn){
+      btn.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var act = btn.dataset.act;
+        closeTip();
+        if(act === 'detach'){ unplaceClaim(n, idx); }
+        if(act === 'swap'){ selectPlacedClaim(n, idx); }
+        if(act === 'unselect'){ st.selPlaced = null; renderKialo(n); }
+      });
+    }
+  }
+
+  function unplaceClaim(n, i){
+    var st = dstate[n];
+    if(!st.placed[i]) return;
+    // détacher aussi les descendants (ils deviendraient orphelins)
+    var pile = [i];
+    while(pile.length){
+      var cur = pile.pop();
+      st.chips[cur].classList.remove('placed');
+      delete st.placed[cur];
+      Object.keys(st.placed).forEach(function(k){
+        if(String(st.placed[k].parent) === String(d.claims[cur].id)) pile.push(st.placed[k].id);
+      });
+    }
+    renderKialo(n);
+    updateRest(n);
+  }
+
+  function buildChips(n){
+    var d = DEBATES[n], st = dstate[n];
+    var box = document.getElementById('chips' + n);
+    box.innerHTML = '';
+    st.chips = [];
+    st.order.forEach(function(i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip';
+      b.textContent = (i + 1) + '. ' + d.claims[i].t;
+      b.title = 'Glissez vers une zone + (pour) ou \u2212 (contre), ou cliquez puis choisissez le point parent';
+      b.dataset.i = i;
+      b.addEventListener('pointerdown', function(e){
+        if(b.classList.contains('placed') || st.validated) return;
+        e.preventDefault();
+        b.setPointerCapture(e.pointerId);
+        var startX = e.clientX, startY = e.clientY, ghost = null, moved = false;
+        var drag = function(ev){
+          if(!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 8) return;
+          moved = true;
+          if(!ghost){
+            ghost = document.createElement('div');
+            ghost.className = 'ghost';
+            ghost.textContent = b.textContent;
+            document.body.appendChild(ghost);
+          }
+          ghost.style.left = (ev.clientX + 14) + 'px';
+          ghost.style.top = (ev.clientY + 14) + 'px';
+          var over = document.elementFromPoint(ev.clientX, ev.clientY);
+          box.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('sel'); });
+          st.svgEl.querySelectorAll('.slot').forEach(function(x){ x.classList.remove('hovering'); });
+          var sl = over && over.closest ? over.closest('.slot') : null;
+          if(sl){ sl.classList.add('hovering'); }
+        };
+        var drop = function(ev){
+          b.removeEventListener('pointermove', drag);
+          b.removeEventListener('pointerup', drop);
+          b.removeEventListener('pointercancel', drop);
+          if(ghost) ghost.remove();
+          st.svgEl.querySelectorAll('.slot').forEach(function(x){ x.classList.remove('hovering'); });
+          if(moved){
+            var over = document.elementFromPoint(ev.clientX, ev.clientY);
+            var sl = over && over.closest ? over.closest('.slot') : null;
+            if(sl){
+              var rec = st.slots.filter(function(x){ return x.el === sl; })[0];
+              if(rec) placeClaim(n, rec.parent, rec.stance, i);
+            } else {
+              selectChip(n, i);
+            }
+          } else {
+            selectChip(n, i);
+          }
+        };
+        b.addEventListener('pointermove', drag);
+        b.addEventListener('pointerup', drop);
+        b.addEventListener('pointercancel', drop);
+      });
+      st.chips[i] = b;
+      box.appendChild(b);
+    });
+  }
+
+  function selectChip(n, i){
+    var st = dstate[n];
+    var deja = (st.selChip === i);
+    st.chips.forEach(function(x){ x.classList.remove('sel'); });
+    st.selChip = deja ? null : i;
+    if(!deja) st.chips[i].classList.add('sel');
+    st.svgEl.classList.toggle('inviting', st.selChip !== null);
+  }
+
+  function updateRest(n){
+    var st = dstate[n];
+    var rest = st.chips.filter(function(c){ return !c.classList.contains('placed'); }).length;
+    var el = document.getElementById('rest' + n);
+    if(st.mode !== 'attach' && rest === 0){
+      el.textContent = 'Tous les arguments sont dans la carte : rétablissez leur ordre (glissez un argument sur un autre du même point).';
+    } else {
+      el.textContent = 'Arguments à rattacher : ' + rest + ' / ' + st.chips.length;
+    }
+  }
+
+  function resetDebate(n){
+    var st = dstate[n];
+    if(st.mode === 'order'){ initPlacement(n); }
+    else { st.placed = {}; }
+    st.selChip = null; st.selPlaced = null; st.attempts = 0;
+    st.order = st.order.map(function(x){ return x; }).sort(function(){ return Math.random() - .5; });
+    buildChips(n);
+    if(st.mode === "order"){ st.chips.forEach(function(c){ c.classList.add('placed'); }); }
+    renderKialo(n);
+    updateRest(n);
+    var v = document.getElementById('verdict' + n);
+    v.className = 'verdict'; v.textContent = '';
+    document.getElementById('pos' + n).classList.remove('on');
+    document.getElementById('ok' + n).classList.remove('on');
+  }
+
+
+  /* ---------- DIAPORAMA HORIZONTAL DES PARAGRAPHES ---------- */
+  function makeSliders(){
+    [1, 2, 3].forEach(function(n){
+      var part = document.getElementById('part' + n);
+      var debate = document.getElementById('deb' + n);
+      var gate = document.getElementById('gate' + n);
+      var blocks = Array.prototype.slice.call(part.querySelectorAll('.read-block'));
+
+      var slider = document.createElement('div'); slider.className = 'slider';
+      var track = document.createElement('div'); track.className = 'track';
+
+      // barre de progression interactive au-dessus du diaporama
+      var pbar = document.createElement('div'); pbar.className = 'pbar';
+      var fill = document.createElement('div'); fill.className = 'pbar-fill';
+      pbar.appendChild(fill);
+      var lbl = document.createElement('span'); lbl.className = 'pbar-lbl'; lbl.textContent = '0 %';
+      pbar.appendChild(lbl);
+      pbar.addEventListener('click', function(e){
+        var r = pbar.getBoundingClientRect();
+        var frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        var total = track.children.length;
+        var w = slider.clientWidth || 1;
+        track.scrollTo({left: Math.floor(frac * total) * w, behavior: 'smooth'});
+      });
+      function buildBar(){
+        Array.prototype.forEach.call(pbar.querySelectorAll('.pbar-seg'), function(s){ s.remove(); });
+        var total = track.children.length;
+        for(var i = 0; i < total; i++){
+          (function(idx){
+            var seg = document.createElement('div');
+            seg.className = 'pbar-seg' + (idx === total - 1 ? ' seg-deb' : '');
+            seg.style.left = (idx * 100 / total) + '%';
+            seg.style.width = (100 / total) + '%';
+            seg.title = 'Diapo ' + (idx + 1) + ' / ' + total;
+            seg.onclick = function(e){
+              e.stopPropagation();
+              var w = slider.clientWidth || 1;
+              track.scrollTo({left: idx * w, behavior: 'smooth'});
+            };
+            pbar.appendChild(seg);
+          })(i);
+        }
+      }
+      buildBar();
+      blocks.forEach(function(b){
+        var sl = document.createElement('div'); sl.className = 'slide';
+        sl.appendChild(b); track.appendChild(sl);
+      });
+      var dslide = document.createElement('div'); dslide.className = 'slide';
+      dslide.appendChild(debate); track.appendChild(dslide);
+
+      // barre de navigation : flèches, points, compteur
+      var nav = document.createElement('div'); nav.className = 'nav';
+      var prev = document.createElement('button'); prev.className = 'arrow'; prev.textContent = '←'; prev.type = 'button';
+      var dots = document.createElement('span'); dots.className = 'dots';
+      var next = document.createElement('button'); next.className = 'arrow'; next.textContent = '→'; next.type = 'button';
+      var counter = document.createElement('span'); counter.className = 'counter';
+      var nSlides = track.children.length;
+      for(var i = 0; i < nSlides; i++){
+        var dt = document.createElement('button'); dt.type = 'button'; dt.className = 'dot2';
+        dt.onclick = (function(idx){
+          return function(){
+            var w = slider.clientWidth || 1;
+            track.scrollTo({left: idx * w, behavior: 'smooth'});
+          };
+        })(i);
+        dots.appendChild(dt);
+      }
+      nav.appendChild(prev); nav.appendChild(dots); nav.appendChild(next); nav.appendChild(counter);
+
+      slider.appendChild(pbar);
+      slider.appendChild(track);
+      part.insertBefore(slider, gate);
+      part.insertBefore(nav, gate);
+
+      function cur(){
+        var w = slider.clientWidth || 1;
+        return Math.max(0, Math.min(track.children.length - 1, Math.round(track.scrollLeft / w)));
+      }
+      function refresh(){
+        var c = cur();
+        var total = track.children.length;
+        counter.textContent = (c + 1) + ' / ' + total;
+        fill.style.width = ((c + 1) / total * 100) + '%';
+        lbl.textContent = Math.round((c + 1) / total * 100) + ' %';
+        prev.disabled = (c === 0);
+        next.disabled = (c === total - 1);
+        Array.prototype.forEach.call(dots.children, function(dt, i){
+          dt.classList.toggle('on', i === c);
+        });
+      }
+      prev.onclick = function(){ var w = slider.clientWidth || 1; track.scrollTo({left: (cur() - 1) * w, behavior: 'smooth'}); };
+      next.onclick = function(){ var w = slider.clientWidth || 1; track.scrollTo({left: (cur() + 1) * w, behavior: 'smooth'}); };
+      track.addEventListener('scroll', function(){ window.requestAnimationFrame(refresh); });
+      window.addEventListener('resize', refresh);
+      refresh();
+      SLIDERS[n] = {slider: slider, track: track, dots: dots, counter: counter, refresh: refresh, buildBar: buildBar};
+    });
+  }
+  var SLIDERS = {};
+  makeSliders();
+
+  function rebuildNav(part){
+    var s = SLIDERS[part]; if(!s) return;
+    s.dots.innerHTML = '';
+    var count = s.track.children.length;
+    for(var i = 0; i < count; i++){
+      (function(idx){
+        var dt = document.createElement('button'); dt.type = 'button'; dt.className = 'dot2';
+        dt.onclick = function(){ var w = s.slider.clientWidth || 1; s.track.scrollTo({left: idx * w, behavior: 'smooth'}); };
+        s.dots.appendChild(dt);
+      })(i);
+    }
+    if(s.buildBar) s.buildBar();
+    s.refresh();
+  }
+
+  [1, 2, 3].forEach(buildDebate);
+
+  /* Effets Pronote : grand ✔ et confettis */
+  function bigTick(){
+    var t = document.createElement('div');
+    t.className = 'bigtick'; t.textContent = '✔';
+    document.body.appendChild(t);
+    setTimeout(function(){ t.remove(); }, 1100);
+  }
+  function party(container){
+    var box = document.createElement('div');
+    box.className = 'party';
+    var colors = ['#006400', '#4a9d4a', '#c9a227', '#2e7d32', '#8a1c1c'];
+    for(var i = 0; i < 18; i++){
+      var p = document.createElement('i');
+      p.style.left = (5 + Math.random() * 90) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * .3) + 's';
+      box.appendChild(p);
+    }
+    container.appendChild(box);
+    setTimeout(function(){ box.remove(); }, 1600);
+  }
+
+  function validateDebate(part){
+    var d = DEBATES[part], st = dstate[part], verdict = document.getElementById('verdict' + part);
+    var unplaced = st.chips.filter(function(c){ return !c.classList.contains('placed'); }).length;
+    // vérification intermédiaire : les arguments non posés ne bloquent pas le contrôle
+    var allGood = true, goodCount = 0, placedCount = 0, wrongIds = [];
+    Object.keys(st.placed).forEach(function(k){
+      var p = st.placed[k], f = d.claims[p.id];
+      placedCount++;
+      var ok = (f.parent === p.parent && f.s === p.stance);
+      if(ok){ goodCount++; } else { allGood = false; wrongIds.push(p.id); }
+    });
+    // contrôle de l'ordre (niveaux de jeu 2 et 3)
+    var orderGood = true, misplaced = [];
+    if(st.mode === 'order' || st.mode === 'full'){
+      var byParent = {};
+      d.claims.forEach(function(f, i){
+        if(!byParent[f.parent]) byParent[f.parent] = [];
+        byParent[f.parent].push(i);
+      });
+      Object.keys(byParent).forEach(function(pp){
+        var expected = byParent[pp];
+        var actual = expected.filter(function(i){ return st.placed[i]; })
+          .sort(function(a, b){ return st.placed[a].seq - st.placed[b].seq; });
+        actual.forEach(function(id, j){
+          if(id !== expected[j]){ orderGood = false; misplaced.push(id); }
+        });
+      });
+      if(!orderGood) allGood = false;
+    }
+    // marque les arcs
+    Object.keys(st.placed).forEach(function(k){
+      var p = st.placed[k], f = d.claims[p.id];
+      var arc = st['arc' + p.id];
+      if(!arc) return;
+      arc.classList.remove('good', 'bad');
+      var attachOk = (f.parent === p.parent && f.s === p.stance);
+      var ordOk = misplaced.indexOf(p.id) === -1;
+      arc.classList.add(attachOk && ordOk ? 'good' : 'bad');
+    });
+    st.attempts++;
+    document.getElementById('tries' + part).style.display = 'inline';
+    document.getElementById('tries' + part).textContent = '· Essais : ' + st.attempts;
+    if(allGood && unplaced === 0){
+      st.validated = true;
+      verdict.className = 'verdict ok';
+      var MSG = {
+        attach: '✔ Niveau de jeu 1 réussi : chaque argument est rattaché au bon point, du bon côté. Niveau de jeu 2 déverrouillé !',
+        order:  '✔ Niveau de jeu 2 réussi : la progression du débat est rétablie, argument par argument. Niveau de jeu 3 déverrouillé !',
+        full:   '✔ Niveau de jeu 3 réussi : le grand débat est reconstitué, rattachements et ordre. Partie gagnée !'
+      };
+      verdict.textContent = MSG[st.mode] || MSG.attach;
+      var pos = document.getElementById('pos' + part);
+      pos.innerHTML = '';
+      var lbl = document.createElement('span');
+      lbl.className = 'pos-lbl';
+      lbl.textContent = 'Et vous, où vous situez-vous sur la thèse centrale ? (enregistré dans l\u2019export)';
+      pos.appendChild(lbl);
+      [['pour', 'Plutôt POUR'], ['contre', 'Plutôt CONTRE'], ['indécis', 'Indécis']].forEach(function(o){
+        var b = document.createElement('button');
+        b.textContent = o[1];
+        b.onclick = function(){
+          st.position = o[0];
+          pos.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+          b.classList.add('on');
+        };
+        pos.appendChild(b);
+      });
+      pos.classList.add('on');
+      document.getElementById('ok' + part).classList.add('on');
+      var cb = document.querySelector('#ok' + part + ' .btn');
+      if(cb) cb.classList.add('blink');
+      markLevel(part, 'done');
+      bigTick();
+      party(document.getElementById('deb' + part));
+    } else {
+      verdict.className = 'verdict ko';
+      var detail;
+      var pioche = unplaced > 0 ? ' (' + unplaced + ' argument' + (unplaced > 1 ? 's' : '') + ' encore dans la pioche, non vérifié' + (unplaced > 1 ? 's' : '') + ')' : '';
+      if(placedCount === 0){
+        detail = '✘ Aucun argument posé : la vérification se fait au fil de l\u2019eau, rattachez un premier argument puis revérifiez.';
+      }
+      else if(allGood && unplaced > 0){
+        detail = '✔ Pour l\u2019instant, tout ce qui est posé est correct : ' + goodCount + ' / ' + placedCount + pioche + '. Continuez !';
+      }
+      else if(st.mode === 'order'){
+        detail = '✘ ' + (placedCount - misplaced.length) + ' bien ordonné' + ((placedCount - misplaced.length) > 1 ? 's' : '') + ' sur ' + placedCount + pioche + '. Les arguments mal positionnés dans la progression clignotent en rouge : glissez un argument sur un autre du même point pour les échanger.';
+      } else if(st.mode === 'full'){
+        detail = '✘ ' + goodCount + ' bien rattaché' + (goodCount > 1 ? 's' : '') + ' sur ' + placedCount + pioche + '. Ordre à corriger : les arguments en mauvaise position (rouge) s\u2019échangent par glisser-déposer. Les erreurs de rattachement retournent dans la pioche.';
+      } else {
+        detail = '✘ ' + goodCount + ' bien rattaché' + (goodCount > 1 ? 's' : '') + ' sur ' + placedCount + pioche + '. Les arguments mal rattachés (mauvais point parent ou mauvais côté) clignotent en rouge, avec leurs descendants, et retournent dans la pioche.';
+      }
+      verdict.className = (allGood && unplaced > 0) ? 'verdict ok' : 'verdict ko';
+      verdict.textContent = detail;
+      document.getElementById('ok' + part).classList.remove('on');
+      setTimeout(function(){
+        wrongIds.forEach(function(id){ unplaceClaim(part, id); });
+      }, 1400);
+    }
+  }
+
+  function markLevel(n, cls){
+    var el = document.getElementById('lvl'+n);
+    el.className = 'lvl ' + cls;
+    el.querySelector('.st').textContent = (cls === 'done') ? '✔' : '●';
+    var next = document.getElementById('lvl'+(n+1));
+    if(next && cls === 'done'){
+      next.className = 'lvl active';
+      next.querySelector('.st').textContent = '●';
+    }
+  }
+
+  function goPart(n){
+    for(var i=1; i<=3; i++){ document.getElementById('part'+i).classList.remove('on'); }
+    document.getElementById('part4').style.display = (n === 4) ? 'block' : 'none';
+    if(n === 4){
+      markLevel(3,'done');
+      var l4 = document.getElementById('lvl4');
+      l4.className = 'lvl done'; l4.querySelector('.st').textContent = '✔';
+      var ret = document.querySelector('.blog-return');
+      bigTick();
+      party(ret);
+      window.scrollTo({top:0, behavior:'smooth'});
+      return;
+    }
+    document.getElementById('part'+n).classList.add('on');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  /* ---------- Réactions emoji par paragraphe + export JSON ---------- */
+  var reactions = {};          // {id: {titre, lu, reaction}}
+  var REACTIONS = [
+    {key:'up',   emoji:'👍', label:'Pouce haut : clair et convaincant'},
+    {key:'down', emoji:'👎', label:'Pouce bas : difficile ou peu convaincant'},
+    {key:'q',    emoji:'❓', label:'Question : à revoir ou à questionner'}
+  ];
+
+  document.querySelectorAll('.read-block').forEach(function(block, i){
+    var part = block.querySelector('.read').getAttribute('data-part');
+    // identifiant simple et stable : niveau + numéro du bloc dans la page
+    var id = 'n' + part + '-p' + (i + 1);
+    var titre = block.querySelector('.strong-tag').textContent.trim();
+    var box = block.querySelector('.read');
+
+    reactions[id] = {titre: titre, lu: false, reactions: []};
+
+    box.addEventListener('change', function(){
+      reactions[id].lu = box.checked;
+    });
+
+    var row = block.querySelector('.check-row');
+    var wrap = document.createElement('span');
+    wrap.className = 'reactions';
+    REACTIONS.forEach(function(r){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = r.emoji; b.title = r.label;
+      b.setAttribute('aria-label', r.label + ' — ' + titre);
+      b.onclick = function(){
+        // plusieurs émojis peuvent être sélectionnés à la fois ; recliquer désélectionne
+        var arr = reactions[id].reactions;
+        var idx = arr.indexOf(r.key);
+        if(idx >= 0){
+          arr.splice(idx, 1);
+          b.classList.remove('on');
+        } else {
+          arr.push(r.key);
+          b.classList.add('on');
+          b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+        }
+      };
+      wrap.appendChild(b);
+    });
+    row.appendChild(wrap);
+
+    // flèches avancer / reculer à côté des émojis
+    var nav2 = document.createElement('span');
+    nav2.className = 'slide-nav';
+    var back = document.createElement('button');
+    back.type = 'button'; back.textContent = '←'; back.title = 'Paragraphe précédent';
+    back.onclick = function(){ slideMove(block, -1); };
+    var fwd = document.createElement('button');
+    fwd.type = 'button'; fwd.textContent = '→'; fwd.title = 'Paragraphe suivant';
+    fwd.onclick = function(){ slideMove(block, 1); };
+    nav2.appendChild(back); nav2.appendChild(fwd);
+    row.appendChild(nav2);
+  });
+
+  // défilement du diaporama à partir d'un paragraphe
+  function slideMove(block, dir){
+    var slider = block.closest('.slider'); if(!slider) return;
+    var track = slider.querySelector('.track');
+    var w = slider.clientWidth || 1;
+    var target = (Math.round(track.scrollLeft / w) + dir) * w;
+    track.scrollTo({left: Math.max(0, target), behavior: 'smooth'});
+  }
+
+  // Bouton d'export des données
+  function jsonName(){
+    var t = document.querySelector('.hero h1').textContent.trim()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9 ]/g, '').trim().replace(/\s+/g, '-').slice(0, 60);
+    var d = new Date();
+    var pad = function(x){ return (x < 10 ? '0' : '') + x; };
+    return 'lecon-' + t + '-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) +
+           '_' + pad(d.getHours()) + 'h' + pad(d.getMinutes()) + '.json';
+  }
+
+  function exportJSON(){
+    var data = {
+      activite: 'Leçon interactive — La nature ou les grands hommes ?',
+      titre: document.querySelector('.hero h1').textContent.trim(),
+      edition: EDITS,
+      exporte: new Date().toISOString(),
+      paragraphes: reactions,
+      qcm: {},
+      debats: {}
+    };
+    // état de validation des QCM, si déjà passés
+    [1,2,3].forEach(function(n){
+      var ok = document.getElementById('ok'+n).classList.contains('on');
+      data.qcm['niveau'+n] = ok ? 'valide' : 'non valide';
+      data.debats['niveau'+n] = {
+        valide: dstate[n] && dstate[n].validated ? 'oui' : 'non',
+        essais: dstate[n] ? dstate[n].attempts : 0,
+        position: dstate[n] && dstate[n].position ? dstate[n].position : null,
+        arguments: DEBATES[n].claims.map(function(f, i){
+          var p = dstate[n] && dstate[n].placed[i];
+          return {
+            fragment: f.t,
+            parent_attendu: f.parent, stance_attendue: f.s,
+            parent_place: p ? p.parent : null, stance_place: p ? p.stance : null,
+            ordre_place: p ? p.seq : null,
+            correct: p ? (f.parent === p.parent && f.s === p.stance) : null
+          };
+        })
+      };
+    });
+    var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = jsonName();
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(a.href);
+  }
+
+  /* ================= MODE ÉDITION (cheat code : 5 clics sur le titre) ================= */
+  var EDITS = {breaks: [], votes: [], prompts: [], texts: []};
+
+  /* éléments de texte éditables : capture initiale + identifiants stables */
+  var EDIT_SEL = '.hero h1, .hero .kicker, .hero p.sub, .hero .byline, .problem h4, .problem p, ' +
+                 '.read-block .strong-tag, .read-block p, .debate h4, .debate h5, .debate .consigne, ' +
+                 '.list-card h3, .list-card li, .lede, blockquote, blockquote cite, footer p, ' +
+                 'h2.seq-title, .part h3, .blog-return h3, .final-badge b, .final-badge span, ' +
+                 '.part-ok, .gate, .pos-lbl';
+  var ORIG = {};
+  document.querySelectorAll(EDIT_SEL).forEach(function(el, i){
+    el.dataset.eid = 'e' + i;
+    ORIG['e' + i] = el.innerHTML;
+    el.addEventListener('input', function(){
+      var found = EDITS.texts.filter(function(t){ return t.eid === el.dataset.eid; })[0];
+      if(found){ found.html = el.innerHTML; }
+      else { EDITS.texts.push({eid: el.dataset.eid, original: ORIG[el.dataset.eid], html: el.innerHTML}); }
+    });
+  });
+  /* blocs déplaçables : identifiants d'emplacement */
+  var bidN = 0;
+  document.querySelectorAll('[data-eid]').forEach(function(el){
+    el.dataset.bid = el.dataset.eid;
+  });
+  document.querySelectorAll('.problem, .read-block, .list-card, .timeline, blockquote, section, .lede, footer .wrap, main.wrap, .hero')
+    .forEach(function(el){
+      if(!el.dataset.bid) el.dataset.bid = 'b' + (bidN++);
+    });
+
+  function makeEditable(el){
+    if(!el.dataset.eid){
+      el.dataset.eid = 'x' + (bidN++);
+      el.dataset.bid = el.dataset.bid || el.dataset.eid;
+      ORIG[el.dataset.eid] = el.innerHTML;
+      el.addEventListener('input', function(){
+        var found = EDITS.texts.filter(function(t){ return t.eid === el.dataset.eid; })[0];
+        if(found){ found.html = el.innerHTML; }
+        else { EDITS.texts.push({eid: el.dataset.eid, original: ORIG[el.dataset.eid], html: el.innerHTML}); }
+      });
+    }
+  }
+
+  var editMode = false, titleClicks = 0, clickTimer = null;
+  var heroTitle = document.querySelector('.hero h1');
+  heroTitle.style.cursor = 'pointer';
+  heroTitle.title = 'Cliquez 5 fois pour ouvrir le mode édition';
+  heroTitle.addEventListener('click', function(){
+    titleClicks++;
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(function(){ titleClicks = 0; }, 1800);
+    if(titleClicks >= 5){
+      titleClicks = 0;
+      toggleEditMode();
+    }
+  });
+
+  var badge = document.createElement('div');
+  badge.className = 'edit-badge';
+  badge.textContent = '✎ Mode édition — cliquer pour quitter';
+  badge.onclick = toggleEditMode;
+  document.body.appendChild(badge);
+
+  function toggleEditMode(){
+    editMode = !editMode;
+    document.body.classList.toggle('editing', editMode);
+    badge.classList.toggle('on', editMode);
+    document.querySelectorAll('[data-eid]').forEach(function(el){
+      el.contentEditable = editMode ? 'true' : 'false';
+    });
+    if(editMode){
+      buildEditLines(); buildHandles();
+      toast('Mode édition activé : textes modifiables, blocs déplaçables, palette de création en bas à gauche.');
+    } else {
+      removeEditLines(); removeHandles();
+      toast('Mode édition désactivé.');
+    }
+  }
+
+  function removeEditLines(){
+    document.querySelectorAll('.edit-line').forEach(function(e){ e.remove(); });
+  }
+
+  function keyOf(el){
+    return (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+  }
+
+  function toast(msg){
+    var t = document.createElement('div');
+    t.className = 'toast'; t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function(){ t.remove(); }, 2600);
+  }
+
+  /* ligne de commandes sous un élément */
+  function addEditLine(el, canBreak){
+    if(el.querySelector(':scope > .edit-line') || el.previousElementSibling && el.previousElementSibling.classList && el.previousElementSibling.classList.contains('edit-line')) return;
+    var key = keyOf(el);
+    var line = document.createElement('div');
+    line.className = 'edit-line';
+    var info = document.createElement('span');
+    info.className = 'edit-key'; info.title = key; info.textContent = '✎ ' + key.slice(0, 26) + '…';
+    line.appendChild(info);
+    if(canBreak){
+      var br = document.createElement('button');
+      br.type = 'button'; br.textContent = '⏎';
+      br.title = 'Break ⏎ : placer le reste du contenu dans une nouvelle diapo';
+      var sel = document.createElement('select');
+      sel.className = 'trans-sel';
+      [['scroll', 'Défilement'], ['fade', 'Fondu'], ['zoom', 'Zoom'], ['flip', 'Retournement']].forEach(function(o){
+        var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op);
+      });
+      br.onclick = function(){ splitSlide(el, sel.value, true); };
+      line.appendChild(br); line.appendChild(sel);
+    }
+    [['up', '👍', 'Vote + (enregistré dans le JSON)'],
+     ['down', '👎', 'Vote - (enregistré dans le JSON)'],
+     ['ai', '❓', 'Demande de développement à l\u2019IA (prompt enregistré dans le JSON)']].forEach(function(r){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = r[1]; b.title = r[2];
+      b.onclick = function(){
+        if(r[0] === 'ai'){ promptAI(key, line); return; }
+        EDITS.votes.push({key: key, vote: r[0], at: new Date().toISOString()});
+        toast(r[1] + ' enregistré pour : « ' + key.slice(0, 34) + '… »');
+      };
+      line.appendChild(b);
+    });
+    el.parentNode.insertBefore(line, el.nextSibling);
+  }
+
+  function promptAI(key, line){
+    var wrap = document.createElement('span');
+    wrap.className = 'ai-wrap';
+    var inp = document.createElement('input');
+    inp.type = 'text'; inp.placeholder = 'Prompt IA : développer ce point…';
+    var ok = document.createElement('button');
+    ok.type = 'button'; ok.textContent = '✓'; ok.title = 'Enregistrer le prompt';
+    ok.onclick = function(){
+      if(inp.value.trim()){
+        EDITS.prompts.push({key: key, prompt: inp.value.trim(), at: new Date().toISOString()});
+        toast('Prompt IA enregistré pour : « ' + key.slice(0, 34) + '… »');
+      }
+      wrap.remove();
+    };
+    wrap.appendChild(inp); wrap.appendChild(ok);
+    line.appendChild(wrap);
+    inp.focus();
+  }
+
+  function buildEditLines(){
+    removeEditLines();
+    document.querySelectorAll('.part').forEach(function(part){
+      part.querySelectorAll('.read-block').forEach(function(block){
+        Array.prototype.forEach.call(block.querySelectorAll('p'), function(p){ addEditLine(p, true); });
+        addEditLine(block, false);
+      });
+      var deb = part.querySelector('.debate');
+      if(deb) addEditLine(deb, false);
+    });
+    var pb = document.querySelector('.problem');
+    if(pb) addEditLine(pb, false);
+    document.querySelectorAll('.list-card').forEach(function(c){
+      Array.prototype.forEach.call(c.querySelectorAll('li'), function(li){ addEditLine(li, false); });
+    });
+  }
+
+  /* break : le reste du contenu part dans une nouvelle diapo */
+  function splitSlide(el, trans, record){
+    var slide = el.closest('.slide');
+    if(!slide){ toast('Break impossible ici (élément hors diaporama).'); return; }
+    var rest = [];
+    var sib = el.nextElementSibling;
+    while(sib){
+      if(sib.classList && sib.classList.contains('edit-line')){ sib = sib.nextElementSibling; continue; }
+      rest.push(sib); sib = sib.nextElementSibling;
+    }
+    if(rest.length === 0){ toast('Rien à déplacer : ce paragraphe est le dernier du bloc.'); return; }
+    var track = slide.parentElement;
+    var part = slide.closest('.part');
+    var pn = part ? part.id.replace('part', '') : null;
+    // nouveau bloc + nouvelle diapo
+    var newBlock = document.createElement('div'); newBlock.className = 'read-block';
+    var tag = document.createElement('span'); tag.className = 'strong-tag'; tag.textContent = '(suite)';
+    newBlock.appendChild(tag);
+    rest.forEach(function(r){ newBlock.appendChild(r); });
+    var newSlide = document.createElement('div'); newSlide.className = 'slide';
+    newSlide.appendChild(newBlock);
+    slide.parentNode.insertBefore(newSlide, slide.nextSibling);
+    if(record){
+      EDITS.breaks.push({key: keyOf(el), transition: trans, at: new Date().toISOString()});
+    }
+    if(pn){ rebuildNav(pn); updateGate(parseInt(pn, 10)); }
+    if(editMode) buildEditLines();
+    // défilement vers la nouvelle diapo avec la transition choisie
+    var w = track.parentElement.clientWidth || 1;
+    var idx = Array.prototype.indexOf.call(track.children, newSlide);
+    track.scrollTo({left: idx * w, behavior: 'smooth'});
+    if(trans !== 'scroll'){
+      newSlide.classList.add('anim-' + trans);
+      setTimeout(function(){ newSlide.classList.remove('anim-' + trans); }, 800);
+    }
+    toast('Nouvelle diapo créée' + (trans !== 'scroll' ? ' (transition : ' + trans + ')' : '') + '.');
+  }
+
+  function findByKey(key){
+    var found = null;
+    document.querySelectorAll('.read-block p').forEach(function(p){
+      if(!found && keyOf(p) === key) found = p;
+    });
+    return found;
+  }
+
+  function applyEdition(ed){
+    (ed.breaks || []).forEach(function(b){
+      var el = findByKey(b.key);
+      if(el) splitSlide(el, b.transition || 'scroll', false);
+    });
+    (ed.texts || []).forEach(function(t){
+      var el = document.querySelector('[data-eid="' + t.eid + '"]');
+      if(el) el.innerHTML = t.html;
+    });
+    if(ed.layout) applyLayoutOps(ed.layout);
+    EDITS.votes = EDITS.votes.concat(ed.votes || []);
+    EDITS.prompts = EDITS.prompts.concat(ed.prompts || []);
+    EDITS.texts = EDITS.texts.concat((ed.texts || []).filter(function(t){
+      return !EDITS.texts.some(function(x){ return x.eid === t.eid; });
+    }));
+  }
+
+  /* export du fichier HTML courant (état exact de la page) */
+  function downloadHTML(){
+    var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    var blob = new Blob([html], {type: 'text/html'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = jsonName().replace(/\.json$/, '.html');
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(a.href);
+    toast('Page HTML téléchargée.');
+  }
+
+  /* ================= GESTION DES EMPLACEMENTS DE BLOCS (mode édition) ================= */
+  var hoverBid = null;
+  document.addEventListener('mouseover', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-bid]') : null;
+    if(t && !t.contains(e.relatedTarget)) hoverBid = t.dataset.bid;
+  });
+
+  EDITS.layout = [];
+
+  function pathOf(el){
+    if(!el) return null;
+    if(el.id) return '#' + el.id;
+    if(el.dataset && el.dataset.bid) return '@' + el.dataset.bid;
+    var idx = Array.prototype.indexOf.call(el.parentElement ? el.parentElement.children : [], el);
+    return (el.parentElement ? pathOf(el.parentElement) : '') + '>' + el.tagName.toLowerCase() + ':nth(' + idx + ')';
+  }
+  function recordLayout(op, el, extra){
+    var rec = {op: op, bid: el.dataset.bid, at: new Date().toISOString()};
+    if(op === 'move'){
+      rec.parent = pathOf(el.parentElement);
+      rec.before = el.nextElementSibling ? (el.nextElementSibling.dataset.bid || pathOf(el.nextElementSibling)) : null;
+    }
+    if(op === 'create'){
+      var clone = el.cloneNode(true);
+      clone.querySelectorAll('.bhandle, .edit-line').forEach(function(x){ x.remove(); });
+      if(clone.classList.contains('bhandle')) clone = null;
+      rec.html = clone.outerHTML;
+      rec.parent = pathOf(el.parentElement);
+      rec.before = el.nextElementSibling ? (el.nextElementSibling.dataset.bid || pathOf(el.nextElementSibling)) : null;
+    }
+    if(op === 'addcol' || op === 'removecol'){
+      rec.parent = pathOf(el);
+      if(op === 'addcol'){
+        var c = el.lastElementChild;
+        rec.html = c.outerHTML; rec.bid = c.dataset.bid;
+      }
+    }
+    if(extra) for(var k in extra) rec[k] = extra[k];
+    EDITS.layout.push(rec);
+  }
+
+  /* poignées de bloc : déplacer, dupliquer, supprimer, colonnes */
+  function mkHandleBtn(sym, title, fn){
+    var b = document.createElement('button');
+    b.type = 'button'; b.innerHTML = sym; b.title = title;
+    b.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    b.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); fn(e); });
+    return b;
+  }
+
+  function removeHandles(){
+    document.querySelectorAll('.bhandle').forEach(function(h){ h.remove(); });
+  }
+
+  function buildHandles(){
+    removeHandles();
+    document.querySelectorAll('[data-bid]').forEach(function(el){
+      var h = document.createElement('div');
+      h.className = 'bhandle';
+      var mv = document.createElement('button');
+      mv.type = 'button'; mv.innerHTML = '✥'; mv.title = 'Déplacer ce bloc (glissez)';
+      mv.addEventListener('pointerdown', function(e){ e.stopPropagation(); startBlockDrag(el, e); });
+      mv.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); });
+      h.appendChild(mv);
+      h.appendChild(mkHandleBtn('⧉', 'Dupliquer ce bloc', function(){ duplicateBlock(el); }));
+      if(el.classList.contains('cols')){
+        h.appendChild(mkHandleBtn('＋', 'Ajouter une colonne', function(){ addCol(el); }));
+        h.appendChild(mkHandleBtn('−', 'Retirer la dernière colonne', function(){ removeCol(el); }));
+      }
+      if(el.classList.contains('wix-strip')){
+        h.appendChild(mkHandleBtn('🎨', 'Changer la couleur de fond du bandeau', function(){ cycleStripBg(el); }));
+      }
+      h.appendChild(mkHandleBtn('🗑', 'Supprimer ce bloc', function(){ deleteBlock(el); }));
+      el.appendChild(h);
+    });
+  }
+
+  function deleteBlock(el){
+    if(!confirm('Supprimer ce bloc ?')) return;
+    recordLayout('delete', el);
+    el.remove();
+    toast('Bloc supprimé (annulé en important le JSON de référence).');
+  }
+
+  function duplicateBlock(el){
+    var clone = el.cloneNode(true);
+    clone.querySelectorAll('.bhandle, .edit-line').forEach(function(x){ x.remove(); });
+    clone.removeAttribute('data-eid'); clone.removeAttribute('data-bid');
+    clone.querySelectorAll('[data-eid],[data-bid]').forEach(function(x){ x.removeAttribute('data-eid'); x.removeAttribute('data-bid'); });
+    el.insertAdjacentElement('afterend', clone);
+    clone.dataset.bid = 'x' + (bidN++);
+    clone.querySelectorAll('.col, p, h3, h4, li, blockquote, .lede').forEach(function(x){
+      if(!x.dataset.bid) x.dataset.bid = 'x' + (bidN++);
+      if(x.matches('p, h3, h4, li, blockquote, .lede')) makeEditable(x);
+    });
+    recordLayout('create', clone);
+    buildHandles();
+    toast('Bloc dupliqué.');
+  }
+
+  function addCol(colsEl){
+    var c = document.createElement('div');
+    c.className = 'col'; c.dataset.bid = 'x' + (bidN++);
+    colsEl.appendChild(c);
+    recordLayout('addcol', colsEl);
+    buildHandles();
+  }
+
+  function removeCol(colsEl){
+    if(colsEl.querySelectorAll('.col').length <= 1) return;
+    recordLayout('removecol', colsEl);
+    colsEl.lastElementChild.remove();
+    toast('Colonne retirée.');
+  }
+
+  /* déplacement d'un bloc par la poignée ✥ */
+  function startBlockDrag(block, e){
+    if(e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    var handle = e.currentTarget;
+    handle.setPointerCapture(e.pointerId);
+    var startX = e.clientX, startY = e.clientY, ghost = null, ind = null, moved = false, dropInfo = null;
+    var inTrack = !!block.closest('.track');
+
+    function targetInfo(ev){
+      var el = document.elementFromPoint(ev.clientX, ev.clientY);
+      if(!el || !el.closest) return null;
+      if(inTrack){
+        var s = el.closest('.slide');
+        if(s && s.parentElement === block.closest('.track') && s !== block.closest('.slide')) return {node: s};
+        return null;
+      }
+      var col = el.closest('.col');
+      if(col && !col.contains(block)) return {node: col};
+      var t = el.closest('[data-bid]');
+      if(!t || t === block || block.contains(t)) return null;
+      if(t.classList.contains('bhandle')) return null;
+      return {node: t};
+    }
+    function move(ev){
+      if(!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 6) return;
+      moved = true;
+      if(!ghost){
+        ghost = block.cloneNode(true);
+        ghost.querySelectorAll('.bhandle, .edit-line').forEach(function(x){ x.remove(); });
+        ghost.classList.add('ghostblock');
+        var r = block.getBoundingClientRect();
+        ghost.style.width = Math.min(r.width, 420) + 'px';
+        document.body.appendChild(ghost);
+        block.classList.add('dragging');
+      }
+      ghost.style.left = (ev.clientX - 20) + 'px';
+      ghost.style.top = (ev.clientY - 16) + 'px';
+      if(ind) ind.remove(); ind = null; dropInfo = null;
+      var ti = targetInfo(ev);
+      if(ti){
+        ind = document.createElement('div'); ind.className = 'drag-ind';
+        var parent, ref;
+        if(ti.node.classList.contains('slide') || ti.node.classList.contains('col')){
+          parent = ti.node.parentElement;
+          var rect = ti.node.getBoundingClientRect();
+          var after = (ev.clientY > rect.top + rect.height / 2);
+          ref = after ? ti.node.nextSibling : ti.node;
+        } else {
+          parent = ti.node.parentElement;
+          var rc = ti.node.getBoundingClientRect();
+          var aft = (ev.clientY > rc.top + rc.height / 2);
+          ref = aft ? ti.node.nextSibling : ti.node;
+        }
+        parent.insertBefore(ind, ref);
+        dropInfo = {parent: parent, ref: ref};
+      }
+    }
+    function up(ev){
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', up);
+      handle.removeEventListener('pointercancel', up);
+      if(ghost) ghost.remove();
+      block.classList.remove('dragging');
+      if(ind){ ind.remove(); ind = null; }
+      if(moved && dropInfo){
+        dropInfo.parent.insertBefore(block, dropInfo.ref);
+        recordLayout('move', block);
+        buildHandles();
+        toast('Bloc déplacé.');
+      }
+    }
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+    handle.addEventListener('pointercancel', up);
+  }
+
+  /* ================= BIBLIOTHÈQUE D'ÉLÉMENTS (style Wix) ================= */
+  var SVG_IMG = '<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="240" fill="#eef1f7"/><path d="M170 105l40 48 28-33 42 52H120z" fill="#b9c4d8"/><circle cx="280" cy="75" r="16" fill="#cfd8e8"/><rect width="400" height="240" fill="none" stroke="#c9c9c9"/></svg>';
+  var SVG_AVATAR = '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="#dfe7f4"/><circle cx="40" cy="32" r="13" fill="#9db0cd"/><path d="M16 72c5-15 13-20 24-20s19 5 24 20z" fill="#9db0cd"/></svg>';
+
+  var TEMPLATES = {
+    strip:      {cat:'Structure', ic:'▤', label:'Bandeau plein écran',
+      html:'<div class="wix-strip"><h2 data-slot>Bandeau plein écran</h2><p data-slot>Sous-texte du bandeau : couleur de fond modifiable avec 🎨.</p></div>'},
+    cols2:      {cat:'Structure', ic:'▦', label:'2 colonnes',
+      html:'<div class="cols"><div class="col" data-slot>Colonne 1 : glissez des blocs ici ou rédigez.</div><div class="col" data-slot>Colonne 2 : glissez des blocs ici ou rédigez.</div></div>'},
+    cols3:      {cat:'Structure', ic:'▥', label:'3 colonnes',
+      html:'<div class="cols"><div class="col" data-slot>Colonne 1</div><div class="col" data-slot>Colonne 2</div><div class="col" data-slot>Colonne 3</div></div>'},
+    divider:    {cat:'Structure', ic:'—', label:'Séparateur', html:'<hr class="wix-divider">' },
+    spacer:     {cat:'Structure', ic:'␣', label:'Espacement', html:'<div class="wix-spacer"></div>'},
+    titleL:     {cat:'Texte', ic:'H', label:'Grand titre', html:'<h2 data-slot>Grand titre de section</h2>'},
+    titleM:     {cat:'Texte', ic:'h', label:'Titre moyen', html:'<h3 data-slot>Titre moyen</h3>'},
+    subtitle:   {cat:'Texte', ic:'🔖', label:'Sous-titre / étiquette', html:'<h4 class="seq-title" data-slot>SOUS-TITRE</h4>'},
+    para:       {cat:'Texte', ic:'¶', label:'Paragraphe', html:'<p data-slot>Nouveau paragraphe : rédigez ici.</p>'},
+    listul:     {cat:'Texte', ic:'•', label:'Liste à puces',
+      html:'<ul><li data-slot>Premier point</li><li data-slot>Deuxième point</li><li data-slot>Troisième point</li></ul>'},
+    listol:     {cat:'Texte', ic:'①', label:'Liste numérotée',
+      html:'<ol><li data-slot>Premier point</li><li data-slot>Deuxième point</li><li data-slot>Troisième point</li></ol>'},
+    quote:      {cat:'Texte', ic:'❝', label:'Citation', html:'<blockquote data-slot>« Nouvelle citation »</blockquote>'},
+    quoteauthor:{cat:'Texte', ic:'❞', label:'Citation + auteur',
+      html:'<blockquote><span data-slot>« La citation se rédige ici. »</span><cite data-slot>Auteur, œuvre, date</cite></blockquote>'},
+    note:       {cat:'Texte', ic:'📝', label:'Encadré note',
+      html:'<div class="wix-note" data-slot>Encadré : note, définition, remarque pédagogique…</div>'},
+    faq:        {cat:'Texte', ic:'❓', label:'FAQ dépliante',
+      html:'<div class="wix-faq"><details><summary data-slot>Première question ?</summary><p data-slot>Réponse détaillée…</p></details><details><summary data-slot>Seconde question ?</summary><p data-slot>Réponse détaillée…</p></details></div>'},
+    image:      {cat:'Média', ic:'🖼', label:'Image + légende',
+      html:'<figure class="wix-image">' + SVG_IMG + '<figcaption data-slot>Légende de l\u2019image</figcaption></figure>'},
+    gallery:    {cat:'Média', ic:'▦', label:'Galerie 3 visuels',
+      html:'<div class="wix-gallery"><div class="wix-thumb">' + SVG_IMG + '</div><div class="wix-thumb">' + SVG_IMG + '</div><div class="wix-thumb">' + SVG_IMG + '</div></div><p data-slot>Légende de la galerie</p>'},
+    video:      {cat:'Média', ic:'▶', label:'Vidéo (YouTube)',
+      html:'<div class="wix-video"><div class="wix-video-frame"></div><button type="button" class="mini wix-video-btn">Coller l\u2019URL YouTube</button><p data-slot>Légende de la vidéo</p></div>'},
+    chart:      {cat:'Média', ic:'📊', label:'Graphique en barres',
+      html:'<div class="chart-block"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="150" x2="300" y2="150" stroke="#c9c9c9"/><rect x="40" y="70" width="46" height="80" fill="#006400" rx="3"/><rect x="120" y="34" width="46" height="116" fill="#4a9d4a" rx="3"/><rect x="200" y="98" width="46" height="52" fill="#8a1c1c" rx="3"/></svg><p data-slot>Graphique : légende à rédiger</p></div>'},
+    stat:       {cat:'Média', ic:'🔢', label:'3 statistiques',
+      html:'<div class="wix-stats"><div class="wix-stat"><b data-slot>9,9 M</b><span data-slot>participations</span></div><div class="wix-stat"><b data-slot>21 000</b><span data-slot>citoyens sondés</span></div><div class="wix-stat"><b data-slot>70 %</b><span data-slot>avis favorables</span></div></div>'},
+    table:      {cat:'Média', ic:'▦', label:'Tableau 2 colonnes',
+      html:'<table class="comp-table"><tr><th data-slot>Colonne 1</th><th data-slot>Colonne 2</th></tr><tr><td data-slot>Valeur A</td><td data-slot>Description A</td></tr><tr><td data-slot>Valeur B</td><td data-slot>Description B</td></tr></table>'},
+    button:     {cat:'Fonctionnel', ic:'🔘', label:'Bouton d\u2019action',
+      html:'<div class="wix-cta"><button type="button" class="btn" data-slot>Texte du bouton</button></div>'},
+    cards:      {cat:'Fonctionnel', ic:'🗂', label:'3 cartes',
+      html:'<div class="wix-cards"><div class="wix-card"><h4 data-slot>Carte 1</h4><p data-slot>Texte de la carte…</p></div><div class="wix-card"><h4 data-slot>Carte 2</h4><p data-slot>Texte de la carte…</p></div><div class="wix-card"><h4 data-slot>Carte 3</h4><p data-slot>Texte de la carte…</p></div></div>'},
+    pricing:    {cat:'Fonctionnel', ic:'💰', label:'3 formules tarifaires',
+      html:'<div class="wix-cards pricing"><div class="wix-card"><h4 data-slot>Formule A</h4><b class="price" data-slot>0 €</b><ul><li data-slot>Avantage 1</li><li data-slot>Avantage 2</li></ul><button type="button" class="btn" data-slot>Choisir</button></div><div class="wix-card featured"><h4 data-slot>Formule B</h4><b class="price" data-slot>10 €</b><ul><li data-slot>Avantage 1</li><li data-slot>Avantage 2</li></ul><button type="button" class="btn" data-slot>Choisir</button></div><div class="wix-card"><h4 data-slot>Formule C</h4><b class="price" data-slot>20 €</b><ul><li data-slot>Avantage 1</li><li data-slot>Avantage 2</li></ul><button type="button" class="btn" data-slot>Choisir</button></div></div>'},
+    testimonial:{cat:'Fonctionnel', ic:'💬', label:'Témoignage',
+      html:'<div class="wix-testi"><div class="wix-avatar">' + SVG_AVATAR + '</div><blockquote data-slot>« Témoignage à rédiger ici. »</blockquote><span class="testi-name" data-slot>— Prénom, rôle</span></div>'},
+    steps:      {cat:'Fonctionnel', ic:'→', label:'3 étapes',
+      html:'<div class="wix-steps"><div class="wix-step"><i>1</i><b data-slot>Première étape</b><p data-slot>Description…</p></div><div class="wix-step"><i>2</i><b data-slot>Deuxième étape</b><p data-slot>Description…</p></div><div class="wix-step"><i>3</i><b data-slot>Troisième étape</b><p data-slot>Description…</p></div></div>'}
+  };
+
+  /* compatibilité : anciens appels */
+  var ALIAS = {title:'titleM', subtitle:'subtitle', para:'para', quote:'quote',
+               list:'listol', cols:'cols2', chart:'chart'};
+
+  function createBlock(type){
+    if(ALIAS[type]) type = ALIAS[type];
+    var tpl = TEMPLATES[type];
+    if(!tpl){ toast('Élément inconnu : ' + type); return; }
+    var holder = document.createElement('div');
+    holder.innerHTML = tpl.html;
+    var el = holder.firstElementChild;
+    if(!el) return;
+    el.dataset.bid = 'x' + (bidN++);
+    // zones de texte éditables
+    el.querySelectorAll('[data-slot]').forEach(function(s){ makeEditable(s); });
+    // colonnes : identifiants de dépôt
+    el.querySelectorAll('.col').forEach(function(c){ if(!c.dataset.bid) c.dataset.bid = 'x' + (bidN++); });
+    // vidéo : bouton d'insertion d'URL
+    var vbtn = el.querySelector('.wix-video-btn');
+    if(vbtn){
+      vbtn.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      vbtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var url = prompt('URL de la vidéo (YouTube) :');
+        if(!url) return;
+        var m = url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{6,})/);
+        var frame = el.querySelector('.wix-video-frame');
+        if(m && frame){
+          frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + m[1] +
+            '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe>';
+          recordLayout('style', el, {prop:'video', val:m[1]});
+        } else { toast('URL YouTube non reconnue.'); }
+      });
+    }
+    // insertion : après le dernier bloc survolé, sinon à la fin du fil principal
+    var target = hoverBid ? document.querySelector('[data-bid="' + hoverBid + '"]') : null;
+    if(target && target.parentElement && !target.closest('.track')){
+      target.insertAdjacentElement('afterend', el);
+    } else {
+      document.querySelector('.wrap').appendChild(el);
+    }
+    recordLayout('create', el);
+    if(editMode){
+      el.querySelectorAll('[data-slot]').forEach(function(s){ s.contentEditable = 'true'; });
+      buildHandles();
+      if(el.classList.contains('wix-strip')) toast('Bandeau créé : 🎨 change sa couleur de fond.');
+      else toast('Élément créé. Glissez-le avec la poignée ✥.');
+    }
+    hoverBid = el.dataset.bid;
+  }
+
+  /* panneau latéral de la bibliothèque */
+  var lib = document.createElement('aside');
+  lib.className = 'libpanel';
+  var libHead = document.createElement('div');
+  libHead.className = 'libpanel-head';
+  libHead.textContent = '＋ Éléments';
+  lib.appendChild(libHead);
+  ['Structure', 'Texte', 'Média', 'Fonctionnel'].forEach(function(cat){
+    var h = document.createElement('div');
+    h.className = 'libpanel-cat';
+    h.textContent = cat;
+    lib.appendChild(h);
+    var grid = document.createElement('div');
+    grid.className = 'libpanel-grid';
+    Object.keys(TEMPLATES).forEach(function(k){
+      if(TEMPLATES[k].cat !== cat) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="lib-ic">' + TEMPLATES[k].ic + '</span>' + TEMPLATES[k].label;
+      b.title = 'Ajouter : ' + TEMPLATES[k].label;
+      b.onclick = function(){ createBlock(k); };
+      grid.appendChild(b);
+    });
+    lib.appendChild(grid);
+  });
+  document.body.appendChild(lib);
+
+  /* couleur de fond des bandeaux (🎨 sur la poignée d'un strip) */
+  var STRIP_BG = ['#f0f0f0', '#eef3fc', '#fffdf5', '#eaf6ef', '#0b1c3d', '#123c7a', '#fdeeec'];
+  function cycleStripBg(el){
+    var cur = el.style.backgroundColor || 'rgb(240, 240, 240)';
+    var idx = 0;
+    STRIP_BG.forEach(function(c, i){ if(el.dataset.bg === c) idx = i; });
+    var next = STRIP_BG[(idx + 1) % STRIP_BG.length];
+    el.dataset.bg = next;
+    el.style.background = next;
+    var dark = (next === '#0b1c3d' || next === '#123c7a');
+    el.classList.toggle('dark', dark);
+    recordLayout('style', el, {prop:'bg', val:next});
+  }
+
+  /* rejou des opérations de mise en page à l'import */
+  function resolvePath(p){
+    if(!p) return null;
+    if(p.charAt(0) === '@'){ return document.querySelector('[data-bid="' + p.slice(1) + '"]'); }
+    if(p.charAt(0) === '#'){ return document.querySelector(p); }
+    var parts = p.split('>').filter(function(x){ return x !== ''; });
+    var base = null;
+    for(var i = 0; i < parts.length; i++){
+      var m = parts[i].match(/^[a-z0-9]+\:nth\((\d+)\)$/);
+      if(!m) return null;
+      var scope = base ? base.children : document.documentElement.children;
+      base = scope[parseInt(m[2], 10)] || null;
+      if(!base) return null;
+    }
+    return base;
+  }
+
+  function applyLayoutOps(ops){
+    (ops || []).forEach(function(op){
+      if(op.op === 'create'){
+        var tpl = document.createElement('div');
+        tpl.innerHTML = op.html;
+        var el = tpl.firstElementChild;
+        if(!el) return;
+        el.dataset.bid = op.bid || ('x' + (bidN++));
+        el.querySelectorAll('[data-bid]').forEach(function(x){ x.dataset.bid = 'x' + (bidN++); });
+        el.querySelectorAll('p, h3, h4, li, blockquote, .lede').forEach(function(x){ x.removeAttribute('data-eid'); makeEditable(x); });
+        var parent = resolvePath(op.parent);
+        if(parent){
+          var ref = op.before ? document.querySelector('[data-bid="' + op.before + '"]') : null;
+          parent.insertBefore(el, ref && ref.parentElement === parent ? ref : null);
+        }
+      }
+      if(op.op === 'move'){
+        var el2 = document.querySelector('[data-bid="' + op.bid + '"]');
+        var parent2 = resolvePath(op.parent);
+        if(el2 && parent2){
+          var ref2 = op.before ? document.querySelector('[data-bid="' + op.before + '"]') : null;
+          parent2.insertBefore(el2, ref2 && ref2.parentElement === parent2 ? ref2 : null);
+        }
+      }
+      if(op.op === 'delete'){
+        var el3 = document.querySelector('[data-bid="' + op.bid + '"]');
+        if(el3) el3.remove();
+      }
+      if(op.op === 'addcol'){
+        var colsEl = document.querySelector('[data-bid="' + op.bid + '"]');
+        var parent4 = colsEl || resolvePath(op.parent);
+        if(parent4){
+          var tpl2 = document.createElement('div');
+          tpl2.innerHTML = op.html || '<div class="col"></div>';
+          var c2 = tpl2.firstElementChild;
+          c2.dataset.bid = 'x' + (bidN++);
+          parent4.appendChild(c2);
+        }
+      }
+      if(op.op === 'removecol'){
+        var colsEl2 = document.querySelector('[data-bid="' + op.bid + '"]');
+        if(colsEl2 && colsEl2.querySelectorAll('.col').length > 1) colsEl2.lastElementChild.remove();
+      }
+      if(op.op === 'swap' && dstate[op.level]){
+        var stL = dstate[op.level];
+        if(stL.placed[op.a] && stL.placed[op.b]){
+          var ts = stL.placed[op.a].seq;
+          stL.placed[op.a].seq = stL.placed[op.b].seq;
+          stL.placed[op.b].seq = ts;
+          renderKialo(op.level);
+        }
+      }
+      if(op.op === 'style'){
+        var sEl = document.querySelector('[data-bid="' + op.bid + '"]');
+        if(sEl && op.prop === 'bg'){
+          sEl.style.background = op.val;
+          sEl.dataset.bg = op.val;
+          sEl.classList.toggle('dark', op.val === '#0b1c3d' || op.val === '#123c7a');
+        }
+        if(sEl && op.prop === 'video'){
+          var fr = sEl.querySelector('.wix-video-frame');
+          if(fr){
+            fr.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + op.val +
+              '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe>';
+          }
+        }
+      }
+    });
+  }
+
+  /* ================= MENU HAMBURGER ================= */
+  var hamb = document.createElement('div');
+  hamb.className = 'hamb';
+  var hb = document.createElement('button');
+  hb.className = 'hamb-btn'; hb.type = 'button'; hb.textContent = '☰';
+  hb.title = 'Activités de la page';
+  var menu = document.createElement('nav');
+  menu.className = 'hamb-menu';
+
+  function goSlideDeb(n){
+    goPart(n);
+    setTimeout(function(){
+      var s = SLIDERS[n];
+      if(!s) return;
+      var w = s.slider.clientWidth || 1;
+      var last = s.track.children.length - 1;
+      s.track.scrollTo({left: last * w, behavior: 'smooth'});
+    }, 100);
+  }
+
+  var MENU_ITEMS = [];
+  function addItem(label, fn){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'mi';
+    if(typeof label === 'function'){ MENU_ITEMS.push({b: b, label: label}); b.textContent = label(); }
+    else { b.textContent = label; }
+    b.onclick = function(){ menu.classList.remove('open'); fn(); };
+    menu.appendChild(b);
+  }
+  function partTitle(n){
+    var h = document.querySelector('#part' + n + ' h3');
+    var t = h ? h.textContent.trim() : ('Niveau ' + n);
+    return t.length > 42 ? t.slice(0, 42) + '…' : t;
+  }
+  addItem('① Problématique', function(){ document.querySelector('.problem').scrollIntoView({behavior: 'smooth'}); });
+  addItem('② Niveau 1 — Leçon', function(){ goPart(1); });
+  addItem(function(){ return '② ' + partTitle(1) + ' — Mini-débat'; }, function(){ goSlideDeb(1); });
+  addItem('③ Niveau 2 — Leçon', function(){ goPart(2); });
+  addItem(function(){ return '③ ' + partTitle(2) + ' — Mini-débat'; }, function(){ goSlideDeb(2); });
+  addItem('④ Niveau 3 — Leçon', function(){ goPart(3); });
+  addItem(function(){ return '④ ' + partTitle(3) + ' — Mini-débat'; }, function(){ goSlideDeb(3); });
+  addItem('⑤ Conclusion', function(){ goPart(4); });
+  addItem('⑥ Pour aller plus loin', function(){
+    goPart(4);
+    setTimeout(function(){ var el = document.querySelector('.list-card'); if(el) el.scrollIntoView({behavior: 'smooth'}); }, 300);
+  });
+  var sep = document.createElement('div'); sep.className = 'msep'; menu.appendChild(sep);
+  addItem('💾 Exporter mes données', exportJSON);
+  addItem('⬇ Télécharger la page (HTML)', downloadHTML);
+  var imp = document.createElement('button');
+  imp.type = 'button'; imp.className = 'mi'; imp.textContent = '📂 Importer des données';
+  imp.onclick = function(){
+    menu.classList.remove('open');
+    fileInput.click();
+  };
+  menu.appendChild(imp);
+
+  var fileInput = document.createElement('input');
+  fileInput.type = 'file'; fileInput.accept = '.json,application/json'; fileInput.style.display = 'none';
+  fileInput.onchange = function(){
+    var f = fileInput.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var data = JSON.parse(reader.result);
+        if(data.edition) applyEdition(data.edition);
+        toast('Données importées : ' + (data.titre || f.name));
+      }catch(e){
+        toast('Import impossible : fichier JSON invalide.');
+      }
+    };
+    reader.readAsText(f);
+    fileInput.value = '';
+  };
+  document.body.appendChild(fileInput);
+
+  hb.onclick = function(e){
+    e.stopPropagation();
+    MENU_ITEMS.forEach(function(it){ it.b.textContent = it.label(); });
+    menu.classList.toggle('open');
+  };
+  document.addEventListener('click', function(e){
+    if(!hamb.contains(e.target)) menu.classList.remove('open');
+  });
+  hamb.appendChild(hb); hamb.appendChild(menu);
+  document.body.appendChild(hamb);
+</script>
+</body>
+</html>
