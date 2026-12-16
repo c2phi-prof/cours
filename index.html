@@ -3,52 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Git Gui (cours): File Browser</title>
+<title>C2phi · Classe 2 Philosophie</title>
+<meta name="description" content="C2phi (Classe 2 Philosophie) : la classe de philosophie en ligne. Un réseau de partage de documents de toutes sortes autour du cours, et même plus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{background:#fff;color:#000;font:15px/1.7 Arial,Helvetica,sans-serif;margin:22px}
-p.titre{font-size:1.12em;font-weight:700;margin:0 0 14px}
-.lvl{margin:0 0 2px}
-.lvl2{margin:0 0 2px 22px}
-a{color:#0969da;text-decoration:none}
-a:visited{color:#0969da}
-a:hover{text-decoration:underline}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#151515,#f1f1f1);--mute:light-dark(#5f5f5f,#a9a9a9);--chip:light-dark(#efefef,#262626);--chipon:light-dark(#151515,#f1f1f1);--chiponink:light-dark(#fff,#111);--acc:#c2185b;--card:light-dark(#fff,#1c1c1c);--line:light-dark(#e3e3e3,#333);--hdr:var(--bg)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body.wall{--hdr:light-dark(rgba(255,255,255,.88),rgba(18,18,18,.88))}
+body.wall .cover{background:transparent!important;box-shadow:none}
+body.wall .pin h3,body.wall .desc,body.wall #status,body.wall .cover .txt{color:var(--wink,var(--ink))}
+body.wall .meta{color:var(--wmute,var(--mute))}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.1}
+header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:blur(8px);padding:10px 16px 6px;border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:10px;align-items:center;max-width:1600px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font:700 22px Outfit,sans-serif;white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.search{flex:1;display:flex;align-items:center;background:var(--chip);border-radius:24px;padding:0 14px;min-height:44px}
+.search input{flex:1;border:0;background:none;font-size:16px;padding:10px 6px;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;max-width:1600px;margin:0 auto;scrollbar-width:none}
+.chips button{flex:none;border:0;background:var(--chip);border-radius:20px;padding:8px 14px;font-size:14px;font-weight:500;min-height:38px}
+.chips button[aria-pressed=true]{background:var(--chipon);color:var(--chiponink)}
+main{max-width:1600px;margin:0 auto;padding:14px 12px 60px}
+#feed{display:flex;gap:16px;align-items:flex-start}
+.col{flex:1;display:flex;flex-direction:column;gap:18px}
+.cover{position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--chip)}
+.cover img{display:block;width:100%;height:auto}
+.txt{padding:18px 16px 20px;font:600 19px/1.2 Outfit,sans-serif;overflow-wrap:anywhere}
+.txt small{display:block;margin-top:10px;font:400 13.5px/1.45 Inter,sans-serif;opacity:.8}
+.web{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff}
+.web iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(var(--s,.2));pointer-events:none}
+.badge{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);color:#111;font-size:12px;font-weight:600;padding:4px 9px;border-radius:12px}
+.pin h3{font-size:15px;font-weight:600;margin:8px 4px 2px;overflow-wrap:anywhere}
+.desc{margin:2px 4px;font-size:14px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.meta{margin:4px 6px;font-size:12.5px;color:var(--mute)}
+#status{text-align:center;color:var(--mute);padding:30px 10px}
+dialog{border:0;border-radius:24px;padding:0;background:var(--card);color:var(--ink);max-width:min(1000px,96vw);width:100%;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.zoom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-height:94vh;overflow:auto}
+.zoom .big{background:var(--chip);min-height:320px}.zoom .big img{width:100%;display:block}
+.zoom .big .txt{font-size:30px;padding:36px 30px}
+.zoom .big iframe{width:100%;height:78vh;border:0;background:#fff;display:block}
+.zoom .side{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.zoom h2{font-size:30px;overflow-wrap:anywhere}
+.zoom .desc{-webkit-line-clamp:unset;font-size:16px}
+.btn{border:0;border-radius:22px;padding:10px 16px;font-weight:600;min-height:44px;background:var(--chipon);color:var(--chiponink);text-decoration:none;display:inline-grid;place-items:center}
+.x{align-self:flex-end;border:0;background:var(--chip);width:44px;height:44px;border-radius:50%;font-size:18px}
+#colls{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.coll h3{font-size:18px;margin:8px 4px 0}
+.stage{position:relative;isolation:isolate;aspect-ratio:4/5;overflow:hidden;border-radius:18px;container-type:inline-size;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);cursor:zoom-in}
+.citem{position:absolute;transform-origin:50% 50%}
+.citem img{display:block;width:100%;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ccard{aspect-ratio:3/4;border-radius:6px;padding:7%;font:600 4cqw/1.15 Outfit,sans-serif;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ctext{font:700 var(--fs,6cqw)/1.1 Outfit,sans-serif;text-align:center;white-space:pre-wrap}
+.zc{padding:18px}.zc .stage{max-height:84vh;margin:0 auto;cursor:default}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:20px}
+@media(max-width:760px){.zoom{grid-template-columns:1fr}.logo span{display:none}}
 </style>
 </head>
 <body>
-<p class="titre">Git Gui (cours): File Browser</p>
-<div id="tree"></div>
+<header>
+  <div class="bar">
+    <div class="logo" title="C2phi · Classe 2 Philosophie : la classe en ligne"><i>c2</i><span>C2phi</span></div>
+    <form class="search" id="sform" role="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"></form>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <div id="status">Chargement…</div>
+  <div id="feed"></div>
+  <div id="colls" hidden></div>
+</main>
+<footer><span id="foot"></span> · <a href="fichiers.html" style="color:inherit">Tous les fichiers du cours</a></footer>
+<dialog id="dlg"></dialog>
 <script>
-
-function $(i){return document.getElementById(i);}
-function enc(n){return n.split("/").map(encodeURIComponent).join("/");}
-function linkDir(n){return "https://github.com/c2phi-prof/cours/tree/0/"+enc(n);}
-function linkFile(n){var base=location.href.replace(/index\\.html.*$/,"");return base+enc(n);}
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-var col=null;try{col=new Intl.Collator("fr",{sensitivity:"base",numeric:true});}catch(e){}
-function cmp(a,b){if(col)return col.compare(a.n,b.n);return (a.n<b.n?-1:(a.n>b?1:0));}
-function render(list){
- var d=$("tree");d.innerHTML="";
- var d1=document.createElement("div");d1.className="lvl";
- var a1=document.createElement("a");a1.href="https://github.com/c2phi-prof/cours";a1.textContent="github/";d1.appendChild(a1);d.appendChild(d1);
- var d2=document.createElement("div");d2.className="lvl";
- var a2=document.createElement("a");a2.href="https://github.com/c2phi-prof/cours/tree/0";a2.textContent="0/";d2.appendChild(a2);d.appendChild(d2);
- var dirs=list.filter(function(x){return x.t!=="blob";}).sort(cmp);
- var files=list.filter(function(x){return x.t==="blob";}).sort(cmp);
- dirs.concat(files).forEach(function(x){
-  var p=document.createElement("div");p.className="lvl2";
-  var a=document.createElement("a");
-  if(x.t==="blob"){a.href=linkFile(x.n);a.textContent=x.n;}
-  else{a.href=linkDir(x.n);a.textContent=x.n+"/";}
-  p.appendChild(a);d.appendChild(p);});
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe = u => typeof u === "string" && u.startsWith("https://") ? u : "#";
+const TL = {"application/vnd.google-apps.document":"Docs","application/vnd.google-apps.spreadsheet":"Tableurs","application/vnd.google-apps.presentation":"Diaporama","text/html":"Apps","application/vnd.google-apps.form":"Questionnaires"};
+const TC = {Docs:"#dbe7fd",Tableurs:"#d7f0dd",Diaporama:"#fdeccc",Apps:"#ece0fb",Questionnaires:"#e6dcf7",GitHub:"#ece0fb"};
+const lab = p => p.source === "github" ? "GitHub" : (TL[p.type] || "Doc");
+const fmt = t => t ? new Date(t).toLocaleDateString("fr-FR", {day:"numeric", month:"short", year:"numeric"}) : "";
+const noTab = s => String(s || "").replace(/^\s*(onglet|tab)\s*\d+\s*/i, "");
+function lum(c) { const d = document.createElement("div"); d.style.color = c; document.body.appendChild(d); const m = getComputedStyle(d).color.match(/\d+(\.\d+)?/g); d.remove(); if (!m) return 1; const [r, g, b] = m.map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; }
+let D = {pins: [], collections: {}}, col = "all", q = "", cols = [];
+const wro = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty("--s", e.contentRect.width / 1280)));
+function cover(p, big) {
+  if (p.page) return big ? '<iframe sandbox="allow-scripts allow-popups" src="' + esc(p.page) + '" title="Aperçu"></iframe>' : '<div class="web"><iframe sandbox="allow-scripts" src="' + esc(p.page) + '" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>';
+  if (okImg(p.img)) return '<img alt="" loading="lazy" src="' + esc(okImg(p.img)) + '">';
+  const bg = p.color || TC[lab(p)]; const s = (p.desc || noTab(p.snippet)).slice(0, big ? 600 : 140);
+  return '<div class="txt" style="background:' + esc(bg) + ';color:' + (lum(bg) > .36 ? "#151515" : "#fff") + '">' + esc(p.title) + (s ? "<small>" + esc(s) + "</small>" : "") + "</div>";
 }
-var FALLBACK=[{"t":"dir","n":".github"},{"t":"dir","n":"0"},{"t":"file","n":"01. Faut-il être optimiste"},{"t":"file","n":"20261210-ContratsSociaux.html"},{"t":"file","n":"20261211-ContratsSociauxApp.html"},{"t":"file","n":"Actualités.html"},{"t":"file","n":"Arbre des compétences.html"},{"t":"file","n":"Banque de sujet textes.json"},{"t":"file","n":"Carte du cours.html"},{"t":"file","n":"Défi.html"},{"t":"file","n":"Essai.html"},{"t":"file","n":"HLP1-20261127-10h05-EmpathieEtPitie (1).html"},{"t":"file","n":"HLP1-20261207-13h55-HommeMaitreEmancipation.html"},{"t":"file","n":"HLP11120-EducationPlusGrandProbleme.html"},{"t":"file","n":"HLP2-20261127-08h55-EmpathieEtPitie (1).html"},{"t":"file","n":"HLP21120-DroitDisciplineIdeal.html"},{"t":"file","n":"ImperatifCategoriqueTG05.html"},{"t":"file","n":"L'éducation, le plus grand problème.html"},{"t":"dir","n":"L'éducation, le plus grand problème_files"},{"t":"file","n":"Minage.html"},{"t":"file","n":"Patcher.html"},{"t":"file","n":"RedigezMoi.html"},{"t":"file","n":"TG - LiberteMarx.html"},{"t":"file","n":"TG-20261126-LeDevoir.html"},{"t":"file","n":"TG-PeutOnToutConnaitre.html"},{"t":"file","n":"TG-QCM-LiberteMarx.html"},{"t":"file","n":"TG02-20261123-08h55-LiberteEtSituation (3).html"},{"t":"file","n":"TG02-20261124-10h05-ConscienceNeantisation.html"},{"t":"file","n":"TG02-20261126-13h55-PlanDetailleDissertation (1).html"},{"t":"file","n":"TG02-20261126-13h55-PlanDetailleDissertation.html"},{"t":"file","n":"TG05-20261123-16h00-AbsolumentLibreSansExcuse (1).html"},{"t":"file","n":"TG05-20261126-10h05-RedigerDissertationLiberte (1).html"},{"t":"file","n":"TG05-20261126-10h05-RedigerDissertationLiberte.html"},{"t":"file","n":"TG05-20261207-16h05-EtatNationOubli.html"},{"t":"file","n":"TG09-20261123-10h05-LiberteSansExcuse.html"},{"t":"file","n":"TG09-20261207-10h05-TroisFormesHistoire.html"},{"t":"file","n":"TG09-ConscienceSubstanceNeant-Revision.html"},{"t":"file","n":"TG11118-TortRaison.html"},{"t":"file","n":"TG21117-Maxime.html"},{"t":"file","n":"TG21118-HommeAnimalCorrige.html"},{"t":"file","n":"TG51116-ImperatifCategorique.html"},{"t":"file","n":"TG51117-Maxime.html"},{"t":"file","n":"TG51119-ImperatifCategoriqueLiberte (2).html"},{"t":"file","n":"TG51119-LiberteSansExcuse.html"},{"t":"file","n":"TG91117-Maxime.html"},{"t":"file","n":"TG91120-Blog-HommeAnimal (3).html"},{"t":"file","n":"TG91120-Blog-HommeAnimal (9).html"},{"t":"file","n":"blog-qcm.bak"},{"t":"file","n":"egocogito.html"},{"t":"file","n":"espace-revisions.bak"},{"t":"file","n":"fiche-méthode-la-problématique.pdf"},{"t":"file","n":"index.bak"},{"t":"file","n":"index.html"},{"t":"file","n":"moldèle 3.html"},{"t":"file","n":"readme.txt"},{"t":"file","n":"script.js"},{"t":"file","n":"style.css"},{"t":"file","n":"tagflow-2026-11-26.json"}];
-render(FALLBACK);
-try{
- fetch("https://api.github.com/repos/c2phi-prof/cours/git/trees/0").then(function(r){return r.json();}).then(function(j){
-  if(j&&j.tree&&j.tree.length){render(j.tree.map(function(x){return {t:x.type,n:x.path};}));}
- }).catch(function(){});
-}catch(e){}
-
+function card(p) {
+  const a = document.createElement("article"); a.className = "pin";
+  a.innerHTML = '<div class="cover" style="background:' + esc(p.color || TC[lab(p)]) + '">' + cover(p) + '<span class="badge">' + lab(p) + "</span></div><h3>" + esc(p.title) + "</h3>" + (p.desc ? '<p class="desc">' + esc(p.desc) + "</p>" : "") + '<div class="meta">' + esc(fmt(p.modified)) + "</div>";
+  a.querySelector(".cover").onclick = () => zoom(p); a.querySelectorAll(".web").forEach(w => wro.observe(w)); return a;
+}
+const okImg = u => typeof u === "string" && (/^data:image\/(jpeg|png|webp);base64,/.test(u) || /^img\/[\w.-]+$/.test(u)) ? u : "";
+const okBg = b => typeof b === "string" && (CSS.supports("color", b) || /^linear-gradient\([#\w\s,%().-]+\)$/.test(b)) ? b : "#fff";
+const num = (x, d) => Number.isFinite(+x) ? +x : d;
+function stage(c) {
+  return '<div class="stage" style="background:' + esc(okBg(c.bg)) + '">' + (c.items || []).map(it => { const st = "left:" + num(it.x, 0) + "%;top:" + num(it.y, 0) + "%;width:" + num(it.w, 30) + "%;transform:rotate(" + num(it.rot, 0) + "deg);z-index:" + num(it.z, 1);
+    let inner; if (it.kind === "text") inner = '<div class="ctext" style="--fs:' + num(it.fs, 6) + 'cqw;color:' + esc(CSS.supports("color", it.color || "") ? it.color : "#111") + '">' + esc(it.text) + "</div>";
+    else if (okImg(it.img)) inner = '<img alt="' + esc(it.title) + '" src="' + esc(okImg(it.img)) + '">';
+    else { const bg = CSS.supports("color", it.cardColor || "") ? it.cardColor : "#dbe7fd"; inner = '<div class="ccard" style="background:' + esc(bg) + ";color:" + (lum(bg) > .36 ? "#151515" : "#fff") + '">' + esc(it.title) + "</div>"; }
+    return '<div class="citem" style="' + st + '">' + inner + "</div>"; }).join("") + "</div>";
+}
+function renderColls() {
+  const g = $("#colls"); g.innerHTML = ""; (D.collages || []).forEach(c => { const a = document.createElement("article"); a.className = "coll"; a.innerHTML = stage(c) + "<h3>" + esc(c.title) + "</h3>"; a.querySelector(".stage").onclick = () => { const d = $("#dlg"); d.innerHTML = '<div class="zc"><button class="x" aria-label="Fermer" style="float:right">✕</button><h2 style="margin:6px 0 14px">' + esc(c.title) + "</h2>" + stage(c) + "</div>"; d.showModal(); d.querySelector(".x").onclick = () => d.close(); }; g.appendChild(a); });
+}
+function render() {
+  const isC = col === "collages"; $("#colls").hidden = !isC; $("#feed").hidden = isC;
+  if (isC) { $("#status").hidden = true; renderColls(); return; }
+  const n = Math.max(2, Math.min(7, Math.floor(($("#feed").clientWidth || innerWidth) / 240)));
+  const ql = q.toLowerCase();
+  const list = D.pins.filter(p => (col === "all" || p.boards.includes(col)) && (!ql || (p.title + " " + p.desc + " " + p.snippet).toLowerCase().includes(ql)));
+  $("#feed").innerHTML = ""; cols = Array.from({length: n}, () => { const c = document.createElement("div"); c.className = "col"; $("#feed").appendChild(c); return c; });
+  list.forEach(p => cols.reduce((a, b) => b.offsetHeight < a.offsetHeight ? b : a).appendChild(card(p)));
+  $("#status").hidden = !!list.length; $("#status").textContent = "Aucun document ne correspond.";
+}
+function zoom(p) {
+  const d = $("#dlg");
+  d.innerHTML = '<div class="zoom"><div class="big" style="background:' + esc(p.color || TC[lab(p)]) + '">' + cover(p, true) + '</div><div class="side"><button class="x" aria-label="Fermer">✕</button><h2>' + esc(p.title) + "</h2>" + (p.desc ? '<p class="desc">' + esc(p.desc) + "</p>" : "") + '<div class="meta">' + esc(lab(p)) + " · " + esc(fmt(p.modified)) + '</div><a class="btn" href="' + esc(safe(p.url)) + '" target="_blank" rel="noopener">Ouvrir le document</a></div></div>';
+  d.showModal(); d.querySelector(".x").onclick = () => d.close();
+}
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
+function chips() {
+  const cs = [["all", "Tout"], ...Object.entries(D.collections).sort((a, b) => (b[1].created || 0) - (a[1].created || 0)).map(([k, v]) => [k, v.name]), ...((D.collages || []).length ? [["collages", "Collages"]] : [])];
+  $("#chips").innerHTML = cs.map(([k, v]) => '<button data-c="' + esc(k) + '" aria-pressed="' + (col === k) + '">' + esc(v) + "</button>").join("");
+}
+$("#chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; col = b.dataset.c; chips(); render(); };
+$("#sform").onsubmit = e => { e.preventDefault(); q = $("#q").value.trim(); render(); };
+$("#q").addEventListener("search", () => { q = $("#q").value.trim(); render(); });
+let lastN = 0; new ResizeObserver(() => { const n = Math.max(2, Math.min(7, Math.floor($("#feed").clientWidth / 240))); if (n !== lastN && D.pins.length) { lastN = n; render(); } }).observe($("#feed"));
+fetch("data/pins.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
+  D = d; chips(); render();
+  const w = d.wall; if (w?.value) { document.body.classList.add("wall"); document.body.style.background = (w.type === "image" ? "url(" + w.value + ") center/cover" : w.value) + " fixed";
+    if (w.type !== "image") { const cs = w.value.match(/#[0-9a-f]{3,8}\b/gi) || []; if (cs.length) { const L = cs.map(lum).reduce((a, b) => a + b, 0) / cs.length; const dk = L < .36; document.body.style.setProperty("--wink", dk ? "#f7f7f7" : "#111"); document.body.style.setProperty("--wmute", dk ? "#dcdcdc" : "#3d3d3d"); } } }
+  $("#foot").textContent = "C2phi · Classe 2 Philosophie, la classe en ligne : documents du cours et bien plus · mis à jour le " + fmt(d.updated);
+}).catch(() => { $("#status").textContent = "Impossible de charger les documents."; });
+}
 </script>
 </body>
 </html>

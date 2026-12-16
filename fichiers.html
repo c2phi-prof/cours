@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git Gui (cours): File Browser</title>
+<style>
+body{background:#fff;color:#000;font:15px/1.7 Arial,Helvetica,sans-serif;margin:22px}
+p.titre{font-size:1.12em;font-weight:700;margin:0 0 14px}
+.lvl{margin:0 0 2px}
+.lvl2{margin:0 0 2px 22px}
+a{color:#0969da;text-decoration:none}
+a:visited{color:#0969da}
+a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<p class="titre">Git Gui (cours): File Browser</p>
+<div id="tree"></div>
+<script>
+
+function $(i){return document.getElementById(i);}
+function enc(n){return n.split("/").map(encodeURIComponent).join("/");}
+function linkDir(n){return "https://github.com/c2phi-prof/cours/tree/0/"+enc(n);}
+function linkFile(n){var base=location.href.replace(/index\\.html.*$/,"");return base+enc(n);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+var col=null;try{col=new Intl.Collator("fr",{sensitivity:"base",numeric:true});}catch(e){}
+function cmp(a,b){if(col)return col.compare(a.n,b.n);return (a.n<b.n?-1:(a.n>b?1:0));}
+function render(list){
+ var d=$("tree");d.innerHTML="";
+ var d1=document.createElement("div");d1.className="lvl";
+ var a1=document.createElement("a");a1.href="https://github.com/c2phi-prof/cours";a1.textContent="github/";d1.appendChild(a1);d.appendChild(d1);
+ var d2=document.createElement("div");d2.className="lvl";
+ var a2=document.createElement("a");a2.href="https://github.com/c2phi-prof/cours/tree/0";a2.textContent="0/";d2.appendChild(a2);d.appendChild(d2);
+ var dirs=list.filter(function(x){return x.t!=="blob";}).sort(cmp);
+ var files=list.filter(function(x){return x.t==="blob";}).sort(cmp);
+ dirs.concat(files).forEach(function(x){
+  var p=document.createElement("div");p.className="lvl2";
+  var a=document.createElement("a");
+  if(x.t==="blob"){a.href=linkFile(x.n);a.textContent=x.n;}
+  else{a.href=linkDir(x.n);a.textContent=x.n+"/";}
+  p.appendChild(a);d.appendChild(p);});
+}
+var FALLBACK=[{"t":"dir","n":".github"},{"t":"dir","n":"0"},{"t":"file","n":"01. Faut-il être optimiste"},{"t":"file","n":"20261210-ContratsSociaux.html"},{"t":"file","n":"20261211-ContratsSociauxApp.html"},{"t":"file","n":"Actualités.html"},{"t":"file","n":"Arbre des compétences.html"},{"t":"file","n":"Banque de sujet textes.json"},{"t":"file","n":"Carte du cours.html"},{"t":"file","n":"Défi.html"},{"t":"file","n":"Essai.html"},{"t":"file","n":"HLP1-20261127-10h05-EmpathieEtPitie (1).html"},{"t":"file","n":"HLP1-20261207-13h55-HommeMaitreEmancipation.html"},{"t":"file","n":"HLP11120-EducationPlusGrandProbleme.html"},{"t":"file","n":"HLP2-20261127-08h55-EmpathieEtPitie (1).html"},{"t":"file","n":"HLP21120-DroitDisciplineIdeal.html"},{"t":"file","n":"ImperatifCategoriqueTG05.html"},{"t":"file","n":"L'éducation, le plus grand problème.html"},{"t":"dir","n":"L'éducation, le plus grand problème_files"},{"t":"file","n":"Minage.html"},{"t":"file","n":"Patcher.html"},{"t":"file","n":"RedigezMoi.html"},{"t":"file","n":"TG - LiberteMarx.html"},{"t":"file","n":"TG-20261126-LeDevoir.html"},{"t":"file","n":"TG-PeutOnToutConnaitre.html"},{"t":"file","n":"TG-QCM-LiberteMarx.html"},{"t":"file","n":"TG02-20261123-08h55-LiberteEtSituation (3).html"},{"t":"file","n":"TG02-20261124-10h05-ConscienceNeantisation.html"},{"t":"file","n":"TG02-20261126-13h55-PlanDetailleDissertation (1).html"},{"t":"file","n":"TG02-20261126-13h55-PlanDetailleDissertation.html"},{"t":"file","n":"TG05-20261123-16h00-AbsolumentLibreSansExcuse (1).html"},{"t":"file","n":"TG05-20261126-10h05-RedigerDissertationLiberte (1).html"},{"t":"file","n":"TG05-20261126-10h05-RedigerDissertationLiberte.html"},{"t":"file","n":"TG05-20261207-16h05-EtatNationOubli.html"},{"t":"file","n":"TG09-20261123-10h05-LiberteSansExcuse.html"},{"t":"file","n":"TG09-20261207-10h05-TroisFormesHistoire.html"},{"t":"file","n":"TG09-ConscienceSubstanceNeant-Revision.html"},{"t":"file","n":"TG11118-TortRaison.html"},{"t":"file","n":"TG21117-Maxime.html"},{"t":"file","n":"TG21118-HommeAnimalCorrige.html"},{"t":"file","n":"TG51116-ImperatifCategorique.html"},{"t":"file","n":"TG51117-Maxime.html"},{"t":"file","n":"TG51119-ImperatifCategoriqueLiberte (2).html"},{"t":"file","n":"TG51119-LiberteSansExcuse.html"},{"t":"file","n":"TG91117-Maxime.html"},{"t":"file","n":"TG91120-Blog-HommeAnimal (3).html"},{"t":"file","n":"TG91120-Blog-HommeAnimal (9).html"},{"t":"file","n":"blog-qcm.bak"},{"t":"file","n":"egocogito.html"},{"t":"file","n":"espace-revisions.bak"},{"t":"file","n":"fiche-méthode-la-problématique.pdf"},{"t":"file","n":"index.bak"},{"t":"file","n":"index.html"},{"t":"file","n":"moldèle 3.html"},{"t":"file","n":"readme.txt"},{"t":"file","n":"script.js"},{"t":"file","n":"style.css"},{"t":"file","n":"tagflow-2026-11-26.json"}];
+render(FALLBACK);
+try{
+ fetch("https://api.github.com/repos/c2phi-prof/cours/git/trees/0").then(function(r){return r.json();}).then(function(j){
+  if(j&&j.tree&&j.tree.length){render(j.tree.map(function(x){return {t:x.type,n:x.path};}));}
+ }).catch(function(){});
+}catch(e){}
+
+</script>
+</body>
+</html>
