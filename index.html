@@ -295,6 +295,15 @@ function subscribePrivate() {
 }
 let rs; function renderSoon() { clearTimeout(rs); rs = setTimeout(() => { if (document.querySelector(".edit")) return; if (S.view !== "feed") renderBoards(); else if (isLocal()) renderLocal(); else refreshMarks(); }, 150); }
 
+// Pages HTML découpées en morceaux (<id>, <id>__1, <id>__2…) pour dépasser la limite d'un document
+const PCH = 90000;
+async function readPage(base, id) { const s = await db.doc(base + "pages/" + id).get(); if (!s.exists) return null; const d = s.data(); let h = d.html || ""; for (let k = 1; k < (d.parts || 1); k++) { const x = await db.doc(base + "pages/" + id + "__" + k).get(); if (!x.exists) return null; h += x.data().html || ""; } return h; }
+async function loadHtml(id) { let h = covers.get(id)?.page || pages.get(id); if (h || !db) return h || null; for (const base of E ? [PUB, PRIV] : [PUB]) { try { h = await readPage(base, id); if (h) { pages.set(id, h); return h; } } catch {} } return null; }
+async function writePage(base, id, html) { const n = Math.max(1, Math.ceil(html.length / PCH)); for (let k = 1; k < n; k++) await w(base + "pages/" + id + "__" + k, {html: html.slice(k * PCH, (k + 1) * PCH)}); await w(base + "pages/" + id, n > 1 ? {html: html.slice(0, PCH), parts: n} : {html}); }
+async function delPage(base, id) { await del(base + "pages/" + id); for (let k = 1; k < 16; k++) await del(base + "pages/" + id + "__" + k).catch(() => {}); }
+const DEMO_JS = "(function(){var T=function(b){return (b.textContent||'')+' '+(b.title||'')+' '+(b.getAttribute('aria-label')||'')};\nfunction q(re){return Array.prototype.slice.call(document.querySelectorAll('button,a,[role=button]')).find(function(b){return re.test(T(b))})}\nfunction show(el){for(var n=el;n&&n!==document.body;n=n.parentElement){if(n.hidden)n.hidden=false;if(n.classList)Array.prototype.slice.call(n.classList).forEach(function(c){if(/(^|-)(locked|hidden)$/.test(c))n.classList.remove(c)});var cs=getComputedStyle(n);if(getComputedStyle(n).display==='none')n.style.setProperty('display','block','important');if(cs.visibility==='hidden')n.style.visibility='visible';}}\nfunction go(){try{if(typeof window.c2phiDemo==='function'){window.c2phiDemo();return true}\nvar d=q(/d[ée]mo/i);if(!d){var s=q(/terminer la partie/i);if(s){s.click();d=q(/d[ée]mo/i)}}\nif(!d)return false;var sec=d.closest('section')||document.querySelector('.debate-quests');d.click();\nsetTimeout(function(){var a=document.querySelector('.dg-top,.debate-quests')||sec;if(a){show(a);var s2=a.closest('section')||a;show(s2);s2.scrollIntoView({block:'start'});}},600);return true}catch(e){return false}}\nvar n=0;var t=setInterval(function(){if(go()||++n>8)clearInterval(t)},700);})();";
+const hasDemo = h => /startDemo|c2phiDemo|>\s*(?:▶\s*)?D[ée]mo\s*</.test(h);
+function withDemo(h) { const tag = "<script>" + DEMO_JS + "<\/script>"; return /<\/body>/i.test(h) ? h.replace(/<\/body>(?![\s\S]*<\/body>)/i, tag + "</body>") : h + tag; }
 function pinOf(id) {
   const f = meta(id); const p = P[id] || (P[id] = {boards: [], vis: "private", saved: Date.now()});
   p.meta = {title: f.title || "", mimeType: f.mimeType || "", viewUrl: f.viewUrl || "", owner: f.owner || "", ownerName: f.ownerName || "", modifiedTime: f.modifiedTime || "", createdTime: f.createdTime || "", description: f.description || "", snippet: f.snip || f.snippet || "", parentId: f.parentId || ""};
@@ -312,9 +321,9 @@ async function sync(id) {
       const pb = (p.boards || []).filter(b => B[b]?.vis === "public");
       await w(PUB + "pins/" + id, {meta: p.meta, cover: p.cover || null, boards: pb, desc: p.desc || "", saved: p.saved || Date.now(), rank: p.rank ?? -1});
       let pg = covers.get(id)?.page || pages.get(id);
-      if (!pg && p.meta?.source) { try { const ps = await db.doc(PRIV + "pages/" + id).get(); if (ps.exists) { pg = ps.data().html; pages.set(id, pg); } } catch {} }
-      if (pg) w(PUB + "pages/" + id, {html: pg}).catch(() => toast("La page « " + (p.meta?.title || "") + " » est trop lourde pour la version publique : elle y aura une vignette simple."));
-    } else { await del(PUB + "pins/" + id); await del(PUB + "pages/" + id); }
+      if (!pg && p.meta?.source) { try { pg = await readPage(PRIV, id); if (pg) pages.set(id, pg); } catch {} }
+      if (pg) writePage(PUB, id, pg).catch(() => toast("La page « " + (p.meta?.title || "") + " » est trop lourde pour la version publique : elle y aura une vignette simple."));
+    } else { await del(PUB + "pins/" + id); await delPage(PUB, id); }
   } catch { toast("Enregistrement refusé. Le mode édition est réservé à la propriétaire."); }
 }
 async function saveBoard(bid) {
@@ -440,11 +449,10 @@ function cardHTML(id) {
 const wro = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty("--s", e.contentRect.width / (e.target.classList.contains("wide") ? 1280 : 640))));
 async function hydrate(el, id) {
   const frames = el.querySelectorAll("iframe[data-web]"); if (!frames.length) return;
-  let html = covers.get(id)?.page || pages.get(id);
-  if (!html && db) { for (const base of E ? [PUB, PRIV] : [PUB]) { try { const s = await db.doc(base + "pages/" + id).get(); if (s.exists) { html = s.data().html; pages.set(id, html); break; } } catch {} } }
+  const html = await loadHtml(id);
   if (!html) return;
   await new Promise(r => requestAnimationFrame(() => r()));
-  frames.forEach(f => { if (!f.isConnected) return; f.srcdoc = html; const wv = f.closest(".web"); if (wv) wro.observe(wv); });
+  frames.forEach(f => { if (!f.isConnected) return; const wv = f.closest(".web"); f.srcdoc = wv && hasDemo(html) ? withDemo(html) : html; if (wv) wro.observe(wv); });
 }
 function makeCard(id) { const a = document.createElement("article"); a.className = "pin"; a.dataset.id = id; a.innerHTML = cardHTML(id); hydrate(a, id); return a; }
 function addCard(id) { if (!cols.length) layout(true); const c = makeCard(id); shortest().appendChild(c); if (E) io.observe(c); }
@@ -704,7 +712,7 @@ async function siteDB() {
   const out = {}; const pages = {};
   for (const c of ["pins", "boards", "collages"]) { const sn = await db.collection(PUB + c).get(); out[PUB + c] = {}; sn.docs.forEach(d => { const v = clone(d.data()); if (v.meta) { v.meta.ownerInitial = ((v.meta.ownerName || v.meta.owner || "")[0] || "").toUpperCase(); delete v.meta.owner; delete v.meta.ownerName; } out[PUB + c][d.id] = v; }); }
   try { const st = await db.doc("pub/settings").get(); if (st.exists) out["pub/settings"] = clone(st.data()); } catch {}
-  for (const id of Object.keys(out[PUB + "pins"])) { try { const pg = await db.doc(PUB + "pages/" + id).get(); if (pg.exists) pages[id] = clone(pg.data()); } catch {} }
+  for (const id of Object.keys(out[PUB + "pins"])) { try { const h = await readPage(PUB, id); if (h) pages[id] = {html: h}; } catch {} }
   out.updated = new Date().toISOString(); out.pagesIndex = Object.keys(pages);
   return {db: out, pages};
 }
@@ -835,7 +843,7 @@ async function openViewer(id) {
   if (web) {
     fr.setAttribute("sandbox", "allow-scripts allow-popups allow-forms allow-modals allow-popups-to-escape-sandbox");
     let html = null;
-    if (!STATICSITE || !isGh(id)) { html = covers.get(id)?.page || pages.get(id); if (!html && db) { for (const base of E ? [PUB, PRIV] : [PUB]) { try { const s = await db.doc(base + "pages/" + id).get(); if (s.exists) { html = s.data().html; pages.set(id, html); break; } } catch {} } } }
+    if (!STATICSITE || !isGh(id)) html = await loadHtml(id);
     if (VW.id !== id) return;
     if (html && !(STATICSITE && isGh(id)) && !(url && /name="c2phi-snapshot"/.test(html))) { const base = url ? '<base href="' + esc(url.replace(/[^/]*$/, "")) + '" target="_blank">' : ""; fr.srcdoc = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + base) : base + html; }
     else if (url) fr.src = embedUrl(id);
