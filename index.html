@@ -95,6 +95,18 @@ main{max-width:1600px;margin:0 auto;padding:14px 12px 60px}
 #sentinel{height:40px}
 dialog{border:0;border-radius:24px;padding:0;background:var(--card);color:var(--ink);max-width:min(1000px,96vw);width:100%;max-height:94vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 #cdlg{width:auto;max-width:min(620px,96vw)}
+#vw{max-width:100vw;max-height:100vh;width:100vw;height:100vh;border-radius:0;margin:0;background:#111;color:#fff}
+#vw .vbar{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#111;color:#fff;height:52px;box-sizing:border-box}
+#vw .vbar h2{flex:1;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 6px}
+#vw .vbar button,#vw .vbar a{background:#2a2a2a;color:#fff;border:0;border-radius:999px;min-width:38px;height:38px;padding:0 12px;font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+#vw .vbar button:hover,#vw .vbar a:hover{background:#444}
+#vw .vbar .zl{min-width:52px;font-size:13px;color:#bbb;text-align:center}
+#vw .vbody{position:relative;height:calc(100vh - 52px);overflow:auto;background:#fff}
+#vw .vbody iframe{border:0;display:block;background:#fff;transform-origin:0 0}
+#vw .vhint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(17,17,17,.82);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;pointer-events:auto}
+#vw .vhint a{color:#9cf}
+#vw:fullscreen{width:100vw;height:100vh}
+@media(max-width:700px){#vw .vbar .opt{display:none}}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 .dl{padding:22px 24px;display:grid;gap:12px}
 .dl h2{font-size:24px}
@@ -201,6 +213,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </main>
 <dialog id="dlg"></dialog>
 <dialog id="cdlg"></dialog>
+<dialog id="vw" aria-label="Visualiseur"></dialog>
 <input type="file" id="fileIn" accept="application/json,.json" hidden>
 <input type="file" id="wallIn" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 <div id="toast" role="status"></div>
@@ -417,10 +430,10 @@ function cardHTML(id) {
   const saved = E && p?.boards?.length; const v = visOf(id);
   const desc = descHTML(id); const empty = !descText(id);
   const top = '<span class="badge">' + badgeOf(id) + "</span>" + (E ? '<button class="vis ' + v + '" data-act="vis">' + VLAB[v] + '</button><button class="save' + (saved ? " on" : "") + '" data-act="save">' + (saved ? "Enregistré" : "Enregistrer") + "</button>" : "");
-  const bot = (E ? '<button class="ico" data-act="archive" aria-label="Archiver" title="Archiver">🗄</button>' : "") + '<button class="ico" data-act="copy" aria-label="Copier le lien" title="Copier le lien">⧉</button><a class="ico" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener" aria-label="Ouvrir dans Google">↗</a>';
+  const bot = (E ? '<button class="ico" data-act="archive" aria-label="Archiver" title="Archiver">🗄</button>' : "") + '<button class="ico" data-act="copy" aria-label="Copier le lien" title="Copier le lien">⧉</button><a class="ico" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener" aria-label="Ouvrir dans un nouvel onglet" title="Ouvrir dans un nouvel onglet">↗</a>';
   const bnames = (E ? p?.boards || [] : PP[id]?.boards || []).map(b => boardsMap()[b]?.name).filter(Boolean);
   return '<div class="cover' + (cv.cls || "") + '" style="' + cv.style + '" data-act="zoom">' + cv.html + '<div class="over"><div class="top">' + top + '</div><div class="bot">' + bot + "</div></div></div>" +
-    "<h3>" + esc(f.title) + "</h3>" +
+    '<h3 data-act="zoom" style="cursor:pointer">' + esc(f.title) + "</h3>" +
     (E && (p || bnames.length) ? '<div class="tags"><span class="vis ' + v + '">' + VLAB[v] + "</span>" + bnames.map(n => '<span class="badge" style="background:var(--chip);color:var(--ink)">' + esc(n) + "</span>").join("") + "</div>" : "") +
     '<div class="meta"><span class="av" style="background:hsl(' + hash(f.ownerName || own || f.ownerInitial || "") % 360 + ' 55% 45%)">' + esc(((f.ownerName || own || f.ownerInitial || "?")[0]).toUpperCase()) + "</span>" + esc(f.ownerName ? f.ownerName.split(" ")[0] : own.split("@")[0]) + (own || f.ownerName ? " · " : "") + esc(S.by === "created" ? "créé le " + fmtDate(f.createdTime || f.modifiedTime) : fmtDate(f.modifiedTime)) + "</div>";
 }
@@ -546,7 +559,7 @@ async function fromPDF(bytes) {
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if (!t) return; const card = t.closest("[data-id]"); const id = card?.dataset.id; const act = t.dataset.act;
   if (!id) return;
-  if (act === "zoom") { if (e.target.closest("a,button")) return; openZoom(id); return; }
+  if (act === "zoom") { if (e.target.closest("a,button")) return; openViewer(id); return; }
   if (act === "copy") { e.stopPropagation(); navigator.clipboard?.writeText(meta(id).viewUrl || "").then(() => toast("Lien copié."), () => toast("Copie refusée par le navigateur.")); return; }
   if (!E) return;
   if (act === "save") { e.stopPropagation(); boardPicker(t, id); }
@@ -796,22 +809,73 @@ $("#wallIn").onchange = async e => {
 };
 async function setWall(wv) { WALL = wv.value ? wv : null; applyWall(); try { await w("pub/settings", {wall: WALL}); toast("Fond d'écran enregistré."); } catch { toast("Fond d'écran non enregistré (image trop lourde ou accès refusé)."); } }
 
+// Visualiseur plein écran : Google (aperçu intégré), GitHub/HTML (page web), autres fichiers Drive (aperçu Drive)
+function embedUrl(id) {
+  const f = meta(id); const k = kind(f.mimeType); const u = /^https:\/\//.test(f.viewUrl || "") ? f.viewUrl : "";
+  if (isGh(id)) return u;
+  const m = (u.match(/\/d\/([\w-]{10,})/) || [])[1] || (/^[\w-]{20,}$/.test(id) ? id : "");
+  if (!m) return u;
+  if (k === "doc") return "https://docs.google.com/document/d/" + m + "/preview";
+  if (k === "sheet") return "https://docs.google.com/spreadsheets/d/" + m + "/preview";
+  if (k === "slide") return "https://docs.google.com/presentation/d/" + m + "/embed?start=false&loop=false";
+  if (k === "form") return "https://docs.google.com/forms/d/" + m + "/viewform?embedded=true";
+  return "https://drive.google.com/file/d/" + m + "/preview";
+}
+const VW = {id: null, z: 1};
+function viewList() { return [...document.querySelectorAll("main .pin[data-id]")].map(e => e.dataset.id).filter((x, i, a) => a.indexOf(x) === i); }
+async function openViewer(id) {
+  const d = $("#vw"); const f = meta(id); VW.id = id; const url = /^https:\/\//.test(f.viewUrl || "") ? f.viewUrl : ""; const list = viewList(); const i = list.indexOf(id);
+  const web = isGh(id) || kind(f.mimeType) === "html";
+  d.innerHTML = '<div class="vbar"><button id="vprev" aria-label="Précédent" title="Précédent (←)"' + (i > 0 ? "" : " disabled") + '>‹</button><button id="vnext" aria-label="Suivant" title="Suivant (→)"' + (i >= 0 && i < list.length - 1 ? "" : " disabled") + '>›</button><h2 title="' + esc(f.title || "") + '">' + esc(f.title || "") + "</h2>" +
+    (web ? '<button class="opt" id="vzm" aria-label="Réduire" title="Réduire">−</button><span class="zl opt" id="vzl">100 %</span><button class="opt" id="vzp" aria-label="Agrandir" title="Agrandir">+</button>' : "") +
+    '<button id="vfs" title="Plein écran (F)" aria-label="Plein écran">⛶</button><a href="' + esc(url) + '" target="_blank" rel="noopener" title="Ouvrir dans un nouvel onglet">↗ <span class="opt">&nbsp;Nouvel onglet</span></a><button class="opt" id="vinfo" title="Détails">ⓘ</button><button id="vx" aria-label="Fermer" title="Fermer (Échap)">✕</button></div>' +
+    '<div class="vbody"><iframe id="vfr" allow="fullscreen; autoplay; clipboard-write" allowfullscreen title="' + esc(f.title || "Document") + '"></iframe><div class="vhint">Rien ne s\'affiche ? <a href="' + esc(url) + '" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet ↗</a></div></div>';
+  const fr = $("#vfr"); VW.z = 1; zoomV(0);
+  const STATICSITE = !window.claude;
+  if (web) {
+    fr.setAttribute("sandbox", "allow-scripts allow-popups allow-forms allow-modals allow-popups-to-escape-sandbox");
+    let html = null;
+    if (!STATICSITE || !isGh(id)) { html = covers.get(id)?.page || pages.get(id); if (!html && db) { for (const base of E ? [PUB, PRIV] : [PUB]) { try { const s = await db.doc(base + "pages/" + id).get(); if (s.exists) { html = s.data().html; pages.set(id, html); break; } } catch {} } } }
+    if (VW.id !== id) return;
+    if (html && !(STATICSITE && isGh(id)) && !(url && /name="c2phi-snapshot"/.test(html))) { const base = url ? '<base href="' + esc(url.replace(/[^/]*$/, "")) + '" target="_blank">' : ""; fr.srcdoc = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + base) : base + html; }
+    else if (url) fr.src = embedUrl(id);
+    else if (html) fr.srcdoc = html;
+  } else fr.src = embedUrl(id);
+  setTimeout(() => { const h = d.querySelector(".vhint"); if (h && VW.id === id) h.style.opacity = ".75"; }, 4000);
+  if (!d.open) d.showModal();
+  const go = j => { const l = viewList(); const n = l[l.indexOf(VW.id) + j]; if (n) openViewer(n); };
+  $("#vprev").onclick = () => go(-1); $("#vnext").onclick = () => go(1);
+  $("#vx").onclick = () => { if (document.fullscreenElement) document.exitFullscreen?.(); d.close(); };
+  $("#vfs").onclick = () => { if (document.fullscreenElement) document.exitFullscreen?.(); else (d.requestFullscreen ? d.requestFullscreen() : Promise.reject()).catch(() => toast("Plein écran refusé ici : utilisez ↗ Nouvel onglet.")); };
+  $("#vinfo").onclick = () => { d.close(); openZoom(id); };
+  if ($("#vzm")) { $("#vzm").onclick = () => zoomV(-1); $("#vzp").onclick = () => zoomV(1); $("#vzl").onclick = () => { VW.z = 1; zoomV(0); }; }
+}
+function zoomV(dir) {
+  const Z = [.5, .67, .8, .9, 1, 1.1, 1.25, 1.5, 1.75, 2]; let i = Z.indexOf(VW.z); if (i < 0) i = 4; i = Math.max(0, Math.min(Z.length - 1, i + dir)); VW.z = Z[i];
+  const fr = $("#vfr"); if (!fr) return; fr.style.transform = VW.z === 1 ? "" : "scale(" + VW.z + ")"; fr.style.width = (100 / VW.z) + "%"; fr.style.height = "calc((100vh - 52px) / " + VW.z + ")";
+  if ($("#vzl")) $("#vzl").textContent = Math.round(VW.z * 100) + " %";
+}
+document.addEventListener("keydown", e => {
+  if (!$("#vw").open || e.target.closest("input,textarea,select")) return;
+  if (e.key === "ArrowLeft") { $("#vprev")?.click(); e.preventDefault(); } else if (e.key === "ArrowRight") { $("#vnext")?.click(); e.preventDefault(); } else if (e.key === "f" || e.key === "F") $("#vfs")?.click(); else if (e.key === "+" || e.key === "=") zoomV(1); else if (e.key === "-") zoomV(-1);
+});
 function openZoom(id, keep) {
   const f = meta(id); const d = $("#dlg"); const p = P[id]; const cv = coverHTML(id, true); const k = kind(f.mimeType);
   const saved = p?.boards?.length; const v = visOf(id); const desc = descHTML(id);
   const bnames = (E ? p?.boards || [] : PP[id]?.boards || []).map(b => boardsMap()[b]?.name).filter(Boolean);
   d.innerHTML = '<div class="zoom' + (E ? " editing" : "") + '"><div class="big" style="' + cv.style + '">' + cv.html + '</div><div class="side">' +
-    '<div class="acts">' + (E ? '<button class="vis ' + v + '" data-act="vis">' + VLAB[v] + "</button>" : "") + '<button class="plainico" data-act="copy" aria-label="Copier le lien">⧉</button><a class="plainico" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener" aria-label="Ouvrir dans Google">↗</a><span class="grow"></span>' +
+    '<div class="acts">' + (E ? '<button class="vis ' + v + '" data-act="vis">' + VLAB[v] + "</button>" : "") + '<button class="plainico" data-act="copy" aria-label="Copier le lien">⧉</button><a class="plainico" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener" aria-label="Ouvrir dans un nouvel onglet" title="Ouvrir dans un nouvel onglet">↗</a><span class="grow"></span>' +
     (E ? '<button class="save' + (saved ? " on" : "") + '" data-act="save">' + (saved ? "Enregistré" : "Enregistrer") + "</button>" : "") + '<button class="plainico" id="zx" aria-label="Fermer">✕</button></div>' +
     '<span class="badge" style="background:var(--chip);color:var(--ink);align-self:flex-start">' + badgeOf(id) + "</span><h2>" + esc(f.title) + "</h2>" +
     (desc ? '<p class="desc' + (descText(id) ? "" : " empty") + '"' + (E ? ' data-act="edit" title="Cliquer pour modifier la description"' : "") + ">" + desc + "</p>" : "") +
     '<div class="meta"><span class="av" style="background:hsl(' + hash(f.owner || "") % 360 + ' 55% 45%)">' + esc(((f.owner || "?")[0]).toUpperCase()) + "</span>" + esc(f.owner || "") + "</div>" +
     '<div class="meta">Modifié le ' + esc(fmtDate(f.modifiedTime)) + (bnames.length ? " · " + bnames.map(esc).join(", ") : "") + "</div>" +
-    '<a class="btn dark" style="margin-top:auto" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener">' + (isGh(id) ? "Ouvrir la page web" : "Ouvrir dans " + (k === "html" ? "Google Drive" : "Google " + TLAB[k])) + "</a>" +
+    '<button class="btn dark" style="margin-top:auto" id="zview">▶ Afficher</button><a class="btn" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener">' + (isGh(id) ? "Ouvrir la page web" : "Ouvrir dans " + (k === "html" ? "Google Drive" : "Google " + TLAB[k])) + "</a>" +
     '</div><div class="more"><h3>Plus d\'épingles comme ça</h3><div class="mini" id="rel"></div></div></div>';
   d.querySelector(".zoom").dataset.id = id; hydrate(d.querySelector(".big"), id);
   if (!d.open) d.showModal();
   $("#zx").onclick = () => d.close();
+  $("#zview").onclick = () => { d.close(); openViewer(id); };
   if (E && !covers.has(id) && mcp) enqueue(id);
   if (keep && openZoom.relId === id && openZoom.rel) $("#rel").replaceWith(openZoom.rel); else related(id);
 }
