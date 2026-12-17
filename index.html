@@ -379,6 +379,19 @@ function descHTML(id) {
   if (sn) return (E ? '<span class="lab">Extrait du document · cliquer pour écrire une description</span>' : "") + esc(sn);
   return E ? "Cliquer pour ajouter une description" : "";
 }
+// Image par défaut selon le type de fichier (vignettes sans image).
+const DEF_ART = {
+  doc: ['#4285f4', '#8ab4f8', '<rect x="95" y="38" width="110" height="144" rx="8" fill="#fff"/><path d="M180 38v24h25" fill="#d2e3fc"/><g fill="#4285f4"><rect x="112" y="78" width="76" height="7" rx="3"/><rect x="112" y="96" width="76" height="7" rx="3" opacity=".7"/><rect x="112" y="114" width="76" height="7" rx="3" opacity=".7"/><rect x="112" y="132" width="52" height="7" rx="3" opacity=".7"/><rect x="112" y="150" width="64" height="7" rx="3" opacity=".7"/></g>'],
+  sheet: ['#0f9d58', '#81c995', '<rect x="80" y="42" width="140" height="136" rx="8" fill="#fff"/><g fill="#0f9d58"><rect x="96" y="60" width="108" height="16" rx="2"/></g><g fill="none" stroke="#0f9d58" stroke-width="3" opacity=".7"><rect x="96" y="76" width="108" height="86"/><path d="M132 76v86M168 76v86M96 105h108M96 133h108"/></g>'],
+  slide: ['#f4b400', '#fdd663', '<rect x="62" y="50" width="176" height="112" rx="8" fill="#fff"/><rect x="80" y="68" width="88" height="10" rx="4" fill="#f4b400"/><rect x="80" y="88" width="60" height="7" rx="3" fill="#f4b400" opacity=".6"/><circle cx="196" cy="122" r="22" fill="#f4b400" opacity=".8"/><path d="M80 146l26-30 18 20 12-12 22 22z" fill="#f4b400" opacity=".55"/><rect x="140" y="166" width="20" height="16" fill="#fff" opacity=".8"/>'],
+  form: ['#7e57c2', '#b39ddb', '<rect x="90" y="38" width="120" height="144" rx="8" fill="#fff"/><g fill="none" stroke="#7e57c2" stroke-width="4"><circle cx="114" cy="78" r="8"/><circle cx="114" cy="110" r="8"/><circle cx="114" cy="142" r="8"/></g><circle cx="114" cy="110" r="4" fill="#7e57c2"/><g fill="#7e57c2" opacity=".7"><rect x="132" y="74" width="58" height="8" rx="3"/><rect x="132" y="106" width="48" height="8" rx="3"/><rect x="132" y="138" width="54" height="8" rx="3"/></g>'],
+  html: ['#c2185b', '#f48fb1', '<rect x="58" y="46" width="184" height="128" rx="10" fill="#fff"/><rect x="58" y="46" width="184" height="22" rx="10" fill="#fce4ec"/><g fill="#c2185b"><circle cx="74" cy="57" r="4"/><circle cx="88" cy="57" r="4" opacity=".6"/><circle cx="102" cy="57" r="4" opacity=".35"/></g><g fill="none" stroke="#c2185b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M122 98l-22 22 22 22M178 98l22 22-22 22"/><path d="M160 92l-20 56" opacity=".7"/></g>']
+};
+function defaultCover(k, id) {
+  const [c1, c2, art] = DEF_ART[k] || DEF_ART.doc; const r = hash(id) % 360;
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><defs><linearGradient id="g" gradientTransform="rotate(' + (r % 90 + 20) + ' .5 .5)"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs><rect width="300" height="220" fill="url(#g)"/><circle cx="' + (40 + r % 220) + '" cy="' + (20 + r % 60) + '" r="70" fill="#fff" opacity=".12"/><circle cx="' + (260 - r % 200) + '" cy="200" r="50" fill="#fff" opacity=".1"/>' + art + "</svg>";
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
 function coverHTML(id, big) {
   const f = meta(id); const k = kind(f.mimeType); const cv = cover(id);
   const bg = cv?.color || TCOL[k]; const ink = inkOn(bg);
@@ -387,7 +400,8 @@ function coverHTML(id, big) {
   if (cv?.img) return {style: "background:" + esc(bg), html: '<img alt="" src="' + esc(cv.img) + '">'};
   const shim = E && !cv && !big ? " shim" : "";
   const snip = (descText(id) || noTab(f.snip || f.snippet)).slice(0, big ? 600 : 140);
-  return {style: "background:" + esc(bg) + ";color:" + ink + ";--h:" + (150 + hash(id) % 140) + "px", cls: shim, html: '<div class="txt">' + esc(f.title) + (snip && !descHTML(id) ? "<small>" + esc(snip) + "</small>" : "") + "</div>"};
+  if (E && !cv && !big) return {style: "background:" + esc(bg) + ";color:" + ink + ";--h:" + (150 + hash(id) % 140) + "px", cls: shim, html: '<div class="txt">' + esc(f.title) + "</div>"};
+  return {style: "background:" + esc(bg), html: '<img class="defimg" alt="" src="' + defaultCover(isGh(id) ? "html" : k, id) + '">'};
 }
 function cardHTML(id) {
   const f = meta(id); const k = kind(f.mimeType); const p = P[id]; const cv = coverHTML(id); const own = f.owner || "";
