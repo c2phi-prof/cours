@@ -20,7 +20,8 @@ body.wall .cover .txt{color:var(--wink,var(--ink))}
 body.wall .pin h3,body.wall .pin .desc,body.wall #status,body.wall #status h2,body.wall .bhead,body.wall .board h3{color:var(--wink,var(--ink))}
 body.wall .pin .meta,body.wall .desc.empty,body.wall .desc .lab,body.wall .board p{color:var(--wmute,var(--mute))}
 body.wall .web{background:transparent}
-body.wall #status,body.wall .bhead,body.wall .board{background:light-dark(rgba(255,255,255,.3),rgba(20,20,20,.35));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:18px;padding:10px}
+body.wall #status,body.wall .bhead,body.wall .board{background:light-dark(rgba(255,255,255,.8),rgba(22,22,26,.74));backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-radius:20px;padding:12px 16px;box-shadow:0 8px 28px rgba(0,0,0,.10);border:1px solid light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08))}
+body.wall #status,body.wall #status h2,body.wall .bhead,body.wall .board h3{color:var(--ink)!important}body.wall .board p,body.wall .bhead .cnt{color:var(--mute)!important}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -33,16 +34,21 @@ header.hid{transform:translateY(-110%)}
 .types{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0}
 .types button{flex:none;border:0;background:var(--chip);border-radius:20px;padding:7px 12px;font-size:13.5px;font-weight:500;min-height:36px}
 .bysel{border:0;background:var(--chip);border-radius:20px;padding:7px 12px;font-size:13.5px;font-weight:500;min-height:36px;flex:none;color:var(--ink)}
-.types button[aria-pressed=true]{background:var(--chipon);color:var(--chiponink)}
+.types button[aria-pressed=true]{background:var(--acc);color:#fff}
 .bar .search{flex:1 1 180px}
-.logo i{cursor:pointer;position:relative;overflow:hidden;user-select:none;transition:transform .2s}
+.logo i{cursor:pointer;touch-action:manipulation;position:relative;overflow:hidden;user-select:none;transition:transform .2s}
 .logo i:active{transform:scale(.9)}
 .logo i canvas,.logo i img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
 @keyframes bspin{to{transform:rotate(360deg)}}@keyframes bpulse{50%{transform:scale(1.18)}}@keyframes bhue{to{filter:hue-rotate(360deg)}}@keyframes bwob{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}@keyframes bglitch{0%,100%{text-shadow:2px 0 #0ff,-2px 0 #f0f}50%{text-shadow:-2px 1px #0ff,2px -1px #f0f}}@keyframes bbounce{50%{transform:translateY(-4px)}}@keyframes bflip{50%{transform:rotateY(180deg)}}
 .logo{display:flex;align-items:center;gap:8px;font:700 22px Outfit,sans-serif;white-space:nowrap}
 .logo i{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px;font-weight:700}
+.brk{flex-basis:100%;height:0}
+.push{flex:1 0 0}
+.ftitle{border:0;background:none;padding:2px 6px;font:700 24px/1 Outfit,sans-serif;color:var(--ink);border-radius:10px;letter-spacing:-.01em}
+.ftitle[aria-pressed=true]{color:var(--acc)}
+.ftitle:hover{background:var(--chip)}
 .tab{border:0;background:none;padding:10px 14px;border-radius:24px;font-weight:600;min-height:44px}
-.tab[aria-pressed=true]{background:var(--chipon);color:var(--chiponink)}
+.tab[aria-pressed=true]{background:var(--acc);color:#fff}
 .search{flex:1;display:flex;align-items:center;background:var(--chip);border-radius:24px;padding:0 14px;min-height:44px}
 .search input{flex:1;border:0;background:none;font-size:16px;padding:10px 6px;outline:none}
 .mode{font-size:12px;font-weight:700;background:var(--acc2);color:var(--acc);padding:5px 10px;border-radius:12px;white-space:nowrap}
@@ -113,13 +119,21 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .dl h2{font-size:24px}
 .zoom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-height:94vh;overflow:auto}
 .zoom .big{background:var(--chip);border-radius:24px 0 0 24px;overflow:hidden;min-height:320px}
+.zoom .big:has(> img){display:flex;align-items:center;justify-content:center;background:light-dark(#f2f2f4,#141416)!important}
+.zoom .big:has(> img) img{max-height:94vh;object-fit:contain}
 .zoom .big img{width:100%;display:block}
 .zoom .big .txt{font-size:30px;padding:36px 30px;min-height:100%}
-.zoom .side{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.zoom .side{padding:22px 26px 24px;display:flex;flex-direction:column;gap:14px}
 .zoom .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .zoom .acts .grow{flex:1}
-.zoom h2{font-size:32px;overflow-wrap:anywhere}
-.zoom .desc{-webkit-line-clamp:unset;font-size:16px}
+.zoom h2{font-size:34px;line-height:1.12;letter-spacing:-.01em;overflow-wrap:anywhere}
+.zoom .desc{-webkit-line-clamp:unset;font-size:16px;line-height:1.6;margin:0;padding:10px 14px;border-radius:12px;background:light-dark(#f6f6f7,#232326);border-left:3px solid var(--acc)}
+.zoom .desc.empty{font-style:normal;color:light-dark(#4a4a4f,#c4c4ca);font-size:15px}
+.zoom .desc .lab{text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;margin-bottom:4px;color:light-dark(#77777d,#9a9aa2)}
+.zoom .meta{font-size:14px;color:light-dark(#55555a,#b4b4bb);margin:0 2px}
+.zoom .side .btn{width:100%}
+dialog .pin h3,dialog .zoom h2,dialog .desc{color:var(--ink)!important}dialog .desc.empty{color:light-dark(#4a4a4f,#c4c4ca)!important}dialog .meta,dialog .desc .lab{color:light-dark(#55555a,#b4b4bb)!important}
+.zoom .more h3{font-size:22px}
 .plainico{border:0;background:var(--chip);width:44px;height:44px;border-radius:50%;font-size:18px;display:grid;place-items:center;text-decoration:none;flex:none}
 .more{grid-column:1/-1;padding:4px 20px 24px}
 .more h3{font-size:20px;margin:6px 0 12px}
@@ -140,7 +154,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .board h3{font-size:19px;margin:8px 4px 0}
 .board p{margin:0 4px;font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
 .bhead{display:flex;align-items:center;gap:12px;margin:6px 4px 18px;flex-wrap:wrap}
-.bhead h2{font-size:36px}
+.bhead h2{font-size:34px;letter-spacing:-.01em}
+.bhead h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin:0 12px 6px 2px;vertical-align:middle}
 .bhead .grow{flex:1}
 .walls{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
 .walls button{aspect-ratio:1;border-radius:14px;border:2px solid var(--line)}
@@ -183,7 +198,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 @media(max-width:760px){.cwrap{grid-template-columns:1fr}}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:60;max-width:92vw;display:none}
 .note{background:var(--acc2);border-radius:14px;padding:12px 14px;font-size:14px}
-@media(max-width:760px){.zoom{grid-template-columns:1fr}.zoom .big{border-radius:24px 24px 0 0}.logo span,.mode{display:none}.zoom h2{font-size:26px}}
+@media(max-width:760px){header{padding:6px 10px}.bar{gap:6px}#types{order:2;flex-basis:100%}.brk{order:3}#by,#sform{order:4}.tab{padding:8px 9px;font-size:15px;min-height:40px}.ftitle{font-size:21px;padding:2px 4px}#login{padding:8px 12px;font-size:14px}.zoom{grid-template-columns:1fr}.zoom .big{border-radius:24px 24px 0 0}.mode{display:none}.zoom h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.shim::after{animation:none}.over{transition:none}}
 </style>
 </head>
@@ -191,18 +206,18 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <header>
   <div class="bar">
     <div class="logo" title="C2phi · Classe 2 Philosophie : la classe en ligne">
-      <i id="badge" role="button" tabindex="0" title="Surprise !" aria-label="Changer le style de la pastille">c2</i><span>C2phi</span></div>
-    <button class="tab" id="tFeed" aria-pressed="true">Fil</button>
+      <i id="badge" role="button" tabindex="0" title="Clic : nouveau style · double clic : style précédent" aria-label="Changer le style de la pastille">c2φ</i><button class="ftitle" id="tFeed" aria-pressed="true" title="Fil : toutes les épingles">Fil</button></div>
     <button class="tab" id="tBoards" aria-pressed="false">Collections</button>
     <button class="tab" id="tColl" aria-pressed="false">Collages</button>
     <div class="types" id="types" role="group" aria-label="Types de fichiers"></div>
-    <select id="by" class="bysel" aria-label="Trier par" title="Trier par"></select>
-    <form class="search" id="sform" role="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"></form>
-    <span class="mode" id="mode" hidden>Mode édition</span>
+    <span class="push" aria-hidden="true"></span><span class="mode" id="mode" hidden>Mode édition</span>
     <button class="plainico" id="rescanBtn" hidden aria-label="Rescanner le répertoire actif" title="Rescanner le répertoire actif">🔄</button>
     <button class="plainico" id="jsonBtn" hidden aria-label="Sauvegarde et synchronisation JSON" title="Sauvegarde JSON / site c2phi.fr">💾</button>
     <button class="plainico" id="wallBtn" hidden aria-label="Changer le fond d'écran" title="Fond d'écran">🖼</button>
     <button class="btn dark" id="login">Connexion</button>
+    <span class="brk" aria-hidden="true"></span>
+    <select id="by" class="bysel" aria-label="Trier par" title="Trier par"></select>
+    <form class="search" id="sform" role="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"></form>
   </div>
   <div class="chips" id="chips"></div>
 </header>
@@ -643,7 +658,7 @@ function renderBoards() {
   const v = $("#bview"); if (S.view === "feed") return; const BM = boardsMap();
   if (S.board) {
     const ids = pinsIn(S.board); const b = BM[S.board] || {name: "Collection"}; const bv = b.vis || "private";
-    v.innerHTML = '<div class="bhead"><button class="plainico" id="bback" aria-label="Retour">←</button><h2>' + esc(b.name) + '</h2><span style="color:var(--mute)">' + ids.length + " épingle" + (ids.length > 1 ? "s" : "") + "</span>" +
+    v.innerHTML = '<div class="bhead"><button class="plainico" id="bback" aria-label="Retour">←</button><h2>' + esc(b.name) + '</h2><span class="cnt" style="color:var(--mute)">' + ids.length + " épingle" + (ids.length > 1 ? "s" : "") + "</span>" +
       (E ? '<button class="vis ' + bv + '" id="bvis">' + VLAB[bv] + '</button><span class="grow"></span><button class="btn" id="bexp">Exporter</button><button class="btn" id="bren">Renommer</button><button class="btn" id="bdel">Supprimer</button>' : "") +
       '</div><div class="mini" id="bgrid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div>' + (ids.length ? "" : '<p style="color:var(--mute)">Rien pour l\'instant.</p>');
     const g = $("#bgrid");
@@ -877,9 +892,9 @@ function openZoom(id, keep) {
     (E ? '<button class="save' + (saved ? " on" : "") + '" data-act="save">' + (saved ? "Enregistré" : "Enregistrer") + "</button>" : "") + '<button class="plainico" id="zx" aria-label="Fermer">✕</button></div>' +
     '<span class="badge" style="background:var(--chip);color:var(--ink);align-self:flex-start">' + badgeOf(id) + "</span><h2>" + esc(f.title) + "</h2>" +
     (desc ? '<p class="desc' + (descText(id) ? "" : " empty") + '"' + (E ? ' data-act="edit" title="Cliquer pour modifier la description"' : "") + ">" + desc + "</p>" : "") +
-    '<div class="meta"><span class="av" style="background:hsl(' + hash(f.owner || "") % 360 + ' 55% 45%)">' + esc(((f.owner || "?")[0]).toUpperCase()) + "</span>" + esc(f.owner || "") + "</div>" +
-    '<div class="meta">Modifié le ' + esc(fmtDate(f.modifiedTime)) + (bnames.length ? " · " + bnames.map(esc).join(", ") : "") + "</div>" +
-    '<button class="btn dark" style="margin-top:auto" id="zview">▶ Afficher</button><a class="btn" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener">' + (isGh(id) ? "Ouvrir la page web" : "Ouvrir dans " + (k === "html" ? "Google Drive" : "Google " + TLAB[k])) + "</a>" +
+    '<div class="meta"><span class="av" style="background:hsl(' + hash(f.ownerName || f.owner || f.ownerInitial || "") % 360 + ' 55% 45%)">' + esc(((f.ownerName || f.owner || f.ownerInitial || "?")[0]).toUpperCase()) + "</span>" + esc(f.ownerName || (f.owner || "").split("@")[0]) + "</div>" +
+    '<div class="meta">' + (f.createdTime ? "Créé le " + esc(fmtDate(f.createdTime)) + " · " : "") + "Modifié le " + esc(fmtDate(f.modifiedTime)) + (bnames.length ? " · " + bnames.map(esc).join(", ") : "") + "</div>" +
+    '<button class="btn pri" style="margin-top:auto" id="zview">▶ Afficher</button><a class="btn" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener">' + (isGh(id) ? "Ouvrir la page web" : "Ouvrir dans " + (k === "html" ? "Google Drive" : "Google " + TLAB[k])) + "</a>" +
     '</div><div class="more"><h3>Plus d\'épingles comme ça</h3><div class="mini" id="rel"></div></div></div>';
   d.querySelector(".zoom").dataset.id = id; hydrate(d.querySelector(".big"), id);
   if (!d.open) d.showModal();
@@ -1087,16 +1102,25 @@ const BADGE = (() => {
     () => canvasFx((x, t, n) => { const g = x.createRadialGradient(n / 2, n / 2, 2, n / 2, n / 2, n / 1.4); g.addColorStop(0, "hsl(" + (t * 3 % 360) + ",100%,70%)"); g.addColorStop(1, "hsl(" + ((t * 3 + 180) % 360) + ",100%,30%)"); x.fillStyle = g; x.fillRect(0, 0, n, n); x.fillStyle = "#fff"; x.font = "bold 34px Outfit,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("φ", n / 2, n / 2 + 2 * Math.sin(t / 8)); })
   ];
   const ANIM = ["bspin 3s linear infinite", "bpulse 1.2s ease-in-out infinite", "bhue 3s linear infinite", "bwob 1s ease-in-out infinite", "bglitch .3s steps(2) infinite", "bbounce .8s ease-in-out infinite", "bflip 2.4s ease-in-out infinite", ""];
-  let last = -1;
-  return () => { const b = el(); cancelAnimationFrame(raf); b.innerHTML = ""; b.removeAttribute("style"); let k; do k = Math.floor(Math.random() * 5); while (k === last); last = k;
-    if (k === 0) { b.textContent = pick(EMO); b.style.cssText = "background:" + pick(G) + ";font-size:19px"; }
-    else if (k === 1) { b.textContent = pick(SYM); b.style.cssText = "background:" + pick(G) + ";font:700 19px Outfit,serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)"; }
-    else if (k === 2) { pick(FX)(); }
-    else if (k === 3) { b.textContent = pick(["c2", "C²", "c²φ", "φ", "c2φ", "✦c2"]); b.style.cssText = "background:" + pick(G) + ";color:#fff;font-size:" + (Math.random() < .5 ? 14 : 15) + "px;text-shadow:0 1px 2px rgba(0,0,0,.35)"; }
-    else { b.textContent = pick([...EMO, ...SYM]); b.style.cssText = "background:" + pick(G) + ";color:#fff;font-size:18px"; }
-    const an = pick(ANIM); if (an) b.style.animation = an; };
+  // Chaque style est décrit par une « recette » pour pouvoir revenir au précédent (double clic)
+  const DEF = {t: "text", text: "c2φ", css: "background:radial-gradient(circle at 30% 30%,#fff,#ffb3c7 30%,#c2185b);color:#fff;font-size:14px;text-shadow:0 1px 2px rgba(0,0,0,.35)", an: ""};
+  const make = () => { let k; do k = Math.floor(Math.random() * 5); while (k === make.last); make.last = k; const an = pick(ANIM);
+    if (k === 0) return {t: "text", text: pick(EMO), css: "background:" + pick(G) + ";font-size:19px", an};
+    if (k === 1) return {t: "text", text: pick(SYM), css: "background:" + pick(G) + ";font:700 19px Outfit,serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)", an};
+    if (k === 2) return {t: "fx", i: Math.floor(Math.random() * FX.length), an};
+    if (k === 3) return {t: "text", text: pick(["c2", "C²", "c²φ", "φ", "c2φ", "✦c2"]), css: "background:" + pick(G) + ";color:#fff;font-size:" + (Math.random() < .5 ? 14 : 15) + "px;text-shadow:0 1px 2px rgba(0,0,0,.35)", an};
+    return {t: "text", text: pick([...EMO, ...SYM]), css: "background:" + pick(G) + ";color:#fff;font-size:18px", an}; };
+  const show = sp => { const b = el(); cancelAnimationFrame(raf); b.innerHTML = ""; b.removeAttribute("style");
+    if (sp.t === "fx") FX[sp.i](); else { b.textContent = sp.text; b.style.cssText = sp.css; }
+    if (sp.an) b.style.animation = sp.an; };
+  let cur = DEF; const hist = []; let tm = 0;
+  const next = () => { hist.push(cur); if (hist.length > 50) hist.shift(); cur = make(); show(cur); };
+  const back = () => { if (!hist.length) { toast("C'est déjà le premier style."); return; } cur = hist.pop(); show(cur); };
+  show(cur);
+  // un clic = nouveau style ; deux clics rapides (ou deux appuis) = style précédent
+  return {tap() { if (tm) { clearTimeout(tm); tm = 0; back(); return; } tm = setTimeout(() => { tm = 0; next(); }, 280); }, next, back};
 })();
-$("#badge").onclick = BADGE; $("#badge").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); BADGE(); } };
+$("#badge").onclick = () => BADGE.tap(); $("#badge").ondblclick = e => e.preventDefault(); $("#badge").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); BADGE.next(); } else if (e.key === "Backspace") { e.preventDefault(); BADGE.back(); } };
 $("#tColl").onclick = () => { S.view = "collages"; S.board = null; ["tFeed", "tBoards"].forEach(i => $("#" + i).setAttribute("aria-pressed", "false")); $("#tColl").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderCollages(); scrollTo(0, 0); };
 
 function info(title, text) { const d = $("#cdlg"); d.innerHTML = '<div class="dl"><h2>' + esc(title) + '</h2><p style="margin:0">' + esc(text) + '</p><div class="row"><button class="btn dark" id="ok">OK</button></div></div>'; d.showModal(); $("#ok").onclick = () => d.close(); }
