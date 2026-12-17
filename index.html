@@ -27,7 +27,8 @@ button{cursor:pointer}
 h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.1}
 a{color:inherit}
 [hidden]{display:none!important}
-header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:blur(8px);padding:8px 16px;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:blur(8px);padding:8px 16px;border-bottom:1px solid var(--line);transition:transform .25s ease}
+header.hid{transform:translateY(-110%)}
 .bar{display:flex;gap:8px;align-items:center;max-width:1600px;margin:0 auto;flex-wrap:wrap}
 .types{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0}
 .types button{flex:none;border:0;background:var(--chip);border-radius:20px;padding:7px 12px;font-size:13.5px;font-weight:500;min-height:36px}
@@ -1023,6 +1024,8 @@ function staticDB() {
     doc: path => ({ onSnapshot: (cb, err) => { src.then(a => cb(docOf(path, a))).catch(e => err && err(e)); return () => {}; }, get: () => path.includes("/pages/") ? loadPage(path) : src.then(a => docOf(path, a)), set: ro, update: ro, delete: ro })
   };
 }
+// En-tête : disparaît dès qu'on fait défiler vers le bas, revient quand on remonte.
+{ let lastY = scrollY; addEventListener("scroll", () => { const y = scrollY, h = $("header"); if (y > lastY + 4 && y > 60) h.classList.add("hid"); else if (y < lastY - 4 || y <= 60) h.classList.remove("hid"); lastY = y; }, {passive: true}); }
 chips(); layout(true);
 (async () => {
   try { db = window.claude ? await claude.use("db") : null; user = window.claude ? await claude.use("user") : null; } catch {}
