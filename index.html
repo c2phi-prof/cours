@@ -387,7 +387,7 @@ function coverHTML(id, big) {
   if (cv?.img) return {style: "background:" + esc(bg), html: '<img alt="" src="' + esc(cv.img) + '">'};
   const shim = E && !cv && !big ? " shim" : "";
   const snip = (descText(id) || noTab(f.snip || f.snippet)).slice(0, big ? 600 : 140);
-  return {style: "background:" + esc(bg) + ";color:" + ink + ";--h:" + (150 + hash(id) % 140) + "px", cls: shim, html: '<div class="txt">' + esc(f.title) + (snip ? "<small>" + esc(snip) + "</small>" : "") + "</div>"};
+  return {style: "background:" + esc(bg) + ";color:" + ink + ";--h:" + (150 + hash(id) % 140) + "px", cls: shim, html: '<div class="txt">' + esc(f.title) + (snip && !descHTML(id) ? "<small>" + esc(snip) + "</small>" : "") + "</div>"};
 }
 function cardHTML(id) {
   const f = meta(id); const k = kind(f.mimeType); const p = P[id]; const cv = coverHTML(id); const own = f.owner || "";
