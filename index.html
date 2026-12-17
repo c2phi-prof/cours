@@ -32,6 +32,7 @@ header.hid{transform:translateY(-110%)}
 .bar{display:flex;gap:8px;align-items:center;max-width:1600px;margin:0 auto;flex-wrap:wrap}
 .types{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0}
 .types button{flex:none;border:0;background:var(--chip);border-radius:20px;padding:7px 12px;font-size:13.5px;font-weight:500;min-height:36px}
+.bysel{border:0;background:var(--chip);border-radius:20px;padding:7px 12px;font-size:13.5px;font-weight:500;min-height:36px;flex:none;color:var(--ink)}
 .types button[aria-pressed=true]{background:var(--chipon);color:var(--chiponink)}
 .bar .search{flex:1 1 180px}
 .logo i{cursor:pointer;position:relative;overflow:hidden;user-select:none;transition:transform .2s}
@@ -182,6 +183,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <button class="tab" id="tBoards" aria-pressed="false">Collections</button>
     <button class="tab" id="tColl" aria-pressed="false">Collages</button>
     <div class="types" id="types" role="group" aria-label="Types de fichiers"></div>
+    <select id="by" class="bysel" aria-label="Trier par" title="Trier par"></select>
     <form class="search" id="sform" role="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"></form>
     <span class="mode" id="mode" hidden>Mode édition</span>
     <button class="plainico" id="rescanBtn" hidden aria-label="Rescanner le répertoire actif" title="Rescanner le répertoire actif">🔄</button>
@@ -214,6 +216,11 @@ const VISF = [["any","Toutes visibilités"],["public","Publiques"],["private","P
 const TYPES = [["all","Tout"],["doc","Docs"],["sheet","Tableurs"],["slide","Diaporama"],["form","Questionnaires"],["html","Apps"]];
 const WALLS = ["", "#f4efe6", "#e8f0ff", "#1d2b3a", "#2a1a2e", "linear-gradient(135deg,#ffecd2,#fcb69f)", "linear-gradient(135deg,#a1c4fd,#c2e9fb)", "linear-gradient(135deg,#d4fc79,#96e6a1)", "linear-gradient(135deg,#232526,#414345)", "linear-gradient(135deg,#c2185b,#512da8)"];
 const PUB = "pub/root/", PRIV = "priv/root/";
+const BY = [["modified", "Dernière modification"], ["created", "Date de création"], ["name", "Nom"]];
+const tOf = (m, k) => Date.parse(k === "created" ? (m.createdTime || m.modifiedTime) : m.modifiedTime) || 0;
+const byOrder = src => (a, b) => { const ma = (src[a] && src[a].meta) || meta(a), mb = (src[b] && src[b].meta) || meta(b);
+  if (S.by === "name") return (ma.title || "").localeCompare(mb.title || "", "fr", {sensitivity: "base", numeric: true});
+  return tOf(mb, S.by) - tOf(ma, S.by); };
 const isLocal = () => !E || S.src === "pinned" || S.src === "github";
 const isGh = id => meta(id).source === "github";
 // Dépôts GitHub publiés en site web (GitHub Pages) : les autres fichiers HTML ne sont pas des pages web et sont exclus.
@@ -229,7 +236,7 @@ const fmtDate = t => t ? new Date(t).toLocaleDateString("fr-FR", {day:"numeric",
 const clone = o => JSON.parse(JSON.stringify(o ?? null));
 
 let E = false;
-let S = {src:"pinned", type:"all", vis:"any", q:"", sort:"modifiedTime desc", token:null, loading:false, done:false, gen:0, view:"feed", board:null};
+let S = {src:"pinned", type:"all", vis:"any", q:"", sort:"modifiedTime desc", token:null, loading:false, done:false, gen:0, view:"feed", board:null, by:"modified"};
 let files = new Map(), order = [], mcp = null, db = null, user = null, uid = null;
 let P = {}, B = {}, PP = {}, PB = {}, WALL = null, CL = {}, PC = {};
 const covers = new Map(), pages = new Map();
@@ -277,7 +284,7 @@ let rs; function renderSoon() { clearTimeout(rs); rs = setTimeout(() => { if (do
 
 function pinOf(id) {
   const f = meta(id); const p = P[id] || (P[id] = {boards: [], vis: "private", saved: Date.now()});
-  p.meta = {title: f.title || "", mimeType: f.mimeType || "", viewUrl: f.viewUrl || "", owner: f.owner || "", modifiedTime: f.modifiedTime || "", description: f.description || "", snippet: f.snip || f.snippet || "", parentId: f.parentId || ""};
+  p.meta = {title: f.title || "", mimeType: f.mimeType || "", viewUrl: f.viewUrl || "", owner: f.owner || "", ownerName: f.ownerName || "", modifiedTime: f.modifiedTime || "", createdTime: f.createdTime || "", description: f.description || "", snippet: f.snip || f.snippet || "", parentId: f.parentId || ""};
   if (f.source) Object.assign(p.meta, {source: f.source, repo: f.repo || "", path: f.path || ""});
   const cv = covers.get(id); if (cv) p.cover = {color: cv.color || null, img: cv.img || null, page: !!cv.page};
   return p;
@@ -331,7 +338,7 @@ async function loadMore() {
   S.loading = true; const gen = S.gen;
   if (!order.length) status("Chargement…", "Je récolte tes fichiers Google.");
   const input = {query: buildQuery(), pageSize: 30, snippetVerbosity: "BRIEF"};
-  if (!S.q) input.orderBy = S.sort;
+  if (!S.q) input.orderBy = "modifiedTime desc";
   if (S.token) input.pageToken = S.token;
   try {
     const r = await mcp.callTool(SRV, "search_files", input);
@@ -340,8 +347,9 @@ async function loadMore() {
     S.token = p.nextPageToken || null; if (!S.token || !list.length) S.done = true;
     for (const f0 of list) {
       const f = {...f0}; f.snip = cleanSnip(f.contentSnippet); delete f.contentSnippet; files.set(f.id, f);
-      if (order.includes(f.id)) continue; order.push(f.id); addCard(f.id);
+      if (order.includes(f.id)) continue; order.push(f.id); if (S.by === "modified") addCard(f.id);
     }
+    if (S.by !== "modified") { const fm = Object.fromEntries(order.map(id => [id, {meta: files.get(id) || meta(id)}])); order.sort(byOrder(fm)); cols = []; $("#feed").innerHTML = ""; layout(true); order.forEach(addCard); }
     if (!order.length) status(S.done ? "Rien ici" : "Chargement…", S.done ? "Aucun fichier ne correspond à ces filtres." : ""); else status();
   } catch (e) {
     if (gen !== S.gen) return;
@@ -413,9 +421,8 @@ function cardHTML(id) {
   const bnames = (E ? p?.boards || [] : PP[id]?.boards || []).map(b => boardsMap()[b]?.name).filter(Boolean);
   return '<div class="cover' + (cv.cls || "") + '" style="' + cv.style + '" data-act="zoom">' + cv.html + '<div class="over"><div class="top">' + top + '</div><div class="bot">' + bot + "</div></div></div>" +
     "<h3>" + esc(f.title) + "</h3>" +
-    (desc ? '<p class="desc' + (empty ? " empty" : "") + '"' + (E ? ' data-act="edit" title="Cliquer pour modifier la description"' : "") + ">" + desc + "</p>" : "") +
     (E && (p || bnames.length) ? '<div class="tags"><span class="vis ' + v + '">' + VLAB[v] + "</span>" + bnames.map(n => '<span class="badge" style="background:var(--chip);color:var(--ink)">' + esc(n) + "</span>").join("") + "</div>" : "") +
-    '<div class="meta"><span class="av" style="background:hsl(' + hash(own) % 360 + ' 55% 45%)">' + esc((own[0] || "?").toUpperCase()) + "</span>" + esc(own.split("@")[0]) + " · " + esc(fmtDate(f.modifiedTime)) + "</div>";
+    '<div class="meta"><span class="av" style="background:hsl(' + hash(f.ownerName || own || f.ownerInitial || "") % 360 + ' 55% 45%)">' + esc(((f.ownerName || own || f.ownerInitial || "?")[0]).toUpperCase()) + "</span>" + esc(f.ownerName ? f.ownerName.split(" ")[0] : own.split("@")[0]) + (own || f.ownerName ? " · " : "") + esc(S.by === "created" ? "créé le " + fmtDate(f.createdTime || f.modifiedTime) : fmtDate(f.modifiedTime)) + "</div>";
 }
 const wro = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty("--s", e.contentRect.width / (e.target.classList.contains("wide") ? 1280 : 640))));
 async function hydrate(el, id) {
@@ -467,7 +474,7 @@ function renderLocal() {
     if (E && S.vis !== "any" && (src[id].vis || "private") !== S.vis) return false;
     if (q && !((m.title || "") + " " + (src[id].desc || "") + " " + (m.description || "") + " " + (m.snippet || "")).toLowerCase().includes(q)) return false;
     return true;
-  }).sort(byRank(src));
+  }).sort(byOrder(src));
   S.gen++; order = ids; cols = []; $("#feed").innerHTML = ""; layout(true);
   ids.forEach(addCard);
   if (!ids.length) status(E ? "Aucune épingle" : (Object.keys(PP).length ? "Rien ici" : "Bientôt des vignettes"), E ? "Épingle des fichiers depuis « Tout Drive » avec « Enregistrer » ou le tag Public." : (Object.keys(PP).length ? "Aucune vignette ne correspond." : "Aucune vignette publique pour l'instant.")); else status();
@@ -682,11 +689,23 @@ async function saveText(name, txt, title) {
 }
 async function siteDB() {
   const out = {}; const pages = {};
-  for (const c of ["pins", "boards", "collages"]) { const sn = await db.collection(PUB + c).get(); out[PUB + c] = {}; sn.docs.forEach(d => { const v = clone(d.data()); if (v.meta) delete v.meta.owner; out[PUB + c][d.id] = v; }); }
+  for (const c of ["pins", "boards", "collages"]) { const sn = await db.collection(PUB + c).get(); out[PUB + c] = {}; sn.docs.forEach(d => { const v = clone(d.data()); if (v.meta) { v.meta.ownerInitial = ((v.meta.ownerName || v.meta.owner || "")[0] || "").toUpperCase(); delete v.meta.owner; delete v.meta.ownerName; } out[PUB + c][d.id] = v; }); }
   try { const st = await db.doc("pub/settings").get(); if (st.exists) out["pub/settings"] = clone(st.data()); } catch {}
   for (const id of Object.keys(out[PUB + "pins"])) { try { const pg = await db.doc(PUB + "pages/" + id).get(); if (pg.exists) pages[id] = clone(pg.data()); } catch {} }
   out.updated = new Date().toISOString(); out.pagesIndex = Object.keys(pages);
   return {db: out, pages};
+}
+async function refreshMeta() {
+  const want = new Set(Object.keys(P).filter(id => !P[id].meta?.source)); if (!want.size) return 0; let token = null, pages = 0, n = 0;
+  do {
+    const input = {query: "trashed = false", pageSize: 100, orderBy: "modifiedTime desc", excludeContentSnippets: true, includeRichMetadata: true}; if (token) input.pageToken = token;
+    const r = await mcp.callTool(SRV, "search_files", input, {cache: {staleTime: 0, gcTime: 6e4}}); const pl = r.payload || {};
+    for (const f of pl.files || []) { if (!want.has(f.id)) continue; want.delete(f.id); const m = P[f.id].meta || (P[f.id].meta = {});
+      const nm = {modifiedTime: f.modifiedTime || m.modifiedTime || "", createdTime: f.createdTime || m.createdTime || "", ownerName: f.ownerName || m.ownerName || "", title: f.title || m.title || "", owner: f.owner || m.owner || ""};
+      if (Object.keys(nm).some(k => nm[k] !== (m[k] || ""))) { Object.assign(m, nm); n++; await sync(f.id); } }
+    token = pl.nextPageToken; pages++;
+  } while (token && pages < 20 && want.size);
+  return n;
 }
 $("#rescanBtn").onclick = async () => {
   if (!E || !mcp) { toast("Connecte-toi d'abord en mode édition."); return; }
@@ -696,8 +715,9 @@ $("#rescanBtn").onclick = async () => {
     const ids = [...document.querySelectorAll("#feed [data-id]")].map(e => e.dataset.id);
     ids.forEach(id => { covers.delete(id); FORCE.add(id); });
     toast("Rescan de « " + (SOURCES.find(x => x[0] === S.src)?.[1] || "ce répertoire") + " »…");
+    let nd = 0; if (S.src === "pinned") nd = await refreshMeta();
     if (S.src === "pinned" || S.src === "github") await refreshViewed();
-    reset();
+    reset(); if (nd) toast(nd + " épingle(s) mises à jour (dates, titres, auteur).");
     toast(S.src === "github" ? "Aperçus rechargés. Les fichiers GitHub eux-mêmes sont importés par Claude : demande « réimporte GitHub »." : "Répertoire rescanné : liste et aperçus rechargés depuis Google Drive.");
   } catch (e) { toast("Rescan impossible : " + errMsg(e)); }
   finally { b.disabled = false; b.style.animation = ""; }
@@ -818,10 +838,12 @@ function chips() {
   const src = E ? SOURCES.map(([v, l]) => '<button data-src="' + esc(v) + '" aria-pressed="' + (S.src === v) + '">' + esc(l) + "</button>").join("") + '<span class="sep"></span>' : "";
   const vis = E && (S.src === "pinned" || S.src === "github") ? VISF.map(([v, l]) => '<button data-vis="' + v + '" aria-pressed="' + (S.vis === v) + '">' + l + "</button>").join("") + '<span class="sep"></span>' : "";
   const ty = TYPES.map(([v, l]) => '<button data-type="' + v + '" aria-pressed="' + (S.type === v) + '">' + l + "</button>").join("");
-  const so = !isLocal() ? '<span class="sep"></span><select id="sort" aria-label="Trier"><option value="modifiedTime desc">Modifiés récemment</option><option value="viewedByMeTime desc">Consultés récemment</option></select>' : "";
+  const so = "";
   $("#types").innerHTML = ty; $("#chips").innerHTML = src + vis + so; $("#chips").hidden = S.view !== "feed" || !(src + vis + so);
-  if ($("#sort")) { $("#sort").value = S.sort; $("#sort").onchange = e => { S.sort = e.target.value; reset(); }; }
+
 }
+$("#by").innerHTML = BY.map(([v, l]) => '<option value="' + v + '">↕ ' + l + "</option>").join(""); $("#by").value = S.by;
+$("#by").onchange = e => { S.by = e.target.value; if (S.view !== "feed") showFeed(); reset(); scrollTo(0, 0); };
 $("#types").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (!b) return; S.type = b.dataset.type; chips(); showFeed(); reset(); scrollTo(0, 0); });
 $("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.src) S.src = b.dataset.src; if (b.dataset.type) S.type = b.dataset.type; if (b.dataset.vis) S.vis = b.dataset.vis; chips(); showFeed(); reset(); });
 $("#sform").onsubmit = e => { e.preventDefault(); S.q = $("#q").value.trim(); showFeed(); reset(); };
