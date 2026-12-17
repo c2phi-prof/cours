@@ -184,6 +184,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <div class="types" id="types" role="group" aria-label="Types de fichiers"></div>
     <form class="search" id="sform" role="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"></form>
     <span class="mode" id="mode" hidden>Mode édition</span>
+    <button class="plainico" id="rescanBtn" hidden aria-label="Rescanner le répertoire actif" title="Rescanner le répertoire actif">🔄</button>
     <button class="plainico" id="jsonBtn" hidden aria-label="Sauvegarde et synchronisation JSON" title="Sauvegarde JSON / site c2phi.fr">💾</button>
     <button class="plainico" id="wallBtn" hidden aria-label="Changer le fond d'écran" title="Fond d'écran">🖼</button>
     <button class="btn dark" id="login">Connexion</button>
@@ -472,11 +473,11 @@ function renderLocal() {
   if (!ids.length) status(E ? "Aucune épingle" : (Object.keys(PP).length ? "Rien ici" : "Bientôt des vignettes"), E ? "Épingle des fichiers depuis « Tout Drive » avec « Enregistrer » ou le tag Public." : (Object.keys(PP).length ? "Aucune vignette ne correspond." : "Aucune vignette publique pour l'instant.")); else status();
 }
 
-const queue = []; let running = 0;
+const queue = []; let running = 0; const FORCE = new Set();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); enqueue(e.target.dataset.id); } }), {rootMargin: "600px"});
 async function enqueue(id) {
   if (!E || covers.has(id)) return; const f = meta(id); if (!f.mimeType || f.source) return;
-  const c = await cget(id);
+  const c = FORCE.has(id) ? null : await cget(id);
   if (c && c.mt === f.modifiedTime && (kind(f.mimeType) !== "html" || c.v === 2)) { covers.set(id, c); rerender(id); maybeSyncCover(id); return; }
   queue.push(id); pump();
 }
@@ -493,19 +494,21 @@ function bytesOf(r) {
   return null;
 }
 async function enrich(id) {
+  const fresh = FORCE.delete(id); const CA = fresh ? {cache: {staleTime: 0, gcTime: 864e5}} : {cache: {staleTime: 864e5, gcTime: 864e5}};
   const f = meta(id); const k = kind(f.mimeType); let out = {mt: f.modifiedTime, color: null, img: null, v: 2};
   try {
     if (k === "doc" || k === "html") {
       const input = {fileId: id}; if (k === "doc") input.exportMimeType = "text/html";
-      const r = await mcp.callTool(SRV, "download_file_content", input, {cache: {staleTime: 864e5, gcTime: 864e5}});
+      const r = await mcp.callTool(SRV, "download_file_content", input, CA);
       const by = bytesOf(r);
       if (by) { const txt = new TextDecoder().decode(by); const fh = await fromHTML(txt); out.color = fh.color; if (k === "html" && txt.length < 2e6) out.page = txt; else out.img = fh.img; }
     } else if (k === "slide") {
-      const r = await mcp.callTool(SRV, "download_file_content", {fileId: id, exportMimeType: "application/pdf"}, {cache: {staleTime: 864e5, gcTime: 864e5}});
+      const r = await mcp.callTool(SRV, "download_file_content", {fileId: id, exportMimeType: "application/pdf"}, CA);
       const by = bytesOf(r); if (by) Object.assign(out, await fromPDF(by));
     }
   } catch (e) { if (e?.code === "server_unavailable" || e?.code === "upstream_error") { covers.set(id, out); rerender(id); return; } }
-  covers.set(id, out); cset(id, out); rerender(id); maybeSyncCover(id);
+  covers.set(id, out); cset(id, out); rerender(id);
+  if (fresh && P[id]) { const c = P[id].cover || {}; if (c.img !== (out.img || null) || c.color !== (out.color || null) || !!c.page !== !!out.page) { pinOf(id); sync(id); } } else maybeSyncCover(id);
 }
 function maybeSyncCover(id) { const p = P[id], cv = covers.get(id); if (!p || !cv) return; const c = p.cover || {}; if ((cv.img && !c.img) || (cv.page && !c.page) || (cv.color && !c.color)) { pinOf(id); sync(id); } }
 function okColor(c) { return c && CSS.supports("color", c) ? c : null; }
@@ -685,6 +688,20 @@ async function siteDB() {
   out.updated = new Date().toISOString(); out.pagesIndex = Object.keys(pages);
   return {db: out, pages};
 }
+$("#rescanBtn").onclick = async () => {
+  if (!E || !mcp) { toast("Connecte-toi d'abord en mode édition."); return; }
+  const b = $("#rescanBtn"); if (b.disabled) return; b.disabled = true; b.style.animation = "bspin 1s linear infinite";
+  try {
+    if (S.view !== "feed") showFeed();
+    const ids = [...document.querySelectorAll("#feed [data-id]")].map(e => e.dataset.id);
+    ids.forEach(id => { covers.delete(id); FORCE.add(id); });
+    toast("Rescan de « " + (SOURCES.find(x => x[0] === S.src)?.[1] || "ce répertoire") + " »…");
+    if (S.src === "pinned" || S.src === "github") await refreshViewed();
+    reset();
+    toast(S.src === "github" ? "Aperçus rechargés. Les fichiers GitHub eux-mêmes sont importés par Claude : demande « réimporte GitHub »." : "Répertoire rescanné : liste et aperçus rechargés depuis Google Drive.");
+  } catch (e) { toast("Rescan impossible : " + errMsg(e)); }
+  finally { b.disabled = false; b.style.animation = ""; }
+};
 $("#jsonBtn").onclick = () => {
   const d = $("#cdlg");
   d.innerHTML = '<div class="dl" style="width:min(560px,94vw)"><h2>Sauvegarde JSON</h2>' +
@@ -1006,7 +1023,7 @@ $("#login").onclick = async () => {
 };
 function setMode(on) {
   E = on; document.body.classList.toggle("editing", on);
-  $("#mode").hidden = !on; $("#wallBtn").hidden = !on; $("#jsonBtn").hidden = !on; $("#login").textContent = on ? "Quitter l'édition" : "Connexion";
+  $("#mode").hidden = !on; $("#wallBtn").hidden = !on; $("#jsonBtn").hidden = !on; $("#rescanBtn").hidden = !on; $("#login").textContent = on ? "Quitter l'édition" : "Connexion";
   $("#q").placeholder = on ? "Rechercher dans tes docs" : "Rechercher";
   S.src = "pinned"; S.vis = "any"; S.board = null; chips();
   if (S.view === "feed") reset(); else renderBoards();
