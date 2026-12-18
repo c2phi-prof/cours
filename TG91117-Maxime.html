@@ -90,15 +90,7 @@ button.ghost{background:var(--ink)}
 <div class="wrap">
 <div class="topbar">
 <h1 id="qtitle" onclick="titleClick()" style="cursor:pointer">Kant : la maxime</h1>
-<div class="themebox"><select id="themesel" onchange="setTheme(this.value)" title="Choisir le thème" aria-label="Choisir le thème">
-<option value="pronote" selected>Thème Pronote</option>
-<option value="classique">Thème classique</option>
-<option value="moderne">Moderne</option>
-<option value="machine">Machine</option>
-<option value="manuscrit">Manuscrit</option>
-<option value="creatif">Créatif</option>
-<option value="nuit">Mode nuit</option>
-</select><button class="helpbtn" onclick="showHelp()" title="Aide" aria-label="Aide">?</button></div>
+<div class="themebox"><button class="helpbtn" onclick="showHelp()" title="Aide" aria-label="Aide">?</button></div>
 </div>
 <div class="sub" id="qsub">TG9 — Séance du 17 novembre 2026</div>
 <div class="card" id="quizcard"></div>
@@ -108,7 +100,7 @@ button.ghost{background:var(--ink)}
 <script>
 var QUIZ = {"title": "Kant : la maxime", "sub": "TG9 — Séance du 17 novembre 2026", "questions": [{"type": "single", "name": "Par quel élément se termine l'exemple de la fausse promesse, et pourquoi cet élément est-il décisif pour la suite du texte ?", "options": [{"text": "Par une question que l'individu se pose à lui-même (« n'est-il pas interdit et contraire au devoir de se tirer d'affaires par un tel expédient ? ») : c'est avec cette question que commence le problème du texte.", "correct": true, "feedback": "L'exemple commence ligne 2 (la thèse étant ligne 1) et s'achève sur une question. Les termes à relever sont : conscience morale, interdit, contraire au devoir. L'individu se demande si le fait de mentir, de faire une fausse promesse pour se tirer d'affaire, est permis : il se pose un cas de conscience, c'est-à-dire un dilemme moral. Le dilemme est une forme de contradiction : la conscience morale rencontre une contradiction (le besoin le pousse à mentir, sa conscience lui demande s'il en a le droit). C'est à partir de cette contradiction qu'apparaît le problème du texte : avant cette question, aucun indice ne permettait de le formuler. Conséquence de méthode pour la dissertation : il faut chercher la contradiction implicite du sujet (paradoxe, dilemme, contradiction entre des idées) pour construire la problématique."}, {"text": "Par la thèse de l'auteur, énoncée dès la première ligne du texte.", "correct": false, "feedback": ""}, {"text": "Par la formulation de la loi universelle, qui conclut l'exemple.", "correct": false, "feedback": ""}, {"text": "Par un second exemple de mensonge, qui confirme le premier.", "correct": false, "feedback": ""}]}, {"type": "single", "name": "La question que se pose l'individu (« est-ce que j'ai le droit de mentir ? ») porte sur quel type de droit ?", "options": [{"text": "Le droit au sens moral : la légitimité. Il se demande si son mensonge est conforme au devoir, non s'il est conforme à la loi.", "correct": true, "feedback": "La nature du problème posé par l'individu n'est pas d'ordre juridique : il se demande s'il a le droit de mentir, mais au sens de « faut-il ? », « est-ce permis ? », c'est-à-dire au sens moral. C'est le repère du programme légal / légitime, à lire dans le livre à la page 528 et dans la fiche « Découvrir les repères » sur Pronote. Ce qui est légal est conforme à la loi ; ce qui est légitime est conforme à une norme qui n'est pas nécessairement juridique, par exemple une norme morale. Les deux ne coïncident pas : ce qui est légal peut ne pas être légitime (mentir est légal, mais moralement condamnable : on apprend aux enfants à ne pas mentir), et ce qui est légitime peut ne pas être légal."}, {"text": "Le droit au sens juridique : il se demande si le mensonge est puni par la loi.", "correct": false, "feedback": ""}, {"text": "Le droit au sens économique : il se demande s'il peut rembourser l'argent emprunté.", "correct": false, "feedback": ""}, {"text": "Le droit au sens psychologique : il se demande s'il aura le courage de mentir.", "correct": false, "feedback": ""}]}, {"type": "single", "name": "Vrai ou faux : mentir n'est pas un délit ; ce que la loi punit, c'est l'abus de confiance.", "options": [{"text": "Vrai", "correct": true, "feedback": "Vrai. Il ne faut pas confondre le mensonge, qui n'est pas illégal (mentir n'est pas un délit), et l'abus de confiance, qui est un délit. L'abus de confiance consiste à tromper la confiance de quelqu'un, à chercher à tirer profit de lui en abusant de sa vulnérabilité, de sa faiblesse ou de son ignorance (par exemple escroquer une personne âgée), pour lui nuire ou pour satisfaire ses propres intérêts. Mentir n'est pas puni par la loi : on peut même mentir à la police, sauf si l'on est sous serment. Cela ne veut pas dire que la loi autorise le mensonge : rien n'est écrit dans la loi en ce sens, mais il n'y a pas de loi contre le mensonge. Dans l'exemple, promettre de rendre de l'argent que l'on sait ne jamais pouvoir rendre est un mensonge, mais pas un abus de confiance : l'individu n'est pas un escroc, il ne cherche pas à abuser de la confiance de son créancier pour lui nuire."}, {"text": "Faux", "correct": false, "feedback": ""}]}, {"type": "short", "name": "Quel terme désigne l'appât du gain, l'avidité pour l'argent, le fait de désirer de l'argent même sans en avoir besoin ?", "answers": ["la cupidité", "cupidité", "l'avidité", "avidité"], "feedback": "La cupidité, c'est l'appât du gain, l'avidité pour l'argent. L'individu de l'exemple ne ment pas par cupidité : il ment parce qu'il en a vraiment besoin, il est dans la détresse financière. C'est ce qui distingue son cas de celui d'un escroc, et c'est pourquoi son cas pose un vrai problème moral : ses raisons sont bonnes, même si son acte (mentir) pose problème."}, {"type": "single", "name": "Selon le cours, qu'est-ce exactement que le « légal » ?", "options": [{"text": "Ce que la loi autorise, mais aussi tout ce qu'elle n'interdit pas.", "correct": true, "feedback": "Le légal, c'est ce qui est conforme à la loi : tout ce que la loi autorise, mais aussi tout ce qu'elle n'interdit pas. Mentir est légal parce qu'il n'y a pas de loi contre le mensonge, même si aucune loi n'autorise expressément le mensonge : ce n'est pas parce que c'est écrit dans la loi que c'est légal, c'est parce que ce n'est pas interdit. C'est pourquoi le problème de l'exemple n'est pas un problème de légalité : la fausse promesse n'est pas illégale. Le problème est un problème de légitimité : est-elle moralement permise ? Est-elle conforme au devoir ?"}, {"text": "Uniquement ce que la loi autorise expressément par écrit.", "correct": false, "feedback": ""}, {"text": "Uniquement ce que la loi interdit.", "correct": false, "feedback": ""}, {"text": "Ce qui est conforme à la morale, indépendamment de la loi.", "correct": false, "feedback": ""}]}, {"type": "short", "name": "Comment le cours définit-il la maxime (formule courte) ?", "answers": ["une règle de conduite", "règle de conduite", "un principe d'action", "principe d'action", "une règle de conduite que je me donne pour agir"], "feedback": "La maxime est un principe d'action, une règle de conduite qui permet de réaliser mon intention. J'ai l'intention de faire quelque chose, je désire quelque chose : pour que cette intention devienne réelle, il faut que j'agisse, et je ne peux pas agir n'importe comment si je veux la satisfaire. Il faut agir en conséquence, que l'action soit efficace : il faut donc réfléchir à mon action avant d'agir. Cette réflexion sur ce que je dois faire, c'est la maxime : la règle de conduite que je me donne pour réaliser une intention. Sans maxime, l'intention resterait à l'état de simple désir et ne serait jamais réalisée."}, {"type": "single", "name": "Pourquoi l'être humain doit-il se donner des règles de conduite avant d'agir ?", "options": [{"text": "Parce que ses actions ne sont pas déterminées par la nature : contrairement aux animaux, il doit choisir le sens de son existence et réfléchir à ce qu'il doit faire.", "correct": true, "feedback": "Contrairement aux animaux, les actes de l'être humain ne sont pas déterminés par la nature. Mettez un renard dans un poulailler : on sait très bien ce qui va se passer, le renard ne peut pas agir autrement qu'en prédateur, son instinct naturel détermine ses actions. L'animal n'a pas à réfléchir à ses actes. L'être humain, lui, doit choisir le sens de son existence (perspective sur l'existence humaine et la culture déjà étudiée) : c'est pour cela qu'il doit se donner des règles de conduite avant d'agir, car ses actions ne sont pas instinctives, pas déterminées à l'avance. La maxime est cette règle que je me donne."}, {"text": "Parce que la société lui impose des règles qu'il ne peut pas discuter.", "correct": false, "feedback": ""}, {"text": "Parce qu'il agit par instinct et que l'instinct exige des règles.", "correct": false, "feedback": ""}, {"text": "Parce qu'il n'a pas de conscience et doit donc suivre des habitudes.", "correct": false, "feedback": ""}]}, {"type": "multi", "name": "Parmi ces besoins ou comportements, lesquels le cours présente-t-il comme déjà modifiés par la culture, donc non naturels et non instinctifs ?", "options": [{"text": "Se nourrir : l'homme ne sait pas instinctivement ce qu'il doit manger, il doit l'apprendre (addictions, pathologies alimentaires, éducation alimentaire).", "correct": true, "feedback": "Même les besoins les plus naturels de l'être humain, comme se nourrir, ont déjà été profondément modifiés par la culture. On ne se nourrit pas par instinct : la preuve, c'est que beaucoup développent des addictions ou des pathologies alimentaires, et qu'on doit éduquer un enfant pour qu'il s'alimente bien. L'homme ne sait pas naturellement ce qu'il doit manger : on le lui apprend."}, {"text": "Dormir : la fatigue et le sommeil sont réglés par la vie en société (fatigue après la journée de travail, horaires bouleversés par le travail de nuit).", "correct": true, "feedback": "Même la fatigue, même le besoin de dormir, est déterminé par la société : si l'on est fatigué après une journée de travail, c'est à cause de la journée de travail ; celui qui travaille de nuit n'est pas fatigué à 18h mais à 5h du matin. Le sommeil est déjà réglé par notre vie en société."}, {"text": "L'amour maternel : l'amour d'une mère pour son enfant est appris (hérité de l'amour reçu de sa propre mère), il n'y a pas d'instinct maternel.", "correct": true, "feedback": "Il n'y a pas d'amour naturel de la mère pour son enfant : l'amour qu'une mère peut éprouver est appris, c'est parce qu'elle a bénéficié de l'amour de sa propre mère qu'elle peut à son tour en éprouver. Et l'on sait bien qu'il y a des mères qui n'éprouvent pas d'amour pour leurs enfants. Il n'y a donc plus rien de naturel en l'homme : ni instinct de survie, ni instinct maternel."}, {"text": "La chasse animale : la lionne apprend des stratégies et fabrique des outils pour chasser.", "correct": false, "feedback": ""}]}, {"type": "single", "name": "L'homme préhistorique chassait-il par instinct, selon le cours ?", "options": [{"text": "Non : il chassait grâce aux techniques et aux stratégies qu'il a créées (chasse en groupe, outils) ; le propre de l'instinct est de ne pas varier, de ne pas évoluer.", "correct": true, "feedback": "L'homme préhistorique n'était pas plus proche de l'animal que nous : il ne s'est pas développé grâce à ses instincts, mais grâce à ses techniques. Il ne chassait pas par instinct : il a créé des techniques, développé des stratégies, appris à chasser en groupe et à fabriquer des outils. La lionne, elle, chasse par instinct : elle n'apprend pas à chasser, n'apprend pas de stratégies, ne fabrique pas d'outils. Le propre de l'instinct, c'est qu'il reste toujours le même et n'évolue pas : les animaux chassent aujourd'hui au 21e siècle comme ils chassaient il y a des centaines de milliers d'années. Si l'homme avait agi par instinct, il aurait été figé, il n'aurait pas changé. C'est le piège dans lequel la plupart sont tombés dans la dissertation « L'homme est-il un animal comme les autres ? » (correction à venir). On peut rattacher cela à la perfectibilité de l'homme."}, {"text": "Oui : comme les animaux, il chassait par instinct, car l'instinct permet de créer des techniques.", "correct": false, "feedback": ""}, {"text": "Oui : l'homme préhistorique était plus proche de l'animal que l'homme d'aujourd'hui.", "correct": false, "feedback": ""}, {"text": "Non : il ne chassait pas du tout, l'homme est végétarien par nature.", "correct": false, "feedback": ""}]}, {"type": "single", "name": "Quelle est la première fonction de la maxime formulée par Kant (« quand je me crois à court d'argent, j'accepte d'en emprunter et de promettre de le rendre, bien que je sache que tel ne sera jamais le cas ») ?", "options": [{"text": "Elle généralise et synthétise l'exemple : la promesse, la fausse promesse, le besoin, l'emprunt, tous les éléments de l'exemple sont réunis en une seule phrase.", "correct": true, "feedback": "La première chose à voir dans la formulation de la maxime, c'est qu'elle résume l'exemple : elle est générale. Elle synthétise tous les éléments étudiés : la promesse, mais aussi la fausse promesse, le besoin, l'emprunt. Tous les éléments de l'exemple se trouvent réunis dans une seule phrase. C'est aussi ce qui marque la rupture entre les deux moments de l'argumentation : dans la première étape, Kant exposait un exemple particulier ; maintenant, avec la maxime, il énonce, il formule une règle à partir de l'exemple. Il faut marquer cette transition dans son texte."}, {"text": "Elle résout le problème en montrant que mentir est parfois permis.", "correct": false, "feedback": ""}, {"text": "Elle donne un second exemple, celui d'un autre individu qui ment.", "correct": false, "feedback": ""}, {"text": "Elle énonce la loi universelle qui conclut le texte.", "correct": false, "feedback": ""}]}, {"type": "single", "name": "Qui désigne le « je » de la maxime ? (attention, il y a deux pièges)", "options": [{"text": "Tout individu qui se trouverait dans le même cas (détresse financière, sans autre moyen d'obtenir de l'argent) : pas seulement l'individu de l'exemple, et pas l'auteur.", "correct": true, "feedback": "Deux pièges à éviter. Premier piège : croire que le « je » désigne seulement l'individu pris en exemple. La maxime, même formulée à la première personne du singulier, désigne tout individu qui se trouverait dans le même cas, toute personne dans une situation de détresse financière sans autre moyen d'obtenir de l'argent que de faire une fausse promesse. Second piège : croire que le « je » désigne Kant lui-même : quand Kant écrit « je », il ne parle pas de lui, ce n'est pas l'auteur qui est désigné. Le « je » est donc un pronom personnel qui exprime une généralité : c'est un « je » générique, équivalent à « on » (on aurait très bien pu écrire : « quand on se croit à court d'argent, on accepte d'en emprunter et de promettre de le rendre, bien que l'on sache que tel ne sera jamais le cas »). On passe d'un exemple particulier à une généralisation."}, {"text": "Uniquement l'individu précis de l'exemple, et personne d'autre.", "correct": false, "feedback": ""}, {"text": "Kant lui-même, qui raconte une expérience personnelle d'emprunt.", "correct": false, "feedback": ""}, {"text": "Le lecteur, que Kant invite à répondre à sa place.", "correct": false, "feedback": ""}]}, {"type": "single", "name": "Pourquoi Kant formule-t-il une règle générale à la première personne du singulier (« je ») ?", "options": [{"text": "Parce que la maxime est une règle générale que chacun formule pour lui-même, face à sa propre conscience : le « je » met l'individu face à sa conscience.", "correct": true, "feedback": "Si la maxime est une règle générale, Kant aurait pu la formuler de manière impersonnelle (« quand on se croit à court d'argent, on accepte… »). S'il utilise malgré tout le « je », c'est que cela fait partie de la définition même de la maxime : c'est une règle générale dans sa formulation, mais une règle générale que je formule pour moi-même, pour ma conscience. C'est comme si l'individu, grâce à Kant, analysait ses propres actions : quand on fait le point sur ses actes, on se demande « est-ce que j'aurais dû faire ceci ? est-ce que j'aurais dû faire cela ? ». C'est aussi un moyen de mettre le lecteur dans la boucle, dans la connivence : Kant réfléchit à son exemple, mais il réfléchit toujours pour que les autres réfléchissent aussi."}, {"text": "Parce qu'il parle de lui-même et de ses propres difficultés d'argent.", "correct": false, "feedback": ""}, {"text": "Parce que le « je » est plus simple à écrire qu'une formule impersonnelle.", "correct": false, "feedback": ""}, {"text": "Parce qu'il veut désigner un seul individu bien précis.", "correct": false, "feedback": ""}]}, {"type": "single", "name": "« Sans doute ce principe de l'amour de soi ou de l'utilité personnelle est-il compatible avec tout mon bien-être futur, mais… » : quel raisonnement Kant fait-il ici ?", "options": [{"text": "Un raisonnement concessif : il accorde d'abord quelque chose (la concession), pour mieux défendre ensuite sa thèse à partir du « mais ».", "correct": true, "feedback": "Kant ne fait pas ici une hypothèse : il fait un raisonnement. Il commence par une concession (« sans doute ce principe de l'amour de soi ou de l'utilité personnelle est-il compatible avec tout mon bien-être futur »), puis il remet en cause à partir du « mais » : « mais la seule question est de savoir si ce principe est juste ». Le raisonnement concessif consiste à admettre, à accorder, à faire une concession, pour ensuite, dans un deuxième temps, mieux défendre sa thèse. En somme : « ce que tu dis n'est pas faux, mais j'ai raison ». Attention : le raisonnement concessif n'est pas sur la fiche du livre sur les raisonnements, il faut donc le noter dans le cahier."}, {"text": "Une hypothèse : il imagine ce qui se passerait si l'individu mentait.", "correct": false, "feedback": ""}, {"text": "Un raisonnement par l'absurde : il montre que la maxime conduit à une conséquence impossible.", "correct": false, "feedback": ""}, {"text": "Une démonstration par l'exemple : il raconte une nouvelle histoire.", "correct": false, "feedback": ""}]}, {"type": "matching", "name": "Associez chaque concept du cours à sa définition.", "pairs": [{"q": "Dilemme moral", "a": "Un cas de conscience : une contradiction que rencontre la conscience morale"}, {"q": "Légal", "a": "Ce qui est conforme à la loi : ce que la loi autorise et tout ce qu'elle n'interdit pas"}, {"q": "Légitime", "a": "Ce qui est conforme à une norme qui n'est pas nécessairement juridique, par exemple une norme morale"}, {"q": "Abus de confiance", "a": "Tromper la confiance de quelqu'un, profiter de sa vulnérabilité ou de son ignorance : un délit"}, {"q": "Cupidité", "a": "L'appât du gain, l'avidité pour l'argent"}, {"q": "Maxime", "a": "Un principe d'action, une règle de conduite que je me donne pour réaliser une intention"}]}, {"type": "cloze", "name": "La maxime de l'individu (texte à trous)", "segs": [{"t": "Complétez la maxime formulée par Kant : « Quand je me crois à court d'argent, j'accepte d'en "}, {"blank": ["emprunter"]}, {"t": " et de promettre de le "}, {"blank": ["rendre"]}, {"t": " bien que je sache que tel ne sera jamais le "}, {"blank": ["cas"]}, {"t": " ». — Formule à retenir : la maxime est une règle de conduite, un principe d'action que je me donne pour réaliser une intention ; formulée à la première personne, elle désigne tout individu dans le même cas."}]}, {"type": "short", "name": "À quelle page du livre se trouve la présentation des différents types de raisonnements, à lire pour la prochaine fois ? (répondez par le numéro)", "answers": ["518"], "feedback": "Page 518 : la présentation des différents types de raisonnements (l'affiche « outils » sur les raisonnements). Connaître les différents types de raisonnements permet de les identifier dans les textes à expliquer : quand un auteur utilise un certain type de raisonnement, on le reconnaît, et cela permet aussi d'adopter soi-même des raisonnements dans ses dissertations, au lieu de rédiger des dissertations qui ne sont pas logiques. Attention : le raisonnement concessif n'y figure pas, il faut le noter dans le cahier."}, {"type": "short", "name": "À quelle page du livre se trouve la définition du repère légal / légitime ? (répondez par le numéro)", "answers": ["528"], "feedback": "Page 528 : la définition du repère légal / légitime. Il faut aussi aller voir la fiche « Découvrir les repères » sur Pronote, où les repères du programme sont définis avec des exemples et un petit QCM pour chacun. Les repères sont un élément du programme : il faut apprendre à faire la différence entre légal (conforme à la loi) et légitime (conforme à une norme non juridique, par exemple morale), même si ces deux mots peuvent avoir des points communs."}], "comps": ["6.1"]};
 (function(o){for(var k in o){var v=o[k];if(typeof v==='string'){o[k]=nbsp(v);}else if(v&&typeof v==='object'){(function w(x){for(var j in x){var y=x[j];if(typeof y==='string'){x[j]=nbsp(y);}else if(y&&typeof y==='object'){w(y);}}})(v);}}})(QUIZ);
-var HELP_DEF = "## Comment fonctionne ce QCM ?\n\n**Déroulement.** Le QCM présente les questions une par une. Choisissez votre réponse puis cliquez sur **Valider** : un encart affiche alors « Réponse acceptée. » ou « Réponse incorrecte. » avec l'explication du cours. La barre de progression en haut indique votre avancement.\n\n**Types de questions.** Cinq formes possibles : choix unique (une seule bonne réponse), choix multiple (plusieurs bonnes réponses), réponse courte (tapez votre réponse, les variantes proches sont acceptées), association (relier chaque élément à sa définition) et texte à trous (complétez la phrase). Dans les questions à trous et les réponses courtes, la touche **Entrée** valide directement la réponse.\n\n**Écran de score.** À la fin, votre score s'affiche accompagné d'un bilan de votre performance : une appréciation d'ensemble, les types d'erreurs à corriger et deux conseils pour progresser.\n\n## L'écran « Revoir les réponses du QCM »\n\nDepuis l'écran de score, le bouton **Revoir les réponses du QCM** affiche le récapitulatif complet : pour chaque question, votre réponse, la bonne réponse mise en évidence et l'explication du cours.\n\n**Poser une question.** Sous chaque question du récapitulatif, le bouton **Poser une question** ouvre une recherche : la réponse est cherchée dans des sources en ligne (des pages consultées sont indiquées sous chaque réponse). Vous pouvez poser **plusieurs questions successives** : elles s'empilent les unes sous les autres et restent enregistrées dans le navigateur, même après avoir fermé la page. La touche Entrée envoie la question, le bouton **Réduire** referme la conversation.\n\n**Enregistrer.** Deux exports sont possibles :\n- **Enregistrer les questions et réponses (texte)** (en haut du récapitulatif) : enregistre uniquement les questions que vous avez posées et les réponses obtenues.\n- **Enregistrer mon résultat** (en bas de page) : enregistre tout votre résultat (chaque question, votre réponse, la réponse attendue, l'explication du cours) ainsi que toutes les questions posées et les réponses obtenues.\n\nLes fichiers obtenus sont des fichiers texte que vous pouvez conserver, imprimer ou consulter plus tard.\n\n## Apparence et navigation\n\n- Le menu défilant en haut à droite change l'apparence du QCM : plusieurs thèmes, dont le thème Pronote (par défaut) et un mode nuit. Votre choix est mémorisé par le navigateur.\n- Les deux boutons ronds à droite de l'écran permettent de **remonter tout en haut** (flèche du haut) ou de **descendre tout en bas** (flèche du bas) du QCM.\n- Chaque appareil dispose d'une **limite quotidienne d'utilisation** pour un QCM donné : au-delà, les recherches de réponses ne sont plus possibles jusqu'au lendemain, mais le QCM reste utilisable.";
+var HELP_DEF = "## Comment fonctionne ce QCM ?\n\n**Déroulement.** Le QCM présente les questions une par une. Choisissez votre réponse puis cliquez sur **Valider** : un encart affiche alors « Réponse acceptée. » ou l'explication du cours (encart « Explication » si la réponse ne convient pas). La barre de progression en haut indique votre avancement.\n\n**Types de questions.** Cinq formes possibles : choix unique (une seule bonne réponse), choix multiple (plusieurs bonnes réponses), réponse courte (tapez votre réponse, les variantes proches sont acceptées), association (relier chaque élément à sa définition) et texte à trous (complétez la phrase). Dans les questions à trous et les réponses courtes, la touche **Entrée** valide directement la réponse.\n\n**Écran de score.** À la fin, votre score s'affiche accompagné d'un bilan de votre performance : une analyse d'ensemble de votre performance (score, types d'erreurs), sans conseil ni recommandation.\n\n## L'écran « Revoir les réponses du QCM »\n\nDepuis l'écran de score, le bouton **Revoir les réponses du QCM** affiche le récapitulatif complet : pour chaque question, votre réponse, la bonne réponse mise en évidence et l'explication du cours.\n\n**Poser une question.** Sous chaque question du récapitulatif, le bouton **Poser une question** ouvre une recherche : la réponse est cherchée dans des sources en ligne (des pages consultées sont indiquées sous chaque réponse). Vous pouvez poser **plusieurs questions successives** : elles s'empilent les unes sous les autres et restent enregistrées dans le navigateur, même après avoir fermé la page. La touche Entrée envoie la question, le bouton **Réduire** referme la conversation.\n\n**Enregistrer.** Deux exports sont possibles :\n- **Enregistrer les questions et réponses (texte)** (en haut du récapitulatif) : enregistre uniquement les questions que vous avez posées et les réponses obtenues.\n- **Enregistrer mon résultat** (en bas de page) : enregistre tout votre résultat (chaque question, votre réponse, la réponse attendue, l'explication du cours) ainsi que toutes les questions posées et les réponses obtenues.\n\nLes fichiers obtenus sont des fichiers texte que vous pouvez conserver, imprimer ou consulter plus tard.\n\n## Apparence et navigation\n\n\n- Les deux boutons ronds à droite de l'écran permettent de **remonter tout en haut** (flèche du haut) ou de **descendre tout en bas** (flèche du bas) du QCM.\n- Chaque appareil dispose d'une **limite quotidienne d'utilisation** pour un QCM donné : au-delà, les recherches de réponses ne sont plus possibles jusqu'au lendemain, mais le QCM reste utilisable.";
 var HELP=lsGet("qcm_help_"+qid(),HELP_DEF);
 
 var st = {i:0, score:0, answered:false, clicks:[], tclicks:[], perm:null, ans:{}, ai:0, bilan:null};
@@ -122,16 +114,7 @@ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()
 function setTheme(t){
   document.body.setAttribute('data-theme',t);
   try{localStorage.setItem('qcm_theme',t);}catch(e){}
-  var b=document.getElementById('setbtn'),s=document.getElementById('themesel');
-  if(b&&s){var o=s.querySelector('option[value="'+t+'"]');b.textContent=(o&&t!=='pronote')?o.textContent:'Réglages';}
 }
-function toggleThemes(){
-  var s=document.getElementById('themesel');
-  if(!s)return;
-  var off=s.classList.toggle('hidden');
-  if(!off){try{s.focus();}catch(e){}}
-}
-try{var saved=localStorage.getItem('qcm_theme');if(saved){document.getElementById('themesel').value=saved;setTheme(saved);}}catch(e){}
 /* ---- Page d'aide (bouton « ? »), éditable dans le mode édition ---- */
 function showHelp(){
   closeHelp();
@@ -259,7 +242,7 @@ function validate(){
 function finishValidate(ok,fb){
   if(ok)st.score++;
   st.answered=true;
-  var h='<div class="fb '+(ok?'ok':'no')+'" style="animation-delay:.25s"><strong>'+(ok?'Réponse acceptée. ✅':'Réponse incorrecte. ✖')+'</strong><br>'+fb+'</div>';
+  var h='<div class="fb '+(ok?'ok':'no')+'" style="animation-delay:.25s"><strong>'+(ok?'Réponse acceptée. ✅':'Explication')+'</strong><br>'+fb+'</div>';
   if(ok){
     var cols=['#2e7d32','#ffd166','#ef476f','#118ab2','#06d6a0','#f78c6b'];
     var conf='<div class="party">';
@@ -501,26 +484,45 @@ function aiBilan(){
   try{if(!navigator.onLine){bilanFallback();return;}}catch(e){}
   if(quotaLeft()<=0){bilanFallback();return;}
   var n=QUIZ.questions.length;
+  var pct=Math.round(100*st.score/n);
   var det=QUIZ.questions.map(function(q,k){
     var a=st.ans[k]||{ok:false,given:null};
     var g=Array.isArray(a.given)?a.given.filter(Boolean).join(' ; '):(a.given||'—');
     return 'Q'+(k+1)+' : '+(a.ok?'réussie':'manquée (réponse donnée : '+g+')');
   }).join('\n');
-  var sys='Tu es un professeur de philosophie au lycée. Rédige un bilan de révision pour un élève de terminale, en français : un mot d\'ensemble sur sa performance, le ou les types d\'erreurs observés, puis 2 conseils précis pour progresser. 150 mots maximum. STYLE IMPERSONNEL OBLIGATOIRE : ne jamais t\'adresser à l\'élève, ni « tu » ni « vous » ni impératifs ; employer des tournures neutres du type « Le score obtenu montre… », « Les erreurs portent sur… », « Il convient de… », « Il serait utile de… ». Markdown simple autorisé (**gras**, listes).';
-  var usr='Score : '+st.score+'/'+n+'\nDétail question par question :\n'+det;
-  aiCall(sys,usr,400,0.3,function(txt){
-    var el=document.getElementById('bilan');
-    if(!el)return;
-    if(txt){st.bilan=txt;lsSet('bilan_'+qid(),txt);el.innerHTML='<strong>Bilan de votre performance</strong><br>'+md(txt);}
-    else bilanFallback();
-  });
+  var fact='FAITS IMPOSÉS, à ne contredire sous aucun prétexte : score réel = '+st.score+' bonnes réponses sur '+n+' questions ('+pct+'%), '+(n-st.score)+' question(s) manquée(s). Tout bilan annonçant un autre score, un autre total ou un autre nombre de questions réussies ou manquées est invalide : recompter avant d\'écrire et vérifier la cohérence de chaque chiffre employé.';
+  var sys='Tu es un professeur de philosophie au lycée. Rédige UN SEUL PARAGRAPHE d\'analyse de la performance d\'un élève de terminale, en français : un mot d\'ensemble sur la performance obtenue (score, degré de maîtrise du cours) et le ou les types d\'erreurs observés. '+fact+' NE DONNE AUCUN CONSEIL NI RECOMMANDATION : les tournures « il convient de… », « il faut… », « il serait utile de… », « pour progresser… » sont strictement interdites. 60 mots maximum. STYLE IMPERSONNEL OBLIGATOIRE : ne jamais t\'adresser à l\'élève, ni « tu » ni « vous » ni impératifs ; employer des tournures neutres du type « Le score obtenu montre… », « Les erreurs portent sur… ». Markdown simple autorisé (**gras**).';
+  var usr='Score : '+st.score+'/'+n+' ('+pct+'%)\nQuestions réussies : '+st.score+'. Questions manquées : '+(n-st.score)+'.\nDétail question par question :\n'+det;
+  aiCall(sys,usr,400,0.3,function(txt){bilanApply(txt,0,fact);});
+}
+function bilanValid(txt){
+  if(!txt)return false;
+  var n=QUIZ.questions.length;
+  var re=/(\d+)\s*(?:\/|sur)\s*(\d+)/g,m;
+  while((m=re.exec(txt))){
+    var a=parseInt(m[1],10),b=parseInt(m[2],10);
+    if(b===n&&a!==st.score&&a!==n-st.score&&a!==Math.round(100*st.score/n))return false;
+  }
+  if(/il convient|il faut\b|il serait utile|il serait nécessaire|il serait bon|pour progresser|recommand/i.test(txt))return false;
+  return true;
+}
+function bilanApply(txt,attempt,fact){
+  var el=document.getElementById('bilan');
+  if(!el)return;
+  if(txt&&bilanValid(txt)){st.bilan=txt;lsSet('bilan_'+qid(),txt);el.innerHTML='<strong>Bilan de votre performance</strong><br>'+md(txt);return;}
+  if(attempt<1&&txt){
+    var sys2='Rédige en français UN SEUL PARAGRAPHE de 60 mots maximum, style impersonnel (ni « tu » ni « vous », aucun impératif), SANS aucun conseil. Contrainte absolue : '+fact+' Commencer par : « Le score obtenu est de '+st.score+'/'+QUIZ.questions.length+'. » N\'employer aucun autre chiffre que ceux-là.';
+    aiCall(sys2,'Score : '+st.score+'/'+QUIZ.questions.length,400,0,function(t2){bilanApply(t2,1,fact);});
+    return;
+  }
+  bilanFallback();
 }
 function bilanFallback(){
   var el=document.getElementById('bilan'); if(!el)return;
   var missed=QUIZ.questions.map(function(q,k){return st.ans[k]&&st.ans[k].ok?-1:k;}).filter(function(x){return x>=0;});
   var t='<strong>Bilan</strong><br>';
   if(!missed.length)t+='Sans faute : le cours est maîtrisé. La simple relecture des explications suffit à consolider l\'ensemble.';
-  else t+='À réviser en priorité : '+missed.map(function(x){return 'question '+(x+1);}).join(', ')+'. Relire les explications correspondantes, puis refaire le QCM.';
+  else t+='À réviser en priorité : '+missed.map(function(x){return 'question '+(x+1);}).join(', ')+'. Ces questions constituent l\'essentiel des erreurs de la performance.';
   if(quotaLeft()<=0)t+='<br><em>Bilan détaillé indisponible : limite quotidienne atteinte pour ce QCM.</em>';
   else t+='<br><em>Bilan détaillé indisponible (pas de connexion).</em>';
   el.innerHTML=t;
@@ -618,299 +620,3 @@ function saveResult(){
     }else if(q.type==='matching'){
       corr=q.pairs.map(function(p){return p.q+' → '+p.a;}).join(' ; ');
     }else{
-      corr=q.segs.map(function(s){return s.t!==undefined?s.t:(s.blank?s.blank[0]:'');}).join('');
-    }
-    lines.push('Réponse attendue : '+corr);
-    if(exp)lines.push('Explication : '+mdPlain(exp));
-    lines.push('');
-  });
-  if(QUIZ.questions.some(function(qq,k){return loadChat(k).length;})){
-    lines.push('====================','Questions posées et réponses obtenues','');
-    QUIZ.questions.forEach(function(q,k){
-      var c=loadChat(k);
-      if(!c.length)return;
-      lines.push('——— Question '+(k+1)+' du QCM : '+q.name+' ———');
-      c.forEach(function(x){
-        lines.push('Question posée : '+x.q);
-        lines.push('Réponse :');
-        lines.push(mdPlain(x.a));
-        if(x.urls&&x.urls.length)lines.push('Pages consultées : '+x.urls.join(' , '));
-        lines.push('');
-      });
-    });
-  }
-  var blob=new Blob([lines.join('\n')],{type:'text/plain'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=dlBase()+'-Resultat.txt';
-  document.body.appendChild(a);a.click();a.remove();
-}
-function aiGo(e,k){
-  if(!e||e.key!=='Enter')return;
-  if(e.preventDefault)e.preventDefault();
-  aiAsk(k);
-}
-function aiContext(k){
-  var q=QUIZ.questions[k];
-  var ctx='Question du QCM : '+q.name+'\n';
-  if(q.options)ctx+='Explication du cours : '+q.options.filter(function(o){return o.correct;}).map(function(o){return o.feedback||o.text;}).join('\n');
-  if(q.answers)ctx+='Réponses acceptées : '+q.answers.join(' ; ')+'\nExplication du cours : '+(q.feedback||'');
-  if(q.pairs)ctx+='Associations correctes : '+q.pairs.map(function(p){return p.q+' → '+p.a;}).join(' ; ');
-  if(q.segs)ctx+='Texte à trous corrigé : '+q.segs.map(function(s){return s.t!==undefined?s.t:'['+s.blank[0]+']';}).join('');
-  return ctx;
-}
-/* ---- Recherche internet de sources académiques pour les questions des élèves ---- */
-/* Sites et sources exclusivement français */
-function isFrUrl(u){
-  u=String(u||'');
-  return /^https?:\/\/[^\/]*\.fr(\/|$)/i.test(u)||/fr\.wikipedia\.org|cairn\.info|cairn\.fr|openedition\.org|revues\.org|philomag\.com|hal\.science|erudit\.org|classiques\.uqac\.ca|le-philosophe\.|la-philosophie\.fr|noes\.|persee\.fr|universalis\.fr|lemonde\.fr|lemonde\.com/i.test(u);
-}
-function aiSearch(q){
-  var terms=(q+' '+QUIZ.title).replace(/[«»"]/g,'').slice(0,200);
-  function wiki(){
-    return fetch('https://fr.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(terms)+'&srlimit=2&format=json&origin=*')
-      .then(function(r){return r.json();})
-      .then(function(j){
-        var hits=(j&&j.query&&j.query.search)||[];
-        return hits.map(function(h){return '« '+h.title+' » (Wikipedia : https://fr.wikipedia.org/wiki/'+encodeURIComponent(h.title)+')';}).join('\n');
-      }).catch(function(){return '';});
-  }
-  function openalex(){
-    return fetch('https://api.openalex.org/works?search='+encodeURIComponent(terms)+'&per-page=5&language=fre&mailto=prof.c2phi.fr@gmail.com')
-      .then(function(r){return r.json();})
-      .then(function(j){
-        var hits=(j&&j.results)||[];
-        return hits.filter(function(w){return w.title;}).map(function(w){
-          var url=w.doi?w.doi:(w.id||'');
-          var auth=w.authorships&&w.authorships[0]&&w.authorships[0].author&&w.authorships[0].author.display_name;
-          return '« '+w.title+' »'+(w.publication_year?(' ('+w.publication_year+')'):'')+(auth?(' — '+auth):'')+' (source académique : '+url+')';
-        }).join('\n');
-      }).catch(function(){return '';});
-  }
-  function ddg(){
-    return fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(terms)+'&kl=fr-fr&format=json&no_html=1&skip_disambig=1')
-      .then(function(r){return r.json();})
-      .then(function(j){
-        var out=[];
-        var topics=(j&&(j.RelatedTopics||[]))||[];
-        topics.forEach(function(t){
-          var u=t.FirstURL||(t.topics&&t.topics[0]&&t.topics[0].FirstURL);
-          var x=t.Text||(t.topics&&t.topics[0]&&t.topics[0].Text);
-          if(u&&x&&/https?:/.test(u)&&isFrUrl(u))out.push('« '+String(x).split(' - ')[0].slice(0,90)+' » ('+u+')');
-        });
-        return out.slice(0,3).join('\n');
-      }).catch(function(){return '';});
-  }
-  return Promise.all([openalex(),wiki(),ddg()]).then(function(r){
-    var lines=(r[0]+'\n'+r[1]+'\n'+r[2]).split('\n');
-    /* OpenAlex : ne conserver que les œuvres en français dont le lien est un site français ou un DOI */
-    lines=lines.filter(function(l){return l&&(/doi\.org|source académique/.test(l)?(/doi\.org/.test(l)||isFrUrl(l)):isFrUrl(l)||/Wikipedia : https:\/\/fr\.wikipedia\.org/.test(l));});
-    return lines.slice(0,7).join('\n');
-  }).catch(function(){return '';});
-}
-function aiSourcesLinks(sources){
-  var urls=String(sources||'').match(/https?:\/\/[^\s)»]+/g)||[];
-  var seen={},out=[];
-  urls.forEach(function(u){if(!seen[u]){seen[u]=1;out.push(u);}});
-  return out.slice(0,7).map(function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>';}).join('<br>');
-}
-function chatUrls(sources){
-  var urls=String(sources||'').match(/https?:\/\/[^\s)»]+/g)||[];
-  var seen={},out=[];
-  urls.forEach(function(u){if(!seen[u]){seen[u]=1;out.push(u);}});
-  return out.slice(0,7);
-}
-function aiAsk(k){
-  if(st.ai>=AI_MAX){document.getElementById('aibox'+k).innerHTML=aiChatHtml(k)+'<div class="fb no">Limite de '+AI_MAX+' questions par session atteinte.</div>';return;}
-  var q=document.getElementById('aiq'+k).value.trim();
-  if(!q)return;
-  var b=document.getElementById('aibox'+k);
-  if(quotaLeft()<=0){b.innerHTML=aiChatHtml(k)+'<div class="fb no">Limite quotidienne d\'utilisation atteinte pour ce QCM.</div>';return;}
-  b.innerHTML=aiChatHtml(k)+'<div class="fb ok" id="aistat'+k+'">🔎 Recherche de sources…</div>';
-  st.ai++;
-  aiSearch(q).then(function(sources){
-    var el=document.getElementById('aistat'+k); if(el)el.innerHTML='⏳ Recherche d\'une réponse…';
-    var sys='Tu es un professeur de philosophie au lycée. Réponds en français, en 120 mots maximum, de façon claire et pédagogique. Fonde-toi d\'abord sur l\'explication de la séance fournie ; tu peux la compléter avec les sources trouvées sur internet ci-dessous : sources académiques (articles, DOI) et sites sérieux sur le sujet (encyclopédies, universités, ressources de référence). Si tu t\'appuies sur une source, cite-la explicitement entre parenthèses (auteur ou site, titre) et donne le lien exact de la page consultée. Markdown simple autorisé (**gras**, listes, [libellé](https://lien)).';
-    var usr=aiContext(k)+'\n\nSources trouvées sur internet :\n'+(sources||'(aucune source trouvée)')+'\n\nQuestion de l\'élève : '+q;
-    aiCall(sys,usr,300,0.3,function(txt){
-      if(txt){
-        var a=loadChat(k);
-        a.push({q:q,a:txt,urls:chatUrls(sources)});
-        lsSet('chat_'+qid()+'_'+k,JSON.stringify(a));
-        b.innerHTML=aiChatHtml(k)+aiInput(k);
-      }
-      else{b.innerHTML=aiChatHtml(k)+'<div class="fb no">Impossible de répondre pour le moment (connexion). Reformulez ou réessayez plus tard.</div>'+aiInput(k);}
-    });
-  });
-}
-
-/* ---- Cheat code : 3 clics rapides sur Valider -> mode édition ---- */
-function openEditor(){
-  var p=document.getElementById('editpanel');
-  var h='<h2>Mode édition du QCM</h2>';
-  h+=quotaPanelHtml();
-  h+='<span class="lbl">Titre</span><input type="text" id="etitle" value="'+esc(QUIZ.title)+'">';
-  h+='<span class="lbl">Sous-titre (classe et date)</span><input type="text" id="esub" value="'+esc(QUIZ.sub||document.getElementById('qsub').textContent)+'">';
-  QUIZ.questions.forEach(function(q,k){
-    h+='<div class="eq"><button class="mini danger" onclick="delQ('+k+')">Supprimer cette question</button>';
-    h+='<span class="lbl">Intitulé / texte de la question</span><textarea rows="3" id="eq'+k+'">'+esc(q.type==='cloze'?q.segs.map(clozeRaw).join(''):q.name)+'</textarea>';
-    h+='<span class="lbl">Type : '+(q.type==='single'?'choix unique':q.type==='multi'?'choix multiple':q.type==='short'?'réponse courte':q.type==='matching'?'association':'texte à trous')+'</span>';
-    if(q.type==='single'||q.type==='multi'){
-      q.options.forEach(function(o,j){
-        h+='<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px">';
-        h+='<span class="lbl">Option '+(j+1)+'</span>';
-        h+='<input type="text" id="eo'+k+'_'+j+'" value="'+esc(o.text)+'">';
-        h+='<label><input type="'+(q.type==='single'?'radio':'checkbox')+'" id="ec'+k+'_'+j+'" '+(o.correct?'checked':'')+' onchange="singleFix('+k+','+j+')"> Bonne réponse</label> ';
-        h+='<span class="lbl">Explication (feedback)</span><textarea rows="2" id="ef'+k+'_'+j+'">'+esc(o.feedback)+'</textarea>';
-        h+='<button class="mini" onclick="delOpt('+k+','+j+')">Retirer cette option</button></div>';
-      });
-      h+='<button class="mini" onclick="addOpt('+k+')">Ajouter une option</button>';
-    }else if(q.type==='short'){
-      h+='<span class="lbl">Réponses acceptées (séparées par des points-virgules)</span><input type="text" id="ea'+k+'" value="'+esc(q.answers.join(' ; '))+'">';
-      h+='<span class="lbl">Explication</span><textarea rows="3" id="ef'+k+'">'+esc(q.feedback)+'</textarea>';
-    }else if(q.type==='matching'){
-      q.pairs.forEach(function(pr,j){
-        h+='<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px"><input type="text" id="epq'+k+'_'+j+'" value="'+esc(pr.q)+'"> <input type="text" id="epa'+k+'_'+j+'" value="'+esc(pr.a)+'"> <button class="mini" onclick="delPair('+k+','+j+')">Retirer</button></div>';
-      });
-      h+='<button class="mini" onclick="addPair('+k+')">Ajouter une paire</button>';
-    }else{
-      h+='<span class="lbl">Texte à trous (syntaxe {1:SHORTANSWER:=réponse~~variante})</span><textarea rows="4" id="eq'+k+'">'+esc(q.segs.map(clozeRaw).join(''))+'</textarea>';
-    }
-    h+='</div>';
-  });
-  h+='<button class="ghost" onclick="addQ()">Ajouter une question (choix unique)</button><br>';
-  h+='<div class="eq"><span class="lbl">Page d\'aide (affichée par le bouton « ? »)</span><textarea rows="8" id="ehelp">'+esc(HELP)+'</textarea></div>';
-  h+='<button onclick="applyEdit()">Appliquer les modifications</button> ';
-  h+='<button class="ghost" onclick="downloadJson()">Télécharger le QCM (JSON)</button> ';
-  h+='<button class="ghost" onclick="downloadHtml()">Télécharger le QCM (HTML)</button> ';
-  h+='<button class="danger" onclick="document.getElementById(\'editor\').classList.add(\'hidden\')">Fermer sans appliquer</button>';
-  h+=quotaPanelHtml();
-  p.innerHTML=h;
-  document.getElementById('editor').classList.remove('hidden');
-}
-/* Panneau d'information sur la limite d'utilisation (affiché en tête et en pied du mode édition) */
-function quotaPanelHtml(){
-  var used=AI_DAILY_MAX-quotaLeft();
-  var left=Math.max(0,AI_DAILY_MAX-used);
-  var pct=Math.min(100,Math.round(100*used/AI_DAILY_MAX));
-  var h='<div class="eq" style="border:1px solid var(--line);padding:10px;margin:10px 0">';
-  h+='<strong>Limite d\'utilisation — données prises en compte</strong>';
-  h+='<p style="margin:6px 0">QCM : '+esc(QUIZ.title)+' (identifiant : '+qid()+')<br>';
-  h+='Jour : '+dayKey()+' — Identifiant de l\'appareil : '+esc(devId())+' — Adresse IP : '+esc(AI_IP)+'<br>';
-  h+='Clé de comptage : '+esc(quotaKey())+'</p>';
-  h+='<p style="margin:6px 0">Plafond : '+AI_DAILY_MAX+' utilisations par jour / appareil / IP / QCM — ';
-  h+='<strong>Niveau atteint : '+used+' / '+AI_DAILY_MAX+' ('+pct+'%)</strong> — Restant au total : <strong>'+left+'</strong></p>';
-  h+='<div style="background:var(--line);height:8px;border-radius:4px;overflow:hidden"><div style="background:var(--accent,#4a7);height:8px;width:'+pct+'%"></div></div>';
-  h+='<p style="margin:6px 0">Limite de session : '+AI_MAX+' questions — posées dans cette session : '+st.ai+'</p>';
-  h+='</div>';
-  return h;
-}
-function clozeRaw(seg){
-  return seg.t!==undefined?seg.t:'{1:SHORTANSWER:='+seg.blank.join('~~')+'}';
-}
-function singleFix(k,j){
-  if(QUIZ.questions[k].type!=='single')return;
-  QUIZ.questions[k].options.forEach(function(o,x){if(x!==j)document.getElementById('ec'+k+'_'+x).checked=false;});
-}
-function delQ(k){if(confirm('Supprimer cette question ?')){QUIZ.questions.splice(k,1);openEditor();}}
-function delOpt(k,j){QUIZ.questions[k].options.splice(j,1);openEditor();}
-function addOpt(k){QUIZ.questions[k].options.push({text:'Nouvelle option',correct:false,feedback:''});openEditor();}
-function delPair(k,j){QUIZ.questions[k].pairs.splice(j,1);openEditor();}
-function addPair(k){QUIZ.questions[k].pairs.push({q:'Élément',a:'Associé'});openEditor();}
-function addQ(){QUIZ.questions.push({type:'single',name:'Nouvelle question',options:[{text:'Bonne réponse',correct:true,feedback:''},{text:'Mauvaise réponse 1',correct:false,feedback:''},{text:'Mauvaise réponse 2',correct:false,feedback:''},{text:'Mauvaise réponse 3',correct:false,feedback:''}]});openEditor();}
-
-function applyEdit(){
-  QUIZ.title=document.getElementById('etitle').value||QUIZ.title;
-  var nh=document.getElementById('ehelp');
-  if(nh){HELP=nh.value;lsSet('qcm_help_'+qid(),HELP);}
-  document.getElementById('qtitle').textContent=QUIZ.title;
-  document.title=QUIZ.title;
-  QUIZ.sub=document.getElementById('esub').value||'';
-  document.getElementById('qsub').textContent=QUIZ.sub;
-  QUIZ.questions.forEach(function(q,k){
-    if(q.type==='single'||q.type==='multi'){
-      q.name=document.getElementById('eq'+k).value;
-      q.options.forEach(function(o,j){
-        o.text=document.getElementById('eo'+k+'_'+j).value;
-        o.correct=!!document.getElementById('ec'+k+'_'+j).checked;
-        o.feedback=document.getElementById('ef'+k+'_'+j).value;
-      });
-    }else if(q.type==='short'){
-      q.name=document.getElementById('eq'+k).value;
-      q.answers=document.getElementById('ea'+k).value.split(';').map(function(s){return s.trim();}).filter(Boolean);
-      q.feedback=document.getElementById('ef'+k).value;
-    }else if(q.type==='matching'){
-      q.name=document.getElementById('eq'+k).value;
-      q.pairs.forEach(function(p,j){
-        p.q=document.getElementById('epq'+k+'_'+j).value;
-        p.a=document.getElementById('epa'+k+'_'+j).value;
-      });
-    }else{
-      var raw=document.getElementById('eq'+k).value;
-      var segs=[],i=0,re=/\{1:(?:SHORTANSWER|MULTICHOICE|NUMERICAL):([^}]*)\}/g,m;
-      while((m=re.exec(raw))!==null){
-        if(m.index>i)segs.push({t:raw.slice(i,m.index)});
-        segs.push({blank:m[1].split(/~~|~/).map(function(a){return a.replace(/^=/,'').trim();})});
-        i=re.lastIndex;
-      }
-      if(i<raw.length)segs.push({t:raw.slice(i)});
-      q.segs=segs;
-    }
-  });
-  document.getElementById('editor').classList.add('hidden');
-  st.i=Math.min(st.i,QUIZ.questions.length-1);st.score=0;st.clicks=[];render();
-}
-/* Nom de fichier des téléchargements : ClasseMoisJour-Notion (ex. TG51116-ImperatifCategorique.html).
-   Classe extraite du sous-titre ou du titre ; mois et jour extraits de la date de la séance
-   dans le sous-titre (sinon date du jour) ; notion = dernière partie du titre, sans accents,
-   sans petits mots (l', le, de, …), chaque mot commençant par une majuscule. */
-function dlBase(){
-  var t=QUIZ.title||'qcm',sub=QUIZ.sub||'';
-  var m=sub.match(/([A-Z]{2,4}\d(?:\/[A-Z]{2,4}\d)*)/)||t.match(/([A-Z]{2,4}\d)/);
-  var cls=m?m[1].replace(/[^A-Za-z0-9]/g,''):'';
-  var mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-  var dm=sub.toLowerCase().match(/(\d{1,2})(?:er)?\s+([a-zéû]+)/);
-  var mo=dm?mois.indexOf(dm[2]):-1,mmdd;
-  if(dm&&mo>=0){mmdd=('0'+(mo+1)).slice(-2)+('0'+parseInt(dm[1],10)).slice(-2);}
-  else{var d=new Date();mmdd=('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);}
-  var notion=t.split(/ : | - | — /).pop().trim();
-  var stop={l:1,d:1,n:1,s:1,j:1,le:1,la:1,les:1,de:1,du:1,des:1,un:1,une:1,a:1,au:1,aux:1,et:1,en:1,y:1,ce:1,cet:1,cette:1,que:1,qui:1,est:1,il:1,elle:1,on:1,comme:1,autre:1,autres:1};
-  var slug=notion.replace(/[\u0027\u2019]/g,' ');
-  try{slug=slug.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){}
-  slug=slug.split(/[^A-Za-z0-9]+/).filter(function(w){return w&&!stop[w.toLowerCase()];}).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join('');
-  if(!slug)slug=t.replace(/[^A-Za-z0-9]/g,'')||'qcm';
-  return (cls?cls:'')+mmdd+'-'+slug;
-}
-function downloadJson(){
-  var blob=new Blob([JSON.stringify(QUIZ,null,2)],{type:'application/json'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=dlBase()+'.json';
-  document.body.appendChild(a);a.click();a.remove();
-}
-/* Enregistre la page HTML complète avec le QCM modifié :
-   exige que la déclaration « var QUIZ = {...}; » occupe une ligne unique. */
-function downloadHtml(){
-  applyEdit();
-  var sc=document.getElementsByTagName('script'),si=-1;
-  for(var i=0;i<sc.length;i++){if(sc[i].textContent.indexOf('var QUIZ = ')>=0){si=i;break;}}
-  if(si<0){alert('Enregistrement impossible : script du QCM introuvable.');return;}
-  var lines=sc[si].textContent.split('\n'),done=false;
-  for(var L=0;L<lines.length;L++){
-    if(lines[L].indexOf('var QUIZ = ')===0){lines[L]='var QUIZ = '+JSON.stringify(QUIZ)+';';done=true;break;}
-  }
-  if(!done){alert('Enregistrement impossible : la déclaration du QCM doit rester sur une ligne unique.');return;}
-  for(var L2=0;L2<lines.length;L2++){
-    if(lines[L2].indexOf('var HELP_DEF = ')===0){lines[L2]='var HELP_DEF = '+JSON.stringify(HELP)+';';break;}
-  }
-  var clone=document.documentElement.cloneNode(true);
-  clone.getElementsByTagName('script')[si].textContent=lines.join('\n');
-  var c=clone.querySelector('#quizcard'); if(c)c.innerHTML='';
-  var ed=clone.querySelector('#editor'); if(ed){ed.classList.add('hidden');var ep=clone.querySelector('#editpanel');if(ep)ep.innerHTML='';}
-  var blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=dlBase()+'.html';
-  document.body.appendChild(a);a.click();a.remove();
-}
-render();
-</script>
-</body>
-</html>
