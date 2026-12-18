@@ -219,7 +219,6 @@ body.sel #toast{bottom:150px}
       <i id="badge" role="button" tabindex="0" title="Clic : nouveau style · double clic : style précédent" aria-label="Changer le style de la pastille">c2φ</i><button class="ftitle" id="tFeed" aria-pressed="true" title="Fil : toutes les épingles">Fil</button></div>
     <button class="tab" id="tBoards" aria-pressed="false">Collections</button>
     <button class="tab" id="tColl" aria-pressed="false">Collages</button>
-    <button class="tab" id="tVid" aria-pressed="false">Vidéo</button>
     <div class="types" id="types" role="group" aria-label="Types de fichiers"></div>
     <span class="push" aria-hidden="true"></span><span class="mode" id="mode" hidden>Mode édition</span>
     <button class="plainico" id="selBtn" hidden aria-label="Sélection multiple" title="Sélectionner plusieurs vignettes" aria-pressed="false">☑</button>
@@ -254,7 +253,7 @@ const TCOL = {doc:"#dbe7fd",sheet:"#d7f0dd",slide:"#fdeccc",html:"#ece0fb",form:
 const VLAB = {public:"🌐 Public",private:"🔒 Privé",archived:"🗄 Archivé"};
 const SOURCES = [["pinned","Mes épingles"],["github","GitHub"],["all","Tout Drive"],["mine","Mon Drive"],["shared","Partagés avec moi"],["f:1E0ynU5yTGcSG8KLSWFYth0US-uNp7D8d","C2phi > Docs"],["f:1mby8KTdvfea0g8bZYYnL74yQbLlQG9MI","QCM"],["f:1ky9XPmYAvkPB_EHrp5Eo_hq0Xqk9cKs4","_PLAY 🎮"],["starred","Suivis ★"]];
 const VISF = [["any","Toutes visibilités"],["public","Publiques"],["private","Privées"],["archived","Archivées"]];
-const TYPES = [["all","Tout"],["doc","Docs"],["sheet","Tableurs"],["slide","Diaporama"],["form","Questionnaires"],["html","Apps"]];
+const TYPES = [["all","Tout"],["doc","Docs"],["sheet","Tableurs"],["slide","Diaporama"],["form","Questionnaires"],["html","Apps"],["video","Vidéos"]];
 const WALLS = ["", "#f4efe6", "#e8f0ff", "#1d2b3a", "#2a1a2e", "linear-gradient(135deg,#ffecd2,#fcb69f)", "linear-gradient(135deg,#a1c4fd,#c2e9fb)", "linear-gradient(135deg,#d4fc79,#96e6a1)", "linear-gradient(135deg,#232526,#414345)", "linear-gradient(135deg,#c2185b,#512da8)"];
 const PUB = "pub/root/", PRIV = "priv/root/";
 const BY = [["modified", "Dernière modification"], ["created", "Date de création"], ["name", "Nom"]];
@@ -1010,11 +1009,11 @@ function chips() {
 }
 $("#by").innerHTML = BY.map(([v, l]) => '<option value="' + v + '">↕ ' + l + "</option>").join(""); $("#by").value = S.by;
 $("#by").onchange = e => { S.by = e.target.value; if (S.view !== "feed") showFeed(); reset(); scrollTo(0, 0); };
-$("#types").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (!b) return; S.type = b.dataset.type; chips(); showFeed(); reset(); scrollTo(0, 0); });
+$("#types").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (!b) return; S.type = b.dataset.type; if (E && S.type === "video" && !isLocal()) S.src = "pinned"; chips(); showFeed(); reset(); scrollTo(0, 0); });
 $("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.src) S.src = b.dataset.src; if (b.dataset.type) S.type = b.dataset.type; if (b.dataset.vis) S.vis = b.dataset.vis; chips(); showFeed(); reset(); });
 $("#sform").onsubmit = e => { e.preventDefault(); S.q = $("#q").value.trim(); showFeed(); reset(); };
 $("#q").addEventListener("search", () => { if (!$("#q").value && S.q) { S.q = ""; reset(); } });
-function showFeed() { $("#tColl").setAttribute("aria-pressed", "false"); S.view = "feed"; $("#tFeed").setAttribute("aria-pressed", "true"); $("#tBoards").setAttribute("aria-pressed", "false"); $("#bview").hidden = true; $("#feed").hidden = false; $("#sentinel").hidden = false; const vid = S.type === "video"; $("#tVid").setAttribute("aria-pressed", String(vid)); $("#tFeed").setAttribute("aria-pressed", String(!vid)); chips(); if (SELON) selBar(); }
+function showFeed() { $("#tColl").setAttribute("aria-pressed", "false"); S.view = "feed"; $("#tFeed").setAttribute("aria-pressed", "true"); $("#tBoards").setAttribute("aria-pressed", "false"); $("#bview").hidden = true; $("#feed").hidden = false; $("#sentinel").hidden = false; chips(); if (SELON) selBar(); }
 // Titre « Fil » : un clic ouvre le fil et tire un nouveau nom au hasard ; deux clics rapides reviennent au nom précédent
 const FTITLE = (() => {
   const NAMES = ["Fil", "Flux", "Docs", "Le Mur", "Agora", "Stoa", "Kiosque", "Carnets", "Atelier", "Rayons", "Pensées", "Logos", "Portique", "Sophia", "Archives", "Galerie", "Cahiers", "Mosaïque", "Ariane", "Le Banquet", "Caverne", "Lumières", "Éclats", "Fragments", "Thèses", "Aporie", "Maïeutique", "Dialogues", "Tableau", "Classe", "Le Lycée", "Scolies", "Florilège", "Herbier", "Constellation", "Marginalia", "Palimpseste", "Bréviaire", "Sentiers", "Étincelles"];
@@ -1026,9 +1025,8 @@ const FTITLE = (() => {
   show();
   return {tap() { if (tm) { clearTimeout(tm); tm = 0; back(); return; } tm = setTimeout(() => { tm = 0; next(); }, 280); }};
 })();
-$("#tFeed").onclick = () => { if (S.type === "video") S.type = "all"; if (S.view !== "feed" || $("#tVid").getAttribute("aria-pressed") === "true") { showFeed(); reset(); scrollTo(0, 0); } FTITLE.tap(); };
-$("#tVid").onclick = () => { S.type = "video"; if (E) S.src = "pinned"; showFeed(); reset(); scrollTo(0, 0); };
-$("#tBoards").onclick = () => { $("#tVid").setAttribute("aria-pressed", "false"); $("#tColl").setAttribute("aria-pressed", "false"); S.view = "boards"; S.board = null; $("#tFeed").setAttribute("aria-pressed", "false"); $("#tBoards").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderBoards(); scrollTo(0, 0); };
+$("#tFeed").onclick = () => { if (S.view !== "feed") { showFeed(); reset(); scrollTo(0, 0); } FTITLE.tap(); };
+$("#tBoards").onclick = () => { $("#tColl").setAttribute("aria-pressed", "false"); S.view = "boards"; S.board = null; $("#tFeed").setAttribute("aria-pressed", "false"); $("#tBoards").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderBoards(); scrollTo(0, 0); };
 function reset() {
   if (isLocal()) { renderLocal(); return; }
   S.gen++; S.token = null; S.done = false; S.loading = false; loadMore.retried = 0; order = []; cols = []; $("#feed").innerHTML = ""; layout(true); loadMore();
@@ -1211,7 +1209,7 @@ const BADGE = (() => {
   return {tap() { if (tm) { clearTimeout(tm); tm = 0; back(); return; } tm = setTimeout(() => { tm = 0; next(); }, 280); }, next, back};
 })();
 $("#badge").onclick = () => BADGE.tap(); $("#badge").ondblclick = e => e.preventDefault(); $("#badge").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); BADGE.next(); } else if (e.key === "Backspace") { e.preventDefault(); BADGE.back(); } };
-$("#tColl").onclick = () => { $("#tVid").setAttribute("aria-pressed", "false"); S.view = "collages"; S.board = null; ["tFeed", "tBoards"].forEach(i => $("#" + i).setAttribute("aria-pressed", "false")); $("#tColl").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderCollages(); scrollTo(0, 0); };
+$("#tColl").onclick = () => { S.view = "collages"; S.board = null; ["tFeed", "tBoards"].forEach(i => $("#" + i).setAttribute("aria-pressed", "false")); $("#tColl").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderCollages(); scrollTo(0, 0); };
 
 function info(title, text) { const d = $("#cdlg"); d.innerHTML = '<div class="dl"><h2>' + esc(title) + '</h2><p style="margin:0">' + esc(text) + '</p><div class="row"><button class="btn dark" id="ok">OK</button></div></div>'; d.showModal(); $("#ok").onclick = () => d.close(); }
 $("#login").onclick = async () => {
