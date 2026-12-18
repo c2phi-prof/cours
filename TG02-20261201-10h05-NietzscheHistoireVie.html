@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le plan détaillé de la dissertation</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf7;--ink:#2b2b26;--acc:#8a1c1c;--acc2:#a33c3c;--ok:#2e6b34;--bad:#a33;--line:#d8d2c4;--font:Georgia,'Times New Roman',serif;--shadow:rgba(0,0,0,.06)}
+body[data-theme="pronote"]{--bg:#ffffff;--card:#fafafa;--ink:#333333;--acc:#006400;--acc2:#4a9d4a;--ok:#2e7d32;--bad:#b03030;--line:#c9c9c9;--font:Arial,Helvetica,'Segoe UI',sans-serif;--shadow:rgba(0,0,0,.08)}
+body[data-theme="pronote"] .topbar{background:#f0f0f0;border:1px solid #c9c9c9;border-radius:8px;padding:12px 14px;margin-bottom:16px}
+body[data-theme="pronote"] .card{border-radius:6px}
+body[data-theme="pronote"] button{border-radius:6px;font-weight:bold}
+body[data-theme="pronote"] label.opt,body[data-theme="pronote"] div.opt{border-radius:5px}
+body[data-theme="moderne"]{--bg:#eaf2fb;--card:#ffffff;--ink:#1b2a3a;--acc:#1c5d99;--acc2:#3f8fd6;--ok:#1e7a46;--bad:#c0392b;--line:#c4d4e8;--font:Verdana,Geneva,sans-serif;--shadow:rgba(28,93,153,.15)}
+body[data-theme="machine"]{--bg:#e6e6e2;--card:#f7f7f2;--ink:#222;--acc:#0a6b3c;--acc2:#0e8f54;--ok:#0a6b3c;--bad:#b03030;--line:#b8b8ae;--font:'Courier New',Courier,monospace;--shadow:rgba(0,0,0,.12)}
+body[data-theme="manuscrit"]{--bg:#f0e6d6;--card:#fbf3e4;--ink:#3b2f1e;--acc:#7a5b1e;--acc2:#a3823a;--ok:#4e6b2f;--bad:#8f3a2a;--line:#d9c9a8;--font:'Comic Sans MS','Segoe Script',cursive;--shadow:rgba(90,70,40,.15)}
+body[data-theme="creatif"]{--bg:#f3e9ff;--card:#ffffff;--ink:#2d1b4e;--acc:#6a1bb0;--acc2:#c2410c;--ok:#12805c;--bad:#c81e5a;--line:#d9c4f2;--font:'Trebuchet MS','Papyrus',fantasy;--shadow:rgba(106,27,176,.18)}
+body[data-theme="nuit"]{--bg:#12141a;--card:#1c1f28;--ink:#e8e6e0;--acc:#7fa8ff;--acc2:#a8c2ff;--ok:#7fd695;--bad:#ff8a8a;--line:#343947;--font:'Segoe UI',Helvetica,Arial,sans-serif;--shadow:rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);margin:0;padding:20px;transition:background .4s,color .4s}
+.wrap{max-width:760px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:1.45em;color:var(--acc);margin:0;text-align:center;flex:1}
+.themebox{display:flex;align-items:center;gap:6px;font-size:.85em}
+.themebox select{font-family:var(--font);font-size:.95em;padding:6px 8px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);cursor:pointer;height:34px}
+button.helpbtn{margin:0;width:34px;height:34px;padding:0;border-radius:50%!important;background:#fff!important;color:var(--ink);border:1px solid var(--line);font:700 1em/1 var(--font);cursor:pointer;box-shadow:0 1px 4px var(--shadow);display:inline-flex;align-items:center;justify-content:center;transition:border-color .16s ease}
+button.helpbtn:hover{border-color:var(--acc);color:var(--acc)}
+.qtags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}
+.qtags span{font-size:.75em;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:12px;padding:2px 9px}
+.sub{text-align:center;color:var(--ink);opacity:.65;margin-bottom:16px;font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 3px 10px var(--shadow);transition:background .4s,border-color .4s;animation:cardIn .45s ease}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.progwrap{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.progbar{height:100%;background:var(--acc);width:0;transition:width .6s cubic-bezier(.25,.9,.3,1)}
+.qnum{font-size:.85em;opacity:.65;margin-bottom:8px}
+.qtext{font-size:1.08em;margin:0 0 14px;line-height:1.5;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+label.opt,div.opt{display:block;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:8px 0;cursor:pointer;line-height:1.4;animation:fadeUp .4s ease backwards;transition:background .25s,border-color .25s,transform .15s}
+label.opt:hover,div.opt:hover{transform:none}
+label.opt.sel,div.opt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+label.opt.good,div.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card));animation:pop .4s ease,goodGlow 1.1s ease 2}
+@keyframes goodGlow{0%,100%{box-shadow:0 0 0 rgba(0,0,0,0)}50%{box-shadow:0 0 22px color-mix(in srgb,var(--ok) 70%,transparent)}}
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg) scale(1);opacity:1}100%{transform:translateY(130px) rotate(560deg) scale(.6);opacity:0}}
+.party{position:relative;height:0;overflow:visible;text-align:center;pointer-events:none}
+.party i{position:absolute;top:0;display:block;width:10px;height:15px;border-radius:2px;animation:confettiFall 1s ease-in forwards}
+@keyframes bigTick{0%{transform:translate(-50%,-50%) scale(0) rotate(-40deg);opacity:0}55%{transform:translate(-50%,-50%) scale(1.35) rotate(8deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}}
+.bigtick{position:fixed;left:50%;top:38%;font-size:64px;z-index:60;pointer-events:none;animation:bigTick .85s ease forwards;filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--ok) 60%,transparent))}
+@keyframes cardCheer{0%,100%{box-shadow:0 3px 10px var(--shadow)}45%{box-shadow:0 0 34px color-mix(in srgb,var(--ok) 55%,transparent),0 3px 10px var(--shadow)}}
+.card.cheer{animation:cardCheer 1s ease 2}
+label.opt.bad,div.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));animation:shake .45s ease}
+@keyframes pop{0%{transform:scale(.96)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+input[type=text],textarea{font-family:var(--font);font-size:1em;color:var(--ink)}
+input[type=text]{border:1px solid var(--line);border-radius:7px;padding:9px 11px;width:100%;background:var(--card)}
+.blank input{display:inline-block;min-width:130px}
+select.pairsel{width:100%;margin:6px 0;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font-family:var(--font)}
+button{font-family:var(--font);font-size:1em;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:11px 24px;cursor:pointer;margin-top:14px;transition:transform .15s,filter .2s,background .4s}
+button:hover{filter:brightness(1.15);transform:scale(1.04)}
+button:active{transform:scale(.97)}
+button.ghost{background:var(--ink)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:9px;line-height:1.5;font-size:.95em;animation:fadeUp .45s ease}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:1px solid var(--ok)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,var(--card));border:1px solid var(--bad)}
+.score{font-size:1.25em;text-align:center;margin:10px 0;animation:pop .5s ease}
+.score .big{font-size:2em;color:var(--acc);display:block}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0}
+.bar>div{height:100%;background:var(--ok);transition:width 1.1s cubic-bezier(.25,.9,.3,1)}
+.rq{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;background:color-mix(in srgb,var(--acc) 3%,var(--card));animation:fadeUp .4s ease}
+.rq div.opt{cursor:default}
+.aibox{margin-top:10px}
+.scrollbtns{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:40}
+.scrollbtns button{width:48px;height:48px;border-radius:50%!important;cursor:pointer;border:1px solid var(--line);background:var(--card)!important;color:var(--acc);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px var(--shadow);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.scrollbtns button:hover{transform:translateY(-2px) scale(1.06);border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2),0 7px 18px var(--shadow)}
+.scrollbtns button:active{transform:translateY(0) scale(.95)}
+.scrollbtns .arr{font:700 26px/1 var(--font);color:var(--acc);display:inline-block}
+.helpwrap{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:30px 14px;overflow:auto}
+.helpbox{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:680px;width:100%;padding:20px 26px;box-shadow:0 12px 40px rgba(0,0,0,.4);font-family:var(--font)}
+.helpbox h2{margin:0 0 10px}
+.helpbox p,.helpbox li{line-height:1.55}
+.helpbox .lbl{display:block;margin-top:14px}
+.hidden{display:none}
+#editor{position:fixed;inset:0;background:rgba(15,12,8,.6);overflow:auto;padding:20px;z-index:50;animation:fadeUp .3s ease}
+#editor .panel{background:var(--card);color:var(--ink);max-width:820px;margin:0 auto;border-radius:12px;padding:20px}
+#editor textarea,#editor input[type=text]{width:100%;margin:4px 0 10px}
+.eq{border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;background:color-mix(in srgb,var(--acc) 4%,var(--card))}
+.eq .lbl{font-size:.8em;opacity:.65;margin-top:6px;display:block}
+.mini{font-size:.85em;padding:6px 11px;margin:4px 4px 0 0;background:var(--ink)}
+.danger{background:var(--bad)}
+</style>
+</head>
+<body data-theme="pronote">
+<div class="wrap">
+<div class="topbar">
+<h1 id="qtitle" onclick="titleClick()" style="cursor:pointer">Le plan détaillé de la dissertation</h1>
+<div class="themebox"><button class="helpbtn" onclick="showHelp()" title="Aide" aria-label="Aide">?</button></div>
+</div>
+<div class="sub" id="qsub">TG02 — Séance du 26 novembre 2026 (2 heures)</div>
+<div class="card" id="quizcard"></div>
+</div>
+<div id="editor" class="hidden"><div class="panel" id="editpanel"></div></div>
+<div class="scrollbtns"><button onclick="scrollPage(0)" title="Revenir tout en haut du QCM" aria-label="Revenir tout en haut"><span class="arr">↑</span></button><button onclick="scrollPage(1)" title="Aller tout en bas du QCM" aria-label="Aller tout en bas"><span class="arr">↓</span></button></div>
+<script>
+var QUIZ = {"title":"Nietzsche : l'histoire et la vie","sub":"TG02 — Séance du 1er décembre 2026","questions":[{"type":"single","name":"Quelle contradiction la citation de Nietzsche contient-elle ?","options":[{"text":"La vie a besoin des services de l'histoire, mais l'excès d'études historiques est nuisible au vivant.","correct":true,"feedback":"Nietzsche écrit d'abord que la vie a besoin des services de l'histoire, puis immédiatement que l'excès d'études historiques est nuisible au vivant : la citation contient donc un problème, une contradiction. L'histoire est présentée à la fois comme nécessaire à la vie (au sens de l'existence humaine) et comme un danger pour elle. Face à ce problème, il faut trouver un équilibre entre le besoin d'histoire et l'excès d'histoire : un être humain qui n'aurait aucune notion de son passé serait déraciné et ne saurait pas qui il est ; mais un être fixé uniquement sur son passé n'aurait plus d'avenir."},{"text":"L'histoire est inutile à la vie, qui se développe sans elle.","correct":false,"feedback":"Nietzsche écrit d'abord que la vie a besoin des services de l'histoire, puis immédiatement que l'excès d'études historiques est nuisible au vivant : la citation contient donc un problème, une contradiction. L'histoire est présentée à la fois comme nécessaire à la vie (au sens de l'existence humaine) et comme un danger pour elle. Face à ce problème, il faut trouver un équilibre entre le besoin d'histoire et l'excès d'histoire : un être humain qui n'aurait aucune notion de son passé serait déraciné et ne saurait pas qui il est ; mais un être fixé uniquement sur son passé n'aurait plus d'avenir."},{"text":"L'histoire est toujours nuisible au vivant, quel que soit son usage.","correct":false,"feedback":"Nietzsche écrit d'abord que la vie a besoin des services de l'histoire, puis immédiatement que l'excès d'études historiques est nuisible au vivant : la citation contient donc un problème, une contradiction. L'histoire est présentée à la fois comme nécessaire à la vie (au sens de l'existence humaine) et comme un danger pour elle. Face à ce problème, il faut trouver un équilibre entre le besoin d'histoire et l'excès d'histoire : un être humain qui n'aurait aucune notion de son passé serait déraciné et ne saurait pas qui il est ; mais un être fixé uniquement sur son passé n'aurait plus d'avenir."},{"text":"La vie et l'histoire sont la même chose, il n'y a aucune différence.","correct":false,"feedback":"Nietzsche écrit d'abord que la vie a besoin des services de l'histoire, puis immédiatement que l'excès d'études historiques est nuisible au vivant : la citation contient donc un problème, une contradiction. L'histoire est présentée à la fois comme nécessaire à la vie (au sens de l'existence humaine) et comme un danger pour elle. Face à ce problème, il faut trouver un équilibre entre le besoin d'histoire et l'excès d'histoire : un être humain qui n'aurait aucune notion de son passé serait déraciné et ne saurait pas qui il est ; mais un être fixé uniquement sur son passé n'aurait plus d'avenir."}],"tags":["Nietzsche","la science"]},{"type":"single","name":"Dans la citation de Nietzsche, que désigne le mot « vie » ?","options":[{"text":"L'existence humaine, et non la vie naturelle ou biologique.","correct":true,"feedback":"Dans cette citation, la vie ne désigne pas la vie naturelle ou biologique, mais l'existence humaine. On le sait parce que Nietzsche définit le vivant comme actif et aspirant : l'existence humaine n'est pas fixée une fois pour toutes, elle n'est pas fixée par les lois naturelles de l'évolution des espèces, contrairement aux animaux dont la vie est entièrement déterminée par l'évolution de leur espèce. La vie humaine se définit par sa non-fixité, par son devenir : l'être humain est un être en devenir."},{"text":"La vie biologique commune à tous les êtres vivants.","correct":false,"feedback":"Dans cette citation, la vie ne désigne pas la vie naturelle ou biologique, mais l'existence humaine. On le sait parce que Nietzsche définit le vivant comme actif et aspirant : l'existence humaine n'est pas fixée une fois pour toutes, elle n'est pas fixée par les lois naturelles de l'évolution des espèces, contrairement aux animaux dont la vie est entièrement déterminée par l'évolution de leur espèce. La vie humaine se définit par sa non-fixité, par son devenir : l'être humain est un être en devenir."},{"text":"La vie naturelle, réglée par les lois de l'évolution des espèces.","correct":false,"feedback":"Dans cette citation, la vie ne désigne pas la vie naturelle ou biologique, mais l'existence humaine. On le sait parce que Nietzsche définit le vivant comme actif et aspirant : l'existence humaine n'est pas fixée une fois pour toutes, elle n'est pas fixée par les lois naturelles de l'évolution des espèces, contrairement aux animaux dont la vie est entièrement déterminée par l'évolution de leur espèce. La vie humaine se définit par sa non-fixité, par son devenir : l'être humain est un être en devenir."},{"text":"La vie éternelle, au sens religieux du terme.","correct":false,"feedback":"Dans cette citation, la vie ne désigne pas la vie naturelle ou biologique, mais l'existence humaine. On le sait parce que Nietzsche définit le vivant comme actif et aspirant : l'existence humaine n'est pas fixée une fois pour toutes, elle n'est pas fixée par les lois naturelles de l'évolution des espèces, contrairement aux animaux dont la vie est entièrement déterminée par l'évolution de leur espèce. La vie humaine se définit par sa non-fixité, par son devenir : l'être humain est un être en devenir."}],"tags":["Nietzsche","la conscience"]},{"type":"single","name":"Qu'est-ce qu'un « être en devenir » ?","options":[{"text":"Un être qui n'est plus ce qu'il a été et qui n'est pas encore ce qu'il sera.","correct":true,"feedback":"Être en devenir, c'est ne plus être ce qu'on a été et, en même temps, n'être pas encore ce qu'on sera. En tant qu'être en devenir, l'être humain n'est plus celui qu'il a été et n'est pas encore ce qu'il sera. Cette définition servira aussi pour le chapitre sur la conscience. C'est ce que Nietzsche veut dire quand il définit le vivant comme ce qui est actif et ce qui aspire, c'est-à-dire ce qui désire : l'homme est un être de désir, au sens d'un être de projet qui se projette vers l'avenir."},{"text":"Un être qui reste identique à lui-même à travers le temps.","correct":false,"feedback":"Être en devenir, c'est ne plus être ce qu'on a été et, en même temps, n'être pas encore ce qu'on sera. En tant qu'être en devenir, l'être humain n'est plus celui qu'il a été et n'est pas encore ce qu'il sera. Cette définition servira aussi pour le chapitre sur la conscience. C'est ce que Nietzsche veut dire quand il définit le vivant comme ce qui est actif et ce qui aspire, c'est-à-dire ce qui désire : l'homme est un être de désir, au sens d'un être de projet qui se projette vers l'avenir."},{"text":"Un être entièrement déterminé par l'évolution de son espèce.","correct":false,"feedback":"Être en devenir, c'est ne plus être ce qu'on a été et, en même temps, n'être pas encore ce qu'on sera. En tant qu'être en devenir, l'être humain n'est plus celui qu'il a été et n'est pas encore ce qu'il sera. Cette définition servira aussi pour le chapitre sur la conscience. C'est ce que Nietzsche veut dire quand il définit le vivant comme ce qui est actif et ce qui aspire, c'est-à-dire ce qui désire : l'homme est un être de désir, au sens d'un être de projet qui se projette vers l'avenir."},{"text":"Un être qui n'a pas encore pris conscience de lui-même.","correct":false,"feedback":"Être en devenir, c'est ne plus être ce qu'on a été et, en même temps, n'être pas encore ce qu'on sera. En tant qu'être en devenir, l'être humain n'est plus celui qu'il a été et n'est pas encore ce qu'il sera. Cette définition servira aussi pour le chapitre sur la conscience. C'est ce que Nietzsche veut dire quand il définit le vivant comme ce qui est actif et ce qui aspire, c'est-à-dire ce qui désire : l'homme est un être de désir, au sens d'un être de projet qui se projette vers l'avenir."}],"tags":["Nietzsche","la conscience"]},{"type":"single","name":"Vrai ou faux : chez l'homme, le désir est naturel, exactement comme le besoin.","options":[{"text":"Faux","correct":true,"feedback":"Faux : le désir n'est pas ici le besoin. Définir l'homme comme un être de besoin, c'est continuer à le définir comme un être fixe, fixé sur quelque chose qui lui serait donné par la nature, parce qu'un besoin est naturel. Le désir, lui, n'est pas naturel : c'est ce qui nous pousse vers l'avenir, ce qui nous fait tenter de le réaliser sous forme de projet. C'est pourquoi Nietzsche définit le vivant comme actif et aspirant : l'existence humaine se définit par le devenir, non par la fixité naturelle."},{"text":"Vrai","correct":false,"feedback":"Faux : le désir n'est pas ici le besoin. Définir l'homme comme un être de besoin, c'est continuer à le définir comme un être fixe, fixé sur quelque chose qui lui serait donné par la nature, parce qu'un besoin est naturel. Le désir, lui, n'est pas naturel : c'est ce qui nous pousse vers l'avenir, ce qui nous fait tenter de le réaliser sous forme de projet. C'est pourquoi Nietzsche définit le vivant comme actif et aspirant : l'existence humaine se définit par le devenir, non par la fixité naturelle."}],"tags":["Nietzsche","la conscience"]},{"type":"matching","name":"Associez chaque forme d'histoire à ce qu'elle est pour Nietzsche.","pairs":[{"q":"L'histoire monumentale","a":"La connaissance des grandes œuvres et des grands modèles qui incitent l'homme à se dépasser"},{"q":"L'histoire antiquaire","a":"Le rapport de vénération qui conserve le passé et apprend à l'homme ses racines"},{"q":"L'histoire critique","a":"Le jugement du passé, qui permet de s'en libérer et éventuellement de le condamner"}],"feedback":"À la trinité des rapports de l'homme à l'histoire correspondent trois espèces d'histoire. L'histoire monumentale est la connaissance des grandes œuvres du passé et des grands hommes, qui cultive des modèles incitant l'homme à se dépasser. L'histoire antiquaire est le rapport de vénération : honorer et conserver le passé, ce qui apprend à l'homme ses racines. L'histoire critique consiste à juger le passé, à s'en libérer et éventuellement à le condamner. Les trois sont nécessaires, mais elles doivent être équilibrées : le but de l'histoire est de préserver la vie, la possibilité pour l'homme de devenir.","tags":["Nietzsche","la science"]},{"type":"single","name":"Quelle est la fonction de l'histoire monumentale ?","options":[{"text":"Cultiver des modèles qui incitent l'homme à se dépasser, et garantir ainsi qu'il reste un être en devenir.","correct":true,"feedback":"L'histoire monumentale est la connaissance des grandes œuvres du passé, c'est-à-dire aussi des grands personnages historiques. Elle cultive des modèles auxquels les êtres humains peuvent se référer : ce ne sont pas simplement des modèles à vénérer, ce sont des modèles et des aiguillons qui incitent les hommes à se dépasser dans leur existence actuelle. L'imitation des grands modèles historiques permet à l'homme de chercher à se dépasser : l'histoire monumentale garantit ainsi que l'homme reste un être en devenir. Car si l'homme ne cherche plus à se dépasser, il n'est plus un être en devenir, il perd ce qui fait son humanité, et il n'y a plus de progrès dans l'existence humaine."},{"text":"Conserver le passé tel quel, comme une antiquité à vénérer.","correct":false,"feedback":"L'histoire monumentale est la connaissance des grandes œuvres du passé, c'est-à-dire aussi des grands personnages historiques. Elle cultive des modèles auxquels les êtres humains peuvent se référer : ce ne sont pas simplement des modèles à vénérer, ce sont des modèles et des aiguillons qui incitent les hommes à se dépasser dans leur existence actuelle. L'imitation des grands modèles historiques permet à l'homme de chercher à se dépasser : l'histoire monumentale garantit ainsi que l'homme reste un être en devenir. Car si l'homme ne cherche plus à se dépasser, il n'est plus un être en devenir, il perd ce qui fait son humanité, et il n'y a plus de progrès dans l'existence humaine."},{"text":"Juger le passé et le condamner pour s'en libérer.","correct":false,"feedback":"L'histoire monumentale est la connaissance des grandes œuvres du passé, c'est-à-dire aussi des grands personnages historiques. Elle cultive des modèles auxquels les êtres humains peuvent se référer : ce ne sont pas simplement des modèles à vénérer, ce sont des modèles et des aiguillons qui incitent les hommes à se dépasser dans leur existence actuelle. L'imitation des grands modèles historiques permet à l'homme de chercher à se dépasser : l'histoire monumentale garantit ainsi que l'homme reste un être en devenir. Car si l'homme ne cherche plus à se dépasser, il n'est plus un être en devenir, il perd ce qui fait son humanité, et il n'y a plus de progrès dans l'existence humaine."},{"text":"Fixer l'homme sur ce qu'il est, pour l'empêcher de changer.","correct":false,"feedback":"L'histoire monumentale est la connaissance des grandes œuvres du passé, c'est-à-dire aussi des grands personnages historiques. Elle cultive des modèles auxquels les êtres humains peuvent se référer : ce ne sont pas simplement des modèles à vénérer, ce sont des modèles et des aiguillons qui incitent les hommes à se dépasser dans leur existence actuelle. L'imitation des grands modèles historiques permet à l'homme de chercher à se dépasser : l'histoire monumentale garantit ainsi que l'homme reste un être en devenir. Car si l'homme ne cherche plus à se dépasser, il n'est plus un être en devenir, il perd ce qui fait son humanité, et il n'y a plus de progrès dans l'existence humaine."}],"tags":["Nietzsche"]},{"type":"single","name":"Quel danger l'histoire antiquaire représente-t-elle ?","options":[{"text":"Elle pousse à la stagnation : elle embaume la vie, la momifie, et prive l'âme de son élan vers l'avenir.","correct":true,"feedback":"L'histoire antiquaire correspond au rapport de l'homme qui conserve et qui vénère : c'est une façon de faire l'histoire qui consiste à avoir envers le passé un rapport de vénération, à honorer le passé, à le conserver tel quel (les coutumes, les œuvres). Elle a une fonction : elle permet à l'homme de comprendre ses racines, son origine. Mais elle représente un danger : contrairement à l'histoire monumentale, la conservation du passé comme une antiquité ne pousse pas l'homme à se dépasser, elle le pousse à la stagnation. Ce rapport à l'histoire embaume la vie, la momifie : un excès de cette étude conduit l'âme à se fixer sur son passé et la prive de l'élan vers l'avenir qui lui permet de changer."},{"text":"Elle pousse l'homme à se dépasser par l'imitation des grands modèles.","correct":false,"feedback":"L'histoire antiquaire correspond au rapport de l'homme qui conserve et qui vénère : c'est une façon de faire l'histoire qui consiste à avoir envers le passé un rapport de vénération, à honorer le passé, à le conserver tel quel (les coutumes, les œuvres). Elle a une fonction : elle permet à l'homme de comprendre ses racines, son origine. Mais elle représente un danger : contrairement à l'histoire monumentale, la conservation du passé comme une antiquité ne pousse pas l'homme à se dépasser, elle le pousse à la stagnation. Ce rapport à l'histoire embaume la vie, la momifie : un excès de cette étude conduit l'âme à se fixer sur son passé et la prive de l'élan vers l'avenir qui lui permet de changer."},{"text":"Elle détruit les sources du passé et empêche toute connaissance historique.","correct":false,"feedback":"L'histoire antiquaire correspond au rapport de l'homme qui conserve et qui vénère : c'est une façon de faire l'histoire qui consiste à avoir envers le passé un rapport de vénération, à honorer le passé, à le conserver tel quel (les coutumes, les œuvres). Elle a une fonction : elle permet à l'homme de comprendre ses racines, son origine. Mais elle représente un danger : contrairement à l'histoire monumentale, la conservation du passé comme une antiquité ne pousse pas l'homme à se dépasser, elle le pousse à la stagnation. Ce rapport à l'histoire embaume la vie, la momifie : un excès de cette étude conduit l'âme à se fixer sur son passé et la prive de l'élan vers l'avenir qui lui permet de changer."},{"text":"Elle interdit de conserver les coutumes et les œuvres du passé.","correct":false,"feedback":"L'histoire antiquaire correspond au rapport de l'homme qui conserve et qui vénère : c'est une façon de faire l'histoire qui consiste à avoir envers le passé un rapport de vénération, à honorer le passé, à le conserver tel quel (les coutumes, les œuvres). Elle a une fonction : elle permet à l'homme de comprendre ses racines, son origine. Mais elle représente un danger : contrairement à l'histoire monumentale, la conservation du passé comme une antiquité ne pousse pas l'homme à se dépasser, elle le pousse à la stagnation. Ce rapport à l'histoire embaume la vie, la momifie : un excès de cette étude conduit l'âme à se fixer sur son passé et la prive de l'élan vers l'avenir qui lui permet de changer."}],"tags":["Nietzsche"]},{"type":"single","name":"Quel rapport à l'histoire le discours de commémoration entretient-il surtout avec le passé ?","options":[{"text":"Un rapport antiquaire : la vénération du passé, l'honneur et la conservation de sa mémoire.","correct":true,"feedback":"C'est le rapport antiquaire que le discours de commémoration entretient avec le passé : commémorer, c'est par définition entretenir avec le passé un rapport de vénération, conserver la mémoire des morts pour la France, honorer le passé. Le discours officiel se présente surtout comme une histoire antiquaire, même s'il contient aussi l'idée que la commémoration doit servir à comprendre le présent. Cette conception doit être confrontée aux deux autres : l'histoire monumentale incite à se dépasser, l'histoire critique juge et libère."},{"text":"Un rapport monumental : les morts sont des modèles qui incitent à se dépasser.","correct":false,"feedback":"C'est le rapport antiquaire que le discours de commémoration entretient avec le passé : commémorer, c'est par définition entretenir avec le passé un rapport de vénération, conserver la mémoire des morts pour la France, honorer le passé. Le discours officiel se présente surtout comme une histoire antiquaire, même s'il contient aussi l'idée que la commémoration doit servir à comprendre le présent. Cette conception doit être confrontée aux deux autres : l'histoire monumentale incite à se dépasser, l'histoire critique juge et libère."},{"text":"Un rapport critique : le passé colonial de la France y est jugé et condamné.","correct":false,"feedback":"C'est le rapport antiquaire que le discours de commémoration entretient avec le passé : commémorer, c'est par définition entretenir avec le passé un rapport de vénération, conserver la mémoire des morts pour la France, honorer le passé. Le discours officiel se présente surtout comme une histoire antiquaire, même s'il contient aussi l'idée que la commémoration doit servir à comprendre le présent. Cette conception doit être confrontée aux deux autres : l'histoire monumentale incite à se dépasser, l'histoire critique juge et libère."},{"text":"Aucun rapport : le passé n'y est pas convoqué.","correct":false,"feedback":"C'est le rapport antiquaire que le discours de commémoration entretient avec le passé : commémorer, c'est par définition entretenir avec le passé un rapport de vénération, conserver la mémoire des morts pour la France, honorer le passé. Le discours officiel se présente surtout comme une histoire antiquaire, même s'il contient aussi l'idée que la commémoration doit servir à comprendre le présent. Cette conception doit être confrontée aux deux autres : l'histoire monumentale incite à se dépasser, l'histoire critique juge et libère."}],"tags":["Nietzsche","l'État","le devoir"]},{"type":"single","name":"Dans l'histoire critique, que signifie « juger » le passé ?","options":[{"text":"Examiner, réfléchir, se prononcer comme dans un jugement de connaissance, éventuellement condamner.","correct":true,"feedback":"Critiquer, dans une réflexion philosophique, ce n'est pas simplement montrer les défauts : c'est analyser, examiner, juger au sens du jugement de connaissance, comme le juge qui, avant de déclarer un suspect coupable ou innocent, s'interroge, réfléchit, examine. L'histoire critique consiste donc à juger le passé, et non simplement à le conserver, à le vénérer ou à s'en servir comme modèle : c'est juger, éventuellement condamner, et se libérer du passé. C'est le travail de l'historien, de l'histoire comme science : juger le passé une fois le fait établi de manière rationnelle et méthodique, par exemple pour savoir si le passé colonial d'un État est condamnable, et éventuellement adopter des politiques de réparation. Ce rapport critique permet à l'homme de se débarrasser de son histoire, de s'en libérer, car le passé peut être un poids, une fatalité."},{"text":"Accuser le passé et dénigrer systématiquement ses œuvres.","correct":false,"feedback":"Critiquer, dans une réflexion philosophique, ce n'est pas simplement montrer les défauts : c'est analyser, examiner, juger au sens du jugement de connaissance, comme le juge qui, avant de déclarer un suspect coupable ou innocent, s'interroge, réfléchit, examine. L'histoire critique consiste donc à juger le passé, et non simplement à le conserver, à le vénérer ou à s'en servir comme modèle : c'est juger, éventuellement condamner, et se libérer du passé. C'est le travail de l'historien, de l'histoire comme science : juger le passé une fois le fait établi de manière rationnelle et méthodique, par exemple pour savoir si le passé colonial d'un État est condamnable, et éventuellement adopter des politiques de réparation. Ce rapport critique permet à l'homme de se débarrasser de son histoire, de s'en libérer, car le passé peut être un poids, une fatalité."},{"text":"Prononcer une sentence sans examen ni réflexion préalable.","correct":false,"feedback":"Critiquer, dans une réflexion philosophique, ce n'est pas simplement montrer les défauts : c'est analyser, examiner, juger au sens du jugement de connaissance, comme le juge qui, avant de déclarer un suspect coupable ou innocent, s'interroge, réfléchit, examine. L'histoire critique consiste donc à juger le passé, et non simplement à le conserver, à le vénérer ou à s'en servir comme modèle : c'est juger, éventuellement condamner, et se libérer du passé. C'est le travail de l'historien, de l'histoire comme science : juger le passé une fois le fait établi de manière rationnelle et méthodique, par exemple pour savoir si le passé colonial d'un État est condamnable, et éventuellement adopter des politiques de réparation. Ce rapport critique permet à l'homme de se débarrasser de son histoire, de s'en libérer, car le passé peut être un poids, une fatalité."},{"text":"Se contenter de conserver le passé tel quel.","correct":false,"feedback":"Critiquer, dans une réflexion philosophique, ce n'est pas simplement montrer les défauts : c'est analyser, examiner, juger au sens du jugement de connaissance, comme le juge qui, avant de déclarer un suspect coupable ou innocent, s'interroge, réfléchit, examine. L'histoire critique consiste donc à juger le passé, et non simplement à le conserver, à le vénérer ou à s'en servir comme modèle : c'est juger, éventuellement condamner, et se libérer du passé. C'est le travail de l'historien, de l'histoire comme science : juger le passé une fois le fait établi de manière rationnelle et méthodique, par exemple pour savoir si le passé colonial d'un État est condamnable, et éventuellement adopter des politiques de réparation. Ce rapport critique permet à l'homme de se débarrasser de son histoire, de s'en libérer, car le passé peut être un poids, une fatalité."}],"tags":["Nietzsche","la raison","la science"]},{"type":"single","name":"Selon Nietzsche, quel est le but de l'histoire ?","options":[{"text":"Préserver la vie, c'est-à-dire conserver la possibilité pour l'homme de devenir et de changer.","correct":true,"feedback":"Les trois rapports à l'histoire définis par Nietzsche (monumental, antiquaire, critique) sont tous nécessaires, mais ils doivent être équilibrés. L'homme doit toujours se souvenir que le but de l'histoire est de préserver la vie, de conserver la possibilité pour l'homme de devenir et de changer. L'homme ne peut pas devenir s'il ne connaît pas ses origines ; il ne peut pas devenir s'il ne s'inspire pas de modèles ; mais il ne peut pas non plus être en devenir s'il n'est pas capable de couper avec son passé, de s'en libérer, car le passé peut être un poids, une fatalité. C'est un équilibre très difficile à maintenir."},{"text":"Établir des faits objectifs sans se soucier de la vie.","correct":false,"feedback":"Les trois rapports à l'histoire définis par Nietzsche (monumental, antiquaire, critique) sont tous nécessaires, mais ils doivent être équilibrés. L'homme doit toujours se souvenir que le but de l'histoire est de préserver la vie, de conserver la possibilité pour l'homme de devenir et de changer. L'homme ne peut pas devenir s'il ne connaît pas ses origines ; il ne peut pas devenir s'il ne s'inspire pas de modèles ; mais il ne peut pas non plus être en devenir s'il n'est pas capable de couper avec son passé, de s'en libérer, car le passé peut être un poids, une fatalité. C'est un équilibre très difficile à maintenir."},{"text":"Figer l'homme dans la vénération de son passé.","correct":false,"feedback":"Les trois rapports à l'histoire définis par Nietzsche (monumental, antiquaire, critique) sont tous nécessaires, mais ils doivent être équilibrés. L'homme doit toujours se souvenir que le but de l'histoire est de préserver la vie, de conserver la possibilité pour l'homme de devenir et de changer. L'homme ne peut pas devenir s'il ne connaît pas ses origines ; il ne peut pas devenir s'il ne s'inspire pas de modèles ; mais il ne peut pas non plus être en devenir s'il n'est pas capable de couper avec son passé, de s'en libérer, car le passé peut être un poids, une fatalité. C'est un équilibre très difficile à maintenir."},{"text":"Faire de l'homme un être fixé par les lois naturelles de son espèce.","correct":false,"feedback":"Les trois rapports à l'histoire définis par Nietzsche (monumental, antiquaire, critique) sont tous nécessaires, mais ils doivent être équilibrés. L'homme doit toujours se souvenir que le but de l'histoire est de préserver la vie, de conserver la possibilité pour l'homme de devenir et de changer. L'homme ne peut pas devenir s'il ne connaît pas ses origines ; il ne peut pas devenir s'il ne s'inspire pas de modèles ; mais il ne peut pas non plus être en devenir s'il n'est pas capable de couper avec son passé, de s'en libérer, car le passé peut être un poids, une fatalité. C'est un équilibre très difficile à maintenir."}],"tags":["Nietzsche"]},{"type":"single","name":"Que vient illustrer l'exemple de l'obélisque de la place de la Concorde, rapporté d'Égypte par les troupes napoléoniennes ?","options":[{"text":"La difficulté de maintenir l'équilibre entre le jugement critique du passé et la conservation de ce qu'il a produit.","correct":true,"feedback":"Pour illustrer la difficulté de cet équilibre, le cours prend l'exemple des pays qui ont eu des politiques de colonisation aux XIXe et XXe siècles. Les États ont le devoir de juger leur passé colonial, mais aussi le devoir de conserver ce que la colonisation a produit, qui est à la fois mauvais et bon. Cas précis : l'obélisque de la place de la Concorde, à Paris, rapporté par les troupes napoléoniennes d'Égypte. Faut-il le restituer ? La question se pose et pose des tas de problèmes : beaucoup d'antiquités ont été pillées, ce qui est mal, mais du fait qu'elles ont été conservées dans des musées, restaurées, étudiées, elles ont permis une progression de la connaissance historique, des arts, de la culture même du pays auquel elles ont été arrachées."},{"text":"Que les œuvres pillées doivent toutes être restituées sans discussion.","correct":false,"feedback":"Pour illustrer la difficulté de cet équilibre, le cours prend l'exemple des pays qui ont eu des politiques de colonisation aux XIXe et XXe siècles. Les États ont le devoir de juger leur passé colonial, mais aussi le devoir de conserver ce que la colonisation a produit, qui est à la fois mauvais et bon. Cas précis : l'obélisque de la place de la Concorde, à Paris, rapporté par les troupes napoléoniennes d'Égypte. Faut-il le restituer ? La question se pose et pose des tas de problèmes : beaucoup d'antiquités ont été pillées, ce qui est mal, mais du fait qu'elles ont été conservées dans des musées, restaurées, étudiées, elles ont permis une progression de la connaissance historique, des arts, de la culture même du pays auquel elles ont été arrachées."},{"text":"Que la conservation des œuvres est toujours mauvaise et sans aucun bénéfice.","correct":false,"feedback":"Pour illustrer la difficulté de cet équilibre, le cours prend l'exemple des pays qui ont eu des politiques de colonisation aux XIXe et XXe siècles. Les États ont le devoir de juger leur passé colonial, mais aussi le devoir de conserver ce que la colonisation a produit, qui est à la fois mauvais et bon. Cas précis : l'obélisque de la place de la Concorde, à Paris, rapporté par les troupes napoléoniennes d'Égypte. Faut-il le restituer ? La question se pose et pose des tas de problèmes : beaucoup d'antiquités ont été pillées, ce qui est mal, mais du fait qu'elles ont été conservées dans des musées, restaurées, étudiées, elles ont permis une progression de la connaissance historique, des arts, de la culture même du pays auquel elles ont été arrachées."},{"text":"Que la colonisation n'a produit que du mal, sans aucun bien.","correct":false,"feedback":"Pour illustrer la difficulté de cet équilibre, le cours prend l'exemple des pays qui ont eu des politiques de colonisation aux XIXe et XXe siècles. Les États ont le devoir de juger leur passé colonial, mais aussi le devoir de conserver ce que la colonisation a produit, qui est à la fois mauvais et bon. Cas précis : l'obélisque de la place de la Concorde, à Paris, rapporté par les troupes napoléoniennes d'Égypte. Faut-il le restituer ? La question se pose et pose des tas de problèmes : beaucoup d'antiquités ont été pillées, ce qui est mal, mais du fait qu'elles ont été conservées dans des musées, restaurées, étudiées, elles ont permis une progression de la connaissance historique, des arts, de la culture même du pays auquel elles ont été arrachées."}],"tags":["Nietzsche","la justice","l'État"]},{"type":"single","name":"Vrai ou faux : le mot « État » apparaît plusieurs fois dans le discours de commémoration.","options":[{"text":"Faux","correct":true,"feedback":"Faux : le mot « État » n'apparaît pas dans le discours de commémoration. Le mot « République » apparaît certes deux fois, mais l'État est partout dans le texte : son rôle, son pouvoir et sa fonction se retrouvent derrière les paroles du discours, comme un filigrane (une marque cachée que l'on voit par transparence, comme sur les billets de banque). L'analyse du cours distingue trois figures de l'État, dont la première est l'État-nation fondé sur le sacrifice (Ernest Renan)."},{"text":"Vrai","correct":false,"feedback":"Faux : le mot « État » n'apparaît pas dans le discours de commémoration. Le mot « République » apparaît certes deux fois, mais l'État est partout dans le texte : son rôle, son pouvoir et sa fonction se retrouvent derrière les paroles du discours, comme un filigrane (une marque cachée que l'on voit par transparence, comme sur les billets de banque). L'analyse du cours distingue trois figures de l'État, dont la première est l'État-nation fondé sur le sacrifice (Ernest Renan)."}],"tags":["l'État"]},{"type":"single","name":"Selon Ernest Renan, qu'est-ce que la nation ?","options":[{"text":"Une communauté qui exige et honore le sacrifice : c'est ce sacrifice qui la fonde.","correct":true,"feedback":"Pour la deuxième question du chapitre (quelle conception de l'État apparaît en filigrane dans le discours ?), le cours distingue trois figures de l'État. La première est l'État-nation fondé sur le sacrifice : elle apparaît dans le discours chaque fois que l'on fait référence aux soldats morts pour la France, morts pour défendre notre pays. Selon Ernest Renan, la nation est une communauté qui exige et honore le sacrifice : c'est ce sacrifice qui est au fondement de la communauté, qui fonde la communauté, la conscience de vivre ensemble. Cette conception sera développée la semaine prochaine."},{"text":"Un territoire délimité par des frontières naturelles.","correct":false,"feedback":"Pour la deuxième question du chapitre (quelle conception de l'État apparaît en filigrane dans le discours ?), le cours distingue trois figures de l'État. La première est l'État-nation fondé sur le sacrifice : elle apparaît dans le discours chaque fois que l'on fait référence aux soldats morts pour la France, morts pour défendre notre pays. Selon Ernest Renan, la nation est une communauté qui exige et honore le sacrifice : c'est ce sacrifice qui est au fondement de la communauté, qui fonde la communauté, la conscience de vivre ensemble. Cette conception sera développée la semaine prochaine."},{"text":"Une population définie par la communauté de sang et de race.","correct":false,"feedback":"Pour la deuxième question du chapitre (quelle conception de l'État apparaît en filigrane dans le discours ?), le cours distingue trois figures de l'État. La première est l'État-nation fondé sur le sacrifice : elle apparaît dans le discours chaque fois que l'on fait référence aux soldats morts pour la France, morts pour défendre notre pays. Selon Ernest Renan, la nation est une communauté qui exige et honore le sacrifice : c'est ce sacrifice qui est au fondement de la communauté, qui fonde la communauté, la conscience de vivre ensemble. Cette conception sera développée la semaine prochaine."},{"text":"Une administration qui gère les intérêts matériels des individus.","correct":false,"feedback":"Pour la deuxième question du chapitre (quelle conception de l'État apparaît en filigrane dans le discours ?), le cours distingue trois figures de l'État. La première est l'État-nation fondé sur le sacrifice : elle apparaît dans le discours chaque fois que l'on fait référence aux soldats morts pour la France, morts pour défendre notre pays. Selon Ernest Renan, la nation est une communauté qui exige et honore le sacrifice : c'est ce sacrifice qui est au fondement de la communauté, qui fonde la communauté, la conscience de vivre ensemble. Cette conception sera développée la semaine prochaine."}],"tags":["l'État","Renan","le devoir"]},{"type":"cloze","name":"Complétez la citation de Nietzsche.","segs":[{"t":"L'histoire appartient au vivant sous trois rapports : elle lui appartient parce qu'il est actif et qu'il "},{"blank":["aspire"]},{"t":", parce qu'il conserve et qu'il "},{"blank":["vénère"]},{"t":", parce qu'il souffre et qu'il a besoin de "},{"blank":["délivrance"]},{"t":"."}],"feedback":"La citation complète : l'histoire appartient au vivant sous trois rapports. Elle lui appartient parce qu'il est actif et qu'il aspire, parce qu'il conserve et qu'il vénère, parce qu'il souffre et qu'il a besoin de délivrance. À cette trinité de rapports correspondent trois espèces d'histoire : un point de vue monumental, un point de vue antiquaire et un point de vue critique. Le mot important de la citation, après le mot histoire, est « la vie » : non la vie naturelle, mais l'existence humaine, qui se définit par le devenir."}]}
+;
+(function(o){for(var k in o){var v=o[k];if(typeof v==='string'){o[k]=nbsp(v);}else if(v&&typeof v==='object'){(function w(x){for(var j in x){var y=x[j];if(typeof y==='string'){x[j]=nbsp(y);}else if(y&&typeof y==='object'){w(y);}}})(v);}}})(QUIZ);
+var HELP_DEF = "## Comment fonctionne ce QCM ?\n\n**Déroulement.** Le QCM présente les questions une par une. Choisissez votre réponse puis cliquez sur **Valider** : un encart affiche alors « Réponse acceptée. » ou l'explication du cours (encart « Explication » si la réponse ne convient pas). La barre de progression en haut indique votre avancement.\n\n**Types de questions.** Cinq formes possibles : choix unique (une seule bonne réponse), choix multiple (plusieurs bonnes réponses), réponse courte (tapez votre réponse, les variantes proches sont acceptées), association (relier chaque élément à sa définition) et texte à trous (complétez la phrase). Dans les questions à trous et les réponses courtes, la touche **Entrée** valide directement la réponse.\n\n**Écran de score.** À la fin, votre score s'affiche accompagné d'un bilan de votre performance : une analyse d'ensemble de votre performance (score, types d'erreurs), sans conseil ni recommandation.\n\n## L'écran « Revoir les réponses du QCM »\n\nDepuis l'écran de score, le bouton **Revoir les réponses du QCM** affiche le récapitulatif complet : pour chaque question, votre réponse, la bonne réponse mise en évidence et l'explication du cours.\n\n**Poser une question.** Sous chaque question du récapitulatif, le bouton **Poser une question** ouvre une recherche : la réponse est cherchée dans des sources en ligne (des pages consultées sont indiquées sous chaque réponse). Vous pouvez poser **plusieurs questions successives** : elles s'empilent les unes sous les autres et restent enregistrées dans le navigateur, même après avoir fermé la page. La touche Entrée envoie la question, le bouton **Réduire** referme la conversation.\n\n**Enregistrer.** Deux exports sont possibles :\n- **Enregistrer les questions et réponses (texte)** (en haut du récapitulatif) : enregistre uniquement les questions que vous avez posées et les réponses obtenues.\n- **Enregistrer mon résultat** (en bas de page) : enregistre tout votre résultat (chaque question, votre réponse, la réponse attendue, l'explication du cours) ainsi que toutes les questions posées et les réponses obtenues.\n\nLes fichiers obtenus sont des fichiers texte que vous pouvez conserver, imprimer ou consulter plus tard.\n\n## Apparence et navigation\n\n\n- Les deux boutons ronds à droite de l'écran permettent de **remonter tout en haut** (flèche du haut) ou de **descendre tout en bas** (flèche du bas) du QCM.\n- Chaque appareil dispose d'une **limite quotidienne d'utilisation** pour un QCM donné : au-delà, les recherches de réponses ne sont plus possibles jusqu'au lendemain, mais le QCM reste utilisable.";
+var HELP=lsGet("qcm_help_"+qid(),HELP_DEF);
+
+var st = {i:0, score:0, answered:false, clicks:[], tclicks:[], perm:null, ans:{}, ai:0, bilan:null};
+var card = document.getElementById('quizcard');
+QUIZ.sub=QUIZ.sub||document.getElementById('qsub').textContent;
+
+function nbsp(s){return String(s).replace(/ ([;:!?])/g,'\u00A0$1').replace(/« /g,'«\u00A0').replace(/ »/g,'\u00A0»');}
+function esc(s){return nbsp(s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+function setTheme(t){
+  document.body.setAttribute('data-theme',t);
+  try{localStorage.setItem('qcm_theme',t);}catch(e){}
+}
+/* ---- Page d'aide (bouton « ? »), éditable dans le mode édition ---- */
+function showHelp(){
+  closeHelp();
+  var w=document.createElement('div');
+  w.className='helpwrap';w.id='helpwrap';
+  w.onclick=function(e){if(e.target===w)closeHelp();};
+  w.innerHTML='<div class="helpbox" role="dialog" aria-label="Aide"><div style="display:flex;align-items:center;justify-content:space-between"><h2>Aide</h2><button class="ghost" onclick="closeHelp()">Fermer ✕</button></div>'+md(HELP)+'<div style="text-align:center;margin-top:18px"><button onclick="closeHelp()">Fermer</button></div></div>';
+  document.body.appendChild(w);
+  try{var t=w.querySelector('h2');if(t&&t.focus)t.focus();}catch(e){}
+}
+function closeHelp(){
+  var w=document.getElementById('helpwrap');
+  if(w)w.remove();
+}
+
+function render(){
+  st.answered=false;
+  var Q=QUIZ.questions, q=Q[st.i];
+  var h='<div class="progwrap"><div class="progbar"></div></div>';
+  h+='<div class="qnum">Question '+(st.i+1)+' sur '+Q.length+'</div>';
+  if(q.type==='single'||q.type==='multi'){
+    st.perm=shuffle(q.options.map(function(o,k){return k;}));
+    h+='<p class="qtext">'+esc(q.name)+'</p>'+(q.tags&&q.tags.length?'<div class="qtags">'+q.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>':'');
+    st.perm.forEach(function(orig,d){
+      h+='<label class="opt" id="opt'+d+'" style="animation-delay:'+(0.05+d*0.07)+'s"><input type="'+(q.type==='single'?'radio':'checkbox')+'" name="q" value="'+d+'" onchange="markSel()"> '+esc(q.options[orig].text)+'</label>';
+    });
+  }else if(q.type==='short'){
+    h+='<p class="qtext">'+esc(q.name)+'</p>'+TH+'<input type="text" id="shortin" placeholder="Votre réponse…" onkeydown="keyGo(event)">';
+  }else if(q.type==='matching'){
+    h+='<p class="qtext">'+esc(q.name)+'</p>'+TH;
+    var pool=shuffle(q.pairs.map(function(p){return p.a;}));
+    q.pairs.forEach(function(p,k){
+      h+='<div style="margin:10px 0"><strong>'+esc(p.q)+'</strong><select class="pairsel" id="sel'+k+'"><option value="">— Choisir —</option>'+pool.map(function(a){return '<option>'+esc(a)+'</option>';}).join('')+'</select></div>';
+    });
+  }else if(q.type==='cloze'){
+    h+='<p class="qtext" style="white-space:pre-wrap">'+TH;
+    q.segs.forEach(function(s,k){
+      if(s.t!==undefined){h+=esc(s.t);}else{h+='<span class="blank"><input type="text" id="cz'+k+'" onkeydown="keyGo(event)" style="min-width:120px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"></span>';}
+    });
+    h+='</p>';
+  }
+  h+='<button id="valbtn" onclick="validate()">Valider</button>';
+  card.innerHTML=h;
+  document.querySelector('.progbar').style.width=(100*st.i/Q.length)+'%';
+  card.style.animation='none';void card.offsetWidth;card.style.animation='';
+}
+function markSel(){
+  document.querySelectorAll('label.opt').forEach(function(l){l.classList.remove('sel');});
+  document.querySelectorAll('input[name=q]').forEach(function(inp){if(inp.checked)inp.closest('label').classList.add('sel');});
+}
+function norm(s){return (s||'').replace(/[\u00A0\u202F]/g,' ').toLowerCase().replace(/[éèêë]/g,'e').replace(/[àâä]/g,'a').replace(/[îï]/g,'i').replace(/[ôö]/g,'o').replace(/[ûùü]/g,'u').replace(/ç/g,'c').replace(/[''`’]/g,'').replace(/-/g,' ').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').replace(/^ | $/g,'');}
+
+function keyGo(e){
+  if(!e||e.key!=='Enter')return;
+  if(e.preventDefault)e.preventDefault();
+  validate();
+}
+function titleClick(){
+  var now=Date.now();
+  st.tclicks.push(now);
+  st.tclicks=st.tclicks.filter(function(t){return now-t<700;});
+  if(st.tclicks.length>=3){st.tclicks=[];openEditor();}
+}
+function validate(){
+  var now=Date.now(); st.clicks.push(now);
+  st.clicks=st.clicks.filter(function(t){return now-t<500;});
+  if(st.clicks.length>=3){st.clicks=[];cheatRandom();return;}
+  if(st.answered)return;
+  var q=QUIZ.questions[st.i], ok=false, fb='', pending=null;
+  if(q.type==='single'||q.type==='multi'){
+    var selD=[].slice.call(document.querySelectorAll('input[name=q]:checked')).map(function(i){return +i.value;});
+    var sel=selD.map(function(d){return st.perm[d];});
+    var corr=q.options.map(function(o,k){return o.correct?k:-1;}).filter(function(k){return k>=0;});
+    if(q.type==='single'){ok=sel.length===1&&corr.indexOf(sel[0])>=0;}
+    else{ok=sel.length===corr.length&&sel.every(function(s){return corr.indexOf(s)>=0;});}
+    st.perm.forEach(function(orig,d){
+      var el=document.getElementById('opt'+d);
+      if(q.options[orig].correct)el.classList.add('good'); else if(selD.indexOf(d)>=0)el.classList.add('bad');
+      el.querySelector('input').disabled=true;
+    });
+    st.ans[st.i]={ok:ok,given:sel};
+    fb=corr.map(function(k){return q.options[k].feedback||'';}).join('<br><br>')||('Réponse attendue : '+corr.map(function(k){return q.options[k].text;}).join(' ; '));
+  }else if(q.type==='short'){
+    var inp=document.getElementById('shortin');
+    var v=norm(inp.value);
+    ok=q.answers.some(function(a){return norm(a)===v;});
+    inp.disabled=true;
+    st.ans[st.i]={ok:ok,given:inp.value};
+    fb=q.feedback||('Réponses acceptées : '+q.answers.join(' ; '));
+    if(!ok&&v){pending=function(done){aiCheckText(st.i,inp.value,q.answers,done);};}
+  }else if(q.type==='matching'){
+    var allOk=true;
+    q.pairs.forEach(function(p,k){
+      var v=document.getElementById('sel'+k).value;
+      if(norm(v)!==norm(p.a))allOk=false;
+      document.getElementById('sel'+k).disabled=true;
+    });
+    ok=allOk;
+    st.ans[st.i]={ok:ok,given:q.pairs.map(function(p,k){return document.getElementById('sel'+k).value;})};
+    fb='Associations correctes : '+q.pairs.map(function(p){return p.q+' → '+p.a;}).join(' ; ');
+  }else if(q.type==='cloze'){
+    var allOk2=true, wrongs=[];
+    q.segs.forEach(function(s,k){
+      if(s.blank===undefined)return;
+      var gv=document.getElementById('cz'+k).value;
+      var v2=norm(gv);
+      if(!s.blank.some(function(a){return norm(a)===v2;})){allOk2=false;wrongs.push({k:k,gv:gv,blank:s.blank});}
+      document.getElementById('cz'+k).disabled=true;
+    });
+    ok=allOk2;
+    st.ans[st.i]={ok:ok,given:q.segs.map(function(s,k){return s.blank===undefined?null:document.getElementById('cz'+k).value;})};
+    fb='La réponse complète : « '+q.segs.map(function(s){return s.blank!==undefined?s.blank[0]:s.t;}).join('')+' »';
+    if(!ok&&wrongs.some(function(w){return norm(w.gv);})){pending=function(done){aiCheckCloze(st.i,wrongs,done);};}
+  }
+  if(pending){
+    st.answered=true;
+    card.insertAdjacentHTML('beforeend','<div class="fb ok" id="aichk">⏳ Vérification de votre réponse…</div>');
+    pending(function(aiOk,extra){
+      var el=document.getElementById('aichk'); if(el)el.remove();
+      if(aiOk){ok=true;st.ans[st.i].ok=true;}
+      finishValidate(ok,fb+(extra?'<br><br>'+extra:''));
+    });
+  }else{finishValidate(ok,fb);}
+}
+function finishValidate(ok,fb){
+  if(ok)st.score++;
+  st.answered=true;
+  var h='<div class="fb '+(ok?'ok':'no')+'" style="animation-delay:.25s"><strong>'+(ok?'Réponse acceptée. ✅':'Explication')+'</strong><br>'+fb+'</div>';
+  if(ok){
+    var cols=['#2e7d32','#ffd166','#ef476f','#118ab2','#06d6a0','#f78c6b'];
+    var conf='<div class="party">';
+    for(var c=0;c<14;c++){conf+='<i style="left:'+(8+6*c)+'%;background:'+cols[c%cols.length]+';animation-delay:'+(c*0.025).toFixed(3)+'s"></i>';}
+    h+=conf+'</div>';
+    card.classList.add('cheer');
+    var bt=document.createElement('div');bt.className='bigtick';bt.textContent='✅';
+    document.body.appendChild(bt);
+    setTimeout(function(){if(bt.parentNode)bt.parentNode.removeChild(bt);},900);
+  }
+  h+='<button class="ghost" onclick="redo()" style="margin-top:10px">← Refaire cette question</button> ';
+  h+='<button onclick="next()">'+(st.i+1<QUIZ.questions.length?'Question suivante →':'Voir le score')+'</button>';
+  card.insertAdjacentHTML('beforeend',h);
+}
+function redo(){
+  var a=st.ans[st.i];
+  if(a&&a.ok)st.score--;
+  delete st.ans[st.i];
+  render();
+}
+function cheatRandom(){
+  st.score=0;
+  QUIZ.questions.forEach(function(q,k){
+    var ok=false, given=null;
+    if(q.type==='single'){
+      var j=Math.floor(Math.random()*q.options.length);
+      given=[j]; ok=!!q.options[j].correct;
+    }else if(q.type==='multi'){
+      var nb=1+Math.floor(Math.random()*Math.min(3,q.options.length));
+      var picks=shuffle(q.options.map(function(o,x){return x;})).slice(0,nb);
+      var corr=q.options.filter(function(o){return o.correct;}).length;
+      ok=picks.length===corr&&picks.every(function(x){return q.options[x].correct;});
+      given=picks;
+    }else if(q.type==='short'){
+      if(Math.random()<0.5){given=q.answers[Math.floor(Math.random()*q.answers.length)];ok=true;}
+      else{given=['réponse au hasard'][0];ok=false;}
+    }else if(q.type==='matching'){
+      var pool=shuffle(q.pairs.map(function(p){return p.a;}));
+      given=pool;
+      ok=q.pairs.every(function(p,x){return norm(pool[x])===norm(p.a);});
+    }else if(q.type==='cloze'){
+      given=[];ok=true;
+      q.segs.forEach(function(s){
+        if(s.blank===undefined){given.push(null);return;}
+        if(Math.random()<0.6){given.push(s.blank[0]);}
+        else{given.push('au hasard');ok=false;}
+      });
+    }
+    st.ans[k]={ok:ok,given:given};
+    if(ok)st.score++;
+  });
+  st.i=QUIZ.questions.length-1;
+  st.answered=true;
+  renderScore();
+}
+function next(){
+  st.i++;
+  if(st.i<QUIZ.questions.length){render();return;}
+  renderScore();
+}
+
+/* -- Nom de base conventionnel pour l'Arbre de compétences -- */
+function baseName(){ try{ if(typeof dlBase==='function') return dlBase(); }catch(e){} return (QUIZ.title||'qcm').replace(/[^A-Za-z0-9]+/g,'').slice(0,40); }
+
+function renderScore(){
+  var n=QUIZ.questions.length, s=st.score, pct=Math.round(100*s/n);
+  var msg=pct>=80?'Excellent, le cours est maîtrisé ! 🎉':pct>=50?'Bonne base : revoyez les explications des questions manquées.':'À reprendre : relisez le cours et le texte de Kant, puis refaites le QCM.';
+  var pb=document.querySelector('.progbar'); if(pb)pb.style.width='100%';
+  var savedBilan=st.bilan||lsGet('bilan_'+qid(),'');
+  var bilanH=savedBilan?('<strong>Bilan de votre performance</strong><br>'+md(savedBilan)):'<em>Bilan en préparation…</em>';
+  card.innerHTML='<h2 class="score">'+(pct>=80?'🏆 ':'')+'Score<span class="big">'+s+' / '+n+'</span>'+pct+'%</h2><div class="bar"><div id="scorebar" style="width:0%"></div></div><p style="text-align:center">'+msg+'</p><div class="fb ok" id="bilan" style="text-align:left">'+bilanH+'</div><div style="text-align:center"><button onclick="review()">Revoir les réponses du QCM</button> <button class="ghost" onclick="restart()">Refaire le QCM</button></div>';
+  
+  /* -- Sauvegarde du meilleur résultat, pour l'Arbre de compétences (même origine) -- */
+  try{
+    var prev=JSON.parse(lsGet('qcmres_'+baseName(),'null')||'null');
+    if(!prev||pct>prev.pct){ lsSet('qcmres_'+baseName(), JSON.stringify({pct:pct,score:s,total:n,date:Date.now(),comps:(QUIZ.comps||[])})); }
+  }catch(e){}
+
+  setTimeout(function(){var sb=document.getElementById('scorebar'); if(sb)sb.style.width=pct+'%';},120);
+  if(!savedBilan)aiBilan();
+}
+function review(){
+  var h='<div class="qnum">Récapitulatif — vos réponses et les explications du cours</div>';
+  if(QUIZ.questions.some(function(qq,k){return loadChat(k).length;}))h+='<div style="text-align:center"><button class="ghost" onclick="saveChat()">💾 Enregistrer les questions et réponses (texte)</button></div>';
+  var rb=st.bilan||lsGet('bilan_'+qid(),'');
+  if(rb)h+='<div class="fb ok"><strong>Bilan de votre performance</strong><br>'+md(rb)+'</div>';
+  QUIZ.questions.forEach(function(q,k){
+    var a=st.ans[k]||{ok:false,given:null};
+    h+='<div class="rq"><p class="qtext">'+(k+1)+'. '+esc(q.name)+'</p>';
+    if(q.type==='single'||q.type==='multi'){
+      q.options.forEach(function(o,j){
+        var picked=a.given&&a.given.indexOf(j)>=0;
+        var cls=o.correct?'good':(picked?'bad':'');
+        h+='<div class="opt '+cls+'">'+(o.correct?'✔ ':'')+esc(o.text)+(picked?' <em>(votre réponse)</em>':'')+'</div>';
+      });
+      var corrText=q.options.filter(function(o){return o.correct;}).map(function(o){return o.feedback||o.text;}).join('<br><br>');
+      h+='<div class="fb '+(a.ok?'ok':'no')+'">'+corrText+'</div>';
+    }else if(q.type==='short'){
+      h+='<p><em>Votre réponse :</em> '+esc(a.given||'—')+'</p><p><em>Réponses acceptées :</em> '+esc(q.answers.join(' ; '))+'</p>';
+      if(q.feedback)h+='<div class="fb '+(a.ok?'ok':'no')+'">'+q.feedback+'</div>';
+    }else if(q.type==='matching'){
+      q.pairs.forEach(function(p,j){
+        var gv=a.given?a.given[j]:'';
+        h+='<p>'+esc(p.q)+' → <em>'+esc(gv||'—')+'</em>'+(norm(gv)===norm(p.a)?' ✔':' <span style="color:var(--bad)">✖ '+esc(p.a)+'</span>')+'</p>';
+      });
+    }else{
+      h+='<p style="white-space:pre-wrap">';
+      q.segs.forEach(function(s,j){
+        if(s.t!==undefined)h+=esc(s.t);

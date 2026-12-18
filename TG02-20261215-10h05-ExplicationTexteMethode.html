@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le devoir de vérité</title>
+<style>
+:root{--bg:#fff;--band:#f2f2f2;--txt:#222;--acc:#006400;--card:#fff;--line:#d9d9d9;--shadow:0 2px 8px rgba(0,0,0,.12);--ok:#e6f4e6;--bad:#fdecea;}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt);margin:0;padding:0 0 80px}
+.band{background:var(--band);padding:14px 20px;border-bottom:2px solid var(--acc);text-align:center}
+h1#qtitle{margin:0;font-size:1.5em;color:var(--acc)}
+.sub{color:#666;font-size:.9em;margin-top:4px}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:18px;margin:14px 0;animation:qin .35s ease both}
+@keyframes qin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.opt{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0;cursor:pointer;background:#fafafa;animation:qin .3s ease both}
+.opt:hover{background:#f0f0f0}
+.opt.sel{border-color:var(--acc);background:var(--ok)}
+.opt.ok{border-color:var(--acc);background:var(--ok)}
+.opt.bad{border-color:#c0392b;background:var(--bad);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.opt input{margin-right:8px}
+button.btn{background:var(--acc);color:#fff;border:none;border-radius:6px;padding:10px 18px;font-size:1em;cursor:pointer;margin:6px 6px 6px 0}
+button.btn:hover{filter:brightness(1.15)}
+button.btn.sec{background:#eee;color:var(--acc)}
+.tags{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{background:rgba(0,100,0,.08);color:var(--acc);border-radius:10px;padding:2px 10px;font-size:.75em}
+.fb{border-radius:8px;padding:12px 14px;margin:12px 0;animation:qin .3s ease both}
+.fb.good{background:var(--ok);border-left:4px solid var(--acc)}
+.fb.neutral{background:#f7f7f7;border-left:4px solid #999}
+.fb h4{margin:0 0 8px;color:var(--acc)}
+.prog{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.big{font-size:2.4em;text-align:center;color:var(--acc)}
+.float{position:fixed;right:16px;width:52px;height:52px;border-radius:50%!important;background:var(--card)!important;border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;z-index:60;display:flex;align-items:center;justify-content:center}
+.float:hover{outline:2px solid var(--acc)}
+.float .arr{color:var(--acc);font-weight:bold;font-size:26px}
+#fup{bottom:86px}#fdn{bottom:22px}
+.help{font-size:.85em;color:#777;text-align:center;cursor:pointer}
+.conf{position:fixed;top:-10px;width:10px;height:14px;z-index:200;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.bigok{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);font-size:90px;z-index:300;animation:zoom .9s ease forwards}
+@keyframes zoom{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+button.pulse{animation:pulse 1.2s ease-out infinite;transform-origin:center}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,100,0,.55)}60%{box-shadow:0 0 0 14px rgba(0,100,0,0)}100%{box-shadow:0 0 0 0 rgba(0,100,0,0)}}
+.pulse .arrdown{display:inline-block;animation:bounce 1.2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+textarea,input[type=text]{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:1em}
+.chat{background:#fafafa;border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;font-size:.95em}
+.chat .q{color:#555;font-style:italic}
+.chat .a{margin-top:6px}
+.chat a{color:var(--acc)}
+.src{font-size:.85em;color:#777;margin-top:6px}
+#editbox{background:var(--band);border:2px solid var(--acc);border-radius:8px;padding:14px;margin:10px 0}
+.edrow{display:flex;gap:8px;margin:6px 0;flex-wrap:wrap}
+.edrow>*{flex:1;min-width:120px}
+.kv{font-size:.8em;color:#555;background:#fff;border:1px dashed var(--line);border-radius:6px;padding:8px;margin:6px 0}
+.md h1,.md h2,.md h3{color:var(--acc);margin:.4em 0}
+.md ul{padding-left:20px}
+</style>
+</head>
+<body data-theme="pronote">
+<div class="band"><h1 id="qtitle">…</h1><div class="sub" id="qsub"></div></div>
+<div class="wrap" id="app"></div>
+<div id="fup" class="float" title="Haut de page"><span class="arr">↑</span></div>
+<div id="fdn" class="float" title="Bas de page"><span class="arr">↓</span></div>
+<script>
+var QUIZ = {"title": "L'explication de texte : méthode", "sub": "TG02 — Séance du 15 décembre 2026", "questions": [{"type": "short", "q": "Comment nomme-t-on la thèse opposée à celle de l'auteur, celle que l'auteur cherche à réfuter ? (un mot)", "tags": ["la raison", "le devoir", "la vérité", "Constant", "Kant"], "good": ["l'antithèse", "antithèse", "antithese"], "fb": "L'antithèse, c'est la thèse opposée à celle de l'auteur, celle que l'auteur cherche à réfuter. Dans le texte de Benjamin Constant, il ne s'agissait pas de chercher une opinion commune, mais une antithèse : la thèse de Kant, celle de l'impératif catégorique (le devoir absolu de dire la vérité).", "hint": "antithèse"}, {"type": "short", "q": "Comment nomme-t-on un problème qui apparaît sans réponse, dont aucune réponse ne convient ? (un mot)", "tags": ["la raison", "la vérité"], "good": ["une aporie", "une aporie.", "aporie", "apories"], "fb": "Une aporie est un problème qui apparaît sans réponse : un problème dont aucune réponse ne convient. C'est l'une des trois formes sous lesquelles le problème peut se présenter dans un texte, avec le dilemme et le paradoxe. Ce sont des éléments à récolter dans le texte pour construire la problématique : le problème n'est jamais posé directement par l'auteur.", "hint": "aporie"}, {"type": "single", "q": "Dans le texte de Constant, la problématique se construit à partir d'un dilemme. Lequel ?", "tags": ["le devoir", "la justice", "la vérité", "Constant", "Absolu/relatif"], "good": "Appliquer le devoir de vérité rendrait la société impossible, mais ne pas l'appliquer la rendrait tout autant impossible", "opts": ["Appliquer le devoir de vérité rendrait la société impossible, mais ne pas l'appliquer la rendrait tout autant impossible", "Faut-il toujours dire la vérité à ses amis ?", "La vérité est-elle une valeur morale ou une valeur scientifique ?", "Kant et Constant ont-ils la même conception du devoir ?"], "fb": {"Appliquer le devoir de vérité rendrait la société impossible, mais ne pas l'appliquer la rendrait tout autant impossible": "Dans le deuxième paragraphe du texte, Constant formule un dilemme : comment appliquer le principe de dire la vérité si, dans les deux cas, cela nuit à la société ? Prendre le principe de manière absolue et isolée rend toute société impossible, mais le rejeter renverse toutes les bases de la morale : dans les deux cas, le fondement de la société est rendu impossible.", "Faut-il toujours dire la vérité à ses amis ?": "Le dilemme ne porte pas sur un cas particulier, mais sur le principe du devoir de vérité et la société : l'appliquer rendrait la société impossible, ne pas l'appliquer la rendrait tout autant impossible.", "La vérité est-elle une valeur morale ou une valeur scientifique ?": "Ce n'est pas le dilemme du texte. Le dilemme est qu'appliquer le devoir de vérité rendrait la société impossible, et que ne pas l'appliquer la rendrait tout autant impossible.", "Kant et Constant ont-ils la même conception du devoir ?": "C'est la situation de départ (thèse contre antithèse), pas la problématique. Le dilemme est qu'appliquer le devoir de vérité rendrait la société impossible, et que ne pas l'appliquer la rendrait tout autant impossible."}}, {"type": "vf", "q": "La problématique d'une explication de texte est donnée par l'auteur dans le texte.", "tags": ["la raison", "la vérité"], "good": "Faux", "opts": ["Faux", "Vrai"], "fb": {"Faux": "Comme pour la dissertation, la problématique n'est pas donnée par l'auteur. C'est vous qui devez la construire : c'est vous qui devez faire tout le raisonnement qui permet de montrer quel problème est posé dans le texte. Le problème n'est jamais posé directement, mais il y a toujours des éléments qui l'indiquent (aporie, dilemme, paradoxe, question laissée sans réponse).", "Vrai": "La problématique n'est pas donnée par l'auteur : c'est vous qui devez la construire à partir d'éléments récoltés dans le texte (aporie, dilemme, paradoxe, question laissée sans réponse)."}}, {"type": "single", "q": "Pourquoi faut-il éviter un plan « premièrement, deuxièmement, troisièmement » ?", "tags": ["la raison", "le langage"], "good": "Parce que c'est un ordre purement séquentiel : on risque de décrire ce que fait l'auteur sans l'expliquer, donc la paraphrase", "opts": ["Parce que c'est un ordre purement séquentiel : on risque de décrire ce que fait l'auteur sans l'expliquer, donc la paraphrase", "Parce qu'un texte ne comporte jamais trois parties", "Parce que les correcteurs pénalisent les chiffres dans les titres", "Parce qu'il est impossible de rédiger avec ce plan"], "fb": {"Parce que c'est un ordre purement séquentiel : on risque de décrire ce que fait l'auteur sans l'expliquer, donc la paraphrase": "« Premièrement, deuxièmement, troisièmement », c'est une suite séquentielle : ce qui se passe avant, pendant et après. Si vous en restez là, vous ne faites que décrire, comme le mauvais commentateur sportif qui décrit l'action sans l'expliquer. Il faut privilégier les connecteurs logiques : cause, effet, conséquence, hypothèse, preuve, conclusion.", "Parce qu'un texte ne comporte jamais trois parties": "C'est l'inverse : un texte comporte toujours au moins trois parties (jamais deux, sinon pas de progression). Ce qu'il faut éviter, c'est l'ordre purement séquentiel, qui décrit sans expliquer.", "Parce que les correcteurs pénalisent les chiffres dans les titres": "Le problème n'est pas la forme mais la logique : l'ordre séquentiel décrit sans expliquer, d'où le risque de paraphrase. Remplacez-le par des connecteurs logiques (cause, conséquence, hypothèse, preuve, conclusion).", "Parce qu'il est impossible de rédiger avec ce plan": "On peut toujours rédiger avec ce plan, mais on ne fera que décrire le texte. C'est le risque de la paraphrase, qu'évitent les connecteurs logiques."}}, {"type": "single", "q": "Quelle question poser pour éviter la description et la paraphrase, à propos de chaque partie du texte ?", "tags": ["la raison", "le langage"], "good": "Quelle est la fonction de cette partie ? À quoi sert-elle ?", "opts": ["Quelle est la fonction de cette partie ? À quoi sert-elle ?", "Quelle est la longueur de cette partie ?", "Quel est le sentiment exprimé par l'auteur dans cette partie ?", "Dans quelle partie suis-je le plus inspiré pour rédiger ?"], "fb": {"Quelle est la fonction de cette partie ? À quoi sert-elle ?": "Pour éviter la description, demandez-vous, pour chaque grande partie du texte, à quoi elle sert, quelle est sa fonction. Ce que fait l'auteur au début, au milieu, à la fin : à quoi ça sert ? Chercher la fonction de chaque partie, c'est montrer la logique de l'argumentation au lieu de décrire.", "Quelle est la longueur de cette partie ?": "La longueur d'une partie n'a rien à voir avec sa fonction logique. La question utile est : à quoi sert cette partie dans l'argumentation d'ensemble ?", "Quel est le sentiment exprimé par l'auteur dans cette partie ?": "Les sentiments de l'auteur ne donnent pas la fonction logique de la partie. Demandez-vous si la partie est un exemple, la pose du problème, une preuve, la résolution.", "Dans quelle partie suis-je le plus inspiré pour rédiger ?": "L'inspiration n'est pas un critère d'analyse. Cherchez la fonction de chaque partie : c'est ainsi qu'on évite la description."}}, {"type": "vf", "q": "Un texte peut comporter deux parties.", "tags": ["la raison"], "good": "Faux", "opts": ["Faux", "Vrai"], "fb": {"Faux": "Jamais un texte ne comporte deux parties : ce n'est pas possible, pour les mêmes raisons que pour la dissertation. Il y a toujours au moins trois parties dans un texte, sinon il n'y aurait pas de progression dans la démonstration de l'auteur.", "Vrai": "Jamais un texte ne comporte deux parties : il y a toujours au moins trois parties, sinon il n'y aurait pas de progression dans la démonstration de l'auteur."}}, {"type": "match", "q": "Associez chaque étape du brouillon (chaque « feuille ») à ce qu'elle contient.", "tags": ["la raison", "le langage"], "pairs": [["Feuille 1", "Récolter thèse, antithèse, éléments de la problématique, repères, perspectives"], ["Feuille 2", "La structure : les étapes de l'argumentation, la fonction des parties, les mots clés"], ["Feuille 3", "Les éléments de rédaction : problématique, titres en phrases, transitions"], ["Une aporie", "Un problème qui apparaît sans réponse"], ["Un dilemme", "Deux termes dont le rejet comme l'acceptation ont des conséquences inacceptables"], ["L'antithèse", "La thèse opposée à celle de l'auteur, celle qu'il réfute"]], "fb": "Associations à retenir : feuille 1 — récolter la thèse, l'antithèse, les éléments de la problématique (aporie, dilemme, paradoxe), les repères, les perspectives ; feuille 2 — la structure de l'argumentation, la fonction de chaque partie, les mots clés définis en concepts ; feuille 3 — les éléments de rédaction (problématique, titres sous forme de phrases, transitions). Une aporie : un problème sans réponse. Un dilemme : deux termes dont le rejet comme l'acceptation ont des conséquences inacceptables. L'antithèse : la thèse opposée à celle de l'auteur."}, {"type": "single", "q": "Quel est le mot clé de la troisième partie du texte de Constant, celle qui résout le problème ?", "tags": ["le devoir", "la justice", "la vérité", "Constant", "Kant"], "good": "« Correspond » : le devoir et le droit sont corrélatifs, ils se définissent l'un par l'autre", "opts": ["« Correspond » : le devoir et le droit sont corrélatifs, ils se définissent l'un par l'autre", "« Absolu » : le devoir de vérité ne souffre aucune exception", "« Crime » : mentir est toujours un crime moral", "« Société » : le devoir n'existe qu'en société"], "fb": {"« Correspond » : le devoir et le droit sont corrélatifs, ils se définissent l'un par l'autre": "Dans la troisième partie (« Il faut donc chercher le moyen d'application… » jusqu'à la fin), Constant définit le devoir en l'associant au droit : un devoir est ce qui, dans un être, correspond au droit d'un autre. Kant définit le devoir comme un impératif catégorique, un principe qui ne tient compte ni des conséquences ni des circonstances ; Constant montre que le devoir ne peut jamais se définir indépendamment des circonstances et des conséquences. Le devoir de vérité est subordonné à la légitimité, c'est-à-dire au droit de connaître la vérité.", "« Absolu » : le devoir de vérité ne souffre aucune exception": "C'est la thèse de Kant, l'antithèse que Constant réfute. Le mot clé de la troisième partie est « correspond » : le devoir et le droit se définissent l'un par l'autre.", "« Crime » : mentir est toujours un crime moral": "« Crime » est un mot clé de la première partie (l'exemple des assassins). Le mot clé de la résolution est « correspond ».", "« Société » : le devoir n'existe qu'en société": "La société est en jeu dans tout le texte, mais le mot clé de la troisième partie est « correspond » : là où il n'y a pas de droit, il n'y a pas de devoir."}}, {"type": "multi", "q": "L'exemple du secret médical illustre la subordination du devoir de vérité au droit. Dans quels cas le médecin peut-il révéler les paroles du patient ?", "tags": ["le devoir", "la justice", "la vérité"], "good": ["Quand le patient représente un danger immédiat pour lui-même ou pour la société", "Quand la justice lui en donne l'autorisation"], "opts": ["Quand le patient représente un danger immédiat pour lui-même ou pour la société", "Quand la justice lui en donne l'autorisation", "Quand le patient est simplement désagréable avec lui", "Quand un confrère lui demande par curiosité"], "fb": {"Quand le patient représente un danger immédiat pour lui-même ou pour la société": "Première circonstance où le devoir de secret cède : le médecin peut (doit) révéler les paroles du patient lorsque celui-ci représente un danger immédiat pour lui-même ou pour la société.", "Quand la justice lui en donne l'autorisation": "Seconde circonstance : l'autorisation de la justice rend légitime la divulgation. Ces cas montrent que le devoir de dire (ou de taire) n'a de valeur que s'il correspond à un droit qui le rend légitime.", "Quand le patient est simplement désagréable avec lui": "Le caractère désagréable du patient ne rend pas la révélation légitime. Seuls comptent le danger immédiat et l'autorisation de la justice.", "Quand un confrère lui demande par curiosité": "Les médecins n'ont pas le droit de parler entre eux de leurs patients : c'est le secret médical. Le secret ne peut être levé que par un droit (danger immédiat, autorisation de la justice)."}}, {"type": "vf", "q": "Selon Constant, le devoir de dire la vérité est un devoir inconditionnel.", "tags": ["le devoir", "la justice", "la vérité", "Constant", "Kant", "Absolu/relatif"], "good": "Faux", "opts": ["Faux", "Vrai"], "fb": {"Faux": "Selon Constant, le devoir de dire la vérité n'est pas légitime en lui-même : il n'a de valeur que s'il correspond à un droit, et c'est le droit qui le rend légitime. Ce n'est pas un devoir inconditionnel et, d'une manière générale, il n'y a pas de devoir inconditionnel, c'est-à-dire absolu, tel que l'impératif catégorique de Kant.", "Vrai": "C'est la position de Kant, que Constant réfute. Pour Constant, le devoir de vérité n'a de valeur que s'il correspond à un droit qui le rend légitime : ce n'est pas un devoir inconditionnel."}}, {"type": "single", "q": "En conclusion, deux conceptions de l'humanité s'opposent. Lesquelles ?", "tags": ["le devoir", "la justice", "Kant", "Constant"], "good": "Pour Kant, respecter le devoir absolu préserve l'humanité comme idéal ; pour Constant, définir l'humanité comme idéal conduit à des actes absurdes : il faut tenir compte de l'humanité comme conditions particulières", "opts": ["Pour Kant, respecter le devoir absolu préserve l'humanité comme idéal ; pour Constant, définir l'humanité comme idéal conduit à des actes absurdes : il faut tenir compte de l'humanité comme conditions particulières", "Pour Kant, l'humanité est un concept biologique ; pour Constant, un concept juridique", "Pour les deux auteurs, l'humanité est le même idéal et leur morale coïncide", "Kant défend l'humanité des assassins, Constant celle de l'ami poursuivi"], "fb": {"Pour Kant, respecter le devoir absolu préserve l'humanité comme idéal ; pour Constant, définir l'humanité comme idéal conduit à des actes absurdes : il faut tenir compte de l'humanité comme conditions particulières": "Pour Kant, le devoir est absolu, fondé sur l'impératif catégorique (« Agis toujours de manière à ce que ta maxime puisse être en même temps une loi universelle ») : respecter le devoir comme un absolu préserve l'humanité comme un idéal, même si dans les faits cela peut conduire à des actes inhumains, comme livrer son ami aux assassins au nom d'un devoir de vérité. Pour Constant, définir l'humanité comme un idéal conduit à des actes contradictoires, absurdes : il faut tenir compte de l'humanité comme conditions particulières (être humain, généreux). Ce serait faire preuve d'humanité que de mentir aux assassins qui poursuivent mon ami.", "Pour Kant, l'humanité est un concept biologique ; pour Constant, un concept juridique": "L'opposition n'est pas biologique contre juridique : pour Kant, l'humanité est un idéal que respecte le devoir absolu, quitte à des actes inhumains dans les faits ; pour Constant, l'humanité, ce sont les conditions particulières.", "Pour les deux auteurs, l'humanité est le même idéal et leur morale coïncide": "Les deux morales s'opposent : devoir absolu et humanité comme idéal chez Kant, contre humanité comme conditions particulières chez Constant.", "Kant défend l'humanité des assassins, Constant celle de l'ami poursuivi": "Caricature : l'opposition porte sur la conception de l'humanité (idéal chez Kant, conditions particulières chez Constant), non sur les personnes du cas."}}, {"type": "cloze", "q": "Complétez la définition du devoir selon Constant", "tags": ["le devoir", "la justice", "la vérité", "Constant", "En fait/en droit"], "cloze": [{"txt": "« Un devoir est ce qui, dans un être, ", "ans": ["correspond"]}, {"txt": " au ", "ans": ["droit"]}, {"txt": " d'un autre. Là où il n'y a pas de ", "ans": ["droit"]}, {"txt": " , il n'y a pas de devoir. »"}], "fb": "Formulation complète à retenir : « Un devoir est ce qui, dans un être, correspond au droit d'un autre. Là où il n'y a pas de droit, il n'y a pas de devoir. » Le devoir et le droit sont corrélatifs : ils se définissent l'un par l'autre. C'est pourquoi le devoir de dire la vérité n'existe qu'envers ceux qui ont droit à la vérité : le devoir est subordonné au droit qui le rend légitime. Ce n'est pas un devoir inconditionnel et, d'une manière générale, il n'y a pas de devoir inconditionnel, c'est-à-dire absolu."}, {"type": "cloze", "q": "Complétez la méthode en trois étapes", "tags": ["la raison", "le langage"], "cloze": [{"txt": "Sur la première feuille, je récolte les éléments du texte (thèse, ", "ans": ["antithèse", "antithese"]}, {"txt": " , éléments de la problématique, repères, perspectives) ; sur la deuxième feuille, la ", "ans": ["structure"]}, {"txt": " de l'argumentation et les mots clés ; sur la troisième feuille, les éléments de ", "ans": ["rédaction", "redaction"]}, {"txt": " (problématique, titres, transitions)."}], "fb": "Récapitulatif : feuille 1 — récolter la thèse de l'auteur, l'opinion commune ou l'antithèse, les éléments de la problématique (aporie, dilemme, paradoxe), les repères du programme, les perspectives. Feuille 2 — regrouper les éléments de structure : les étapes de l'argumentation d'ensemble, la fonction de chaque partie, les mots clés définis en concepts. Feuille 3 — les éléments de rédaction : la problématique partiellement rédigée, les titres sous forme de phrases, les transitions. À la fin, un tiers, voire la moitié de la copie est prête ; la conclusion résume comment l'auteur a résolu le problème."}]};
+var HELP_DEF = "Ce QCM vous permet de réviser la séance de cours. Les questions s'affichent une par une : choisissez une réponse (ou plusieurs pour les questions à choix multiple), complétez les trous pour les textes à trous, puis validez avec le bouton « Valider » ou la touche Entrée. Après validation, une explication du cours s'affiche : lisez-la attentivement, elle précise la réponse attendue et développe le point du cours concerné. En cas de bonne réponse, la validation est confirmée par « Réponse acceptée. ✅ ». En cas d'erreur, l'explication du cours est affichée sans commentaire négatif. Le bouton « ← Refaire cette question » permet de revenir sur la question courante pour la tenter à nouveau. À la fin du QCM, un score vous est présenté avec un bilan de votre performance, puis deux écrans sont accessibles : « Revoir les réponses du QCM » (toutes les questions avec vos réponses, les réponses attendues et les explications) et « Refaire le QCM ». Dans l'écran de révision, un bouton « Poser une question » ouvre une conversation pour chaque question : vous pouvez poser plusieurs questions successives, elles sont conservées d'une session à l'autre. Deux exports texte sont disponibles : « Enregistrer les questions et réponses » (vos questions posées et les réponses obtenues) et « Enregistrer mon résultat » (score et récapitulatif complet). Les deux boutons circulaires en bas à droite de l'écran permettent de remonter en haut de la page ou de descendre en bas. Une limite quotidienne d'utilisation s'applique aux fonctionnalités de question-réponse (25 interactions par jour et par QCM).";
+</script>
+<script>
+// ===== API & quota =====
+var MKEY="mstrl_rWaAuPNbjAcCqKNJDj7XjTiFhS3AdBds_2jbUGh";
+function ai(model){return model||"ministral-3b-latest";}
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return h.toString(36);}
+var QID=hash(QUIZ.title), DEV=(function(){var k="qcm_dev_"+QID,v=localStorage.getItem(k);if(!v){v="d"+Math.random().toString(36).slice(2);localStorage.setItem(k,v);}return v;})();
+function quotaKey(){return "qcm_quota_"+QID+"_"+DEV+"_"+new Date().toISOString().slice(0,10);}
+function quotaLeft(){var ip=localStorage.getItem("qcm_ip")||"na";var k=quotaKey()+"_"+hash(ip);var n=parseInt(localStorage.getItem(k)||"0",10);return 25-n;}
+function quotaUse(){var ip=localStorage.getItem("qcm_ip")||"na";var k=quotaKey()+"_"+hash(ip);var n=parseInt(localStorage.getItem(k)||"0",10)+1;localStorage.setItem(k,String(n));return n<=25;}
+function quotaState(){var ip=localStorage.getItem("qcm_ip")||"na";var k=quotaKey()+"_"+hash(ip);var n=parseInt(localStorage.getItem(k)||"0",10);return {key:k,used:n,max:25,pct:Math.round(n/25*100)};}
+(function(){fetch("https://api.ipify.org?format=text").then(function(r){return r.text();}).then(function(t){localStorage.setItem("qcm_ip",t.trim());}).catch(function(){localStorage.setItem("qcm_ip","na");});})();
+
+function mistral(msgs,m,tok){return fetch("https://api.mistral.ai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+MKEY},body:JSON.stringify({model:ai(m),temperature:0,max_tokens:tok||400,messages:msgs})}).then(function(r){return r.json();}).then(function(j){return (j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||"";});}
+
+// ===== helpers =====
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:!?«»"'()\[\]]/g," ").replace(/[-'’]/g," ").replace(/\s+/g," ").trim();}
+function md(s){s=esc(s);s=s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");s=s.replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>");s=s.replace(/^[-] (.*)$/gm,"<li>$1</li>").replace(/(<li>.*?<\/li>)(?!\s*<li>)/g,"<ul>$1</ul>");s=s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');return '<div class="md">'+s.replace(/\n/g,"<br>")+'</div>';}
+function mdPlain(s){return String(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g,"$1 ($2)").replace(/\*\*/g,"").replace(/^#+\s*/gm,"").replace(/^-\s*/gm,"• ");}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function $(id){return document.getElementById(id);}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function dlBase(){var m=QUIZ.sub.match(/(TG\d+|HLP\d+)/);var c=m?m[1]:"";var dm=QUIZ.sub.match(/(\d+) (\w+) (\d{4})/);var mois=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];var d;if(dm){d=dm[3]+String(mois.indexOf(dm[2])+1).padStart(2,"0")+dm[1].padStart(2,"0");}else{d=new Date().toISOString().slice(0,10).replace(/-/g,"");}
+var t=QUIZ.title.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['\s]/g,"").split(/\W+/).filter(function(w){return w&&!["le","la","les","l","de","des","du","un","une","que","qui","est","comme","d","et","en","a"].includes(w.toLowerCase());}).map(function(w){return w[0].toUpperCase()+w.slice(1);}).join("");
+var h=QUIZ.sub.match(/(\d{2})h(\d{2})/);return (c?c+"-":"")+d+"-"+(h?h[1]+"h"+h[2]:"00h00")+"-"+t;}
+
+// ===== state =====
+var st={i:0,score:0,answers:[],order:[],done:false};
+function startQ(){st={i:0,score:0,answers:[],order:[],done:false};QUIZ.questions.forEach(function(q,j){st.order.push(j);});render();}
+
+// ===== render =====
+function render(){var app=$("app");var q=QUIZ.questions[st.order[st.i]];
+var html='<div class="prog"><i style="width:'+((st.i)/(QUIZ.questions.length)*100)+'%"></i></div>';
+html+='<div class="card" id="qcard"><div class="tags">'+(q.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+'</div>';
+html+='<h3 id="qtext">'+(st.i+1)+' / '+QUIZ.questions.length+' — '+esc(q.q)+'</h3><div id="qbody"></div></div>';
+app.innerHTML=html;
+renderBody(q);
+}
+function renderBody(q){var b=$("qbody");var html="";
+if(q.type==="vf"||q.type==="single"){var opts=q.type==="vf"?q.opts.slice():shuf(q.opts);html=opts.map(function(o){return '<label class="opt" style="animation-delay:'+(opts.indexOf(o)*60)+'ms"><input type="radio" name="o" value="'+esc(o)+'">'+esc(o)+'</label>';}).join("");}
+else if(q.type==="multi"){var opts=shuf(q.opts);html=opts.map(function(o){return '<label class="opt" style="animation-delay:'+(opts.indexOf(o)*60)+'ms"><input type="checkbox" value="'+esc(o)+'">'+esc(o)+'</label>';}).join("");}
+else if(q.type==="short"||q.type==="cloze"){var n=q.type==="cloze"?q.cloze.length:1;for(var k=0;k<n;k++){html+='<input type="text" class="tin" id="tin'+k+'" placeholder="Votre réponse…">';}}
+else if(q.type==="match"){var right=shuf(q.pairs.map(function(p){return p[1];}));html=q.pairs.map(function(p,i){return '<div class="opt" style="padding:8px"><b>'+esc(p[0])+'</b><br><select id="sel'+i+'" style="width:100%;margin-top:6px">'+right.map(function(r){return '<option>'+esc(r)+'</option>';}).join("")+'</select></div>';}).join("");}
+html+='<div id="fbzone"></div><button class="btn" id="val">Valider</button><span id="actzone"></span>';
+b.innerHTML=html;$("val").onclick=onVal;b.querySelectorAll("input.tin").forEach(function(inp){inp.addEventListener("keydown",function(e){if(e.key==="Enter")onVal();});});}
+function selVals(q){var v=[];if(q.type==="vf"||q.type==="single"){var r=document.querySelector('input[name="o"]:checked');if(r)v.push(r.value);}
+else if(q.type==="multi"){document.querySelectorAll('input[type=checkbox]:checked').forEach(function(c){v.push(c.value);});}
+else if(q.type==="short"){v=[$("tin0").value.trim()];}
+else if(q.type==="cloze"){v=q.cloze.map(function(c,i){return $("tin"+i).value.trim();});}
+else if(q.type==="match"){v=q.pairs.map(function(p,i){return $("sel"+i).value;});}
+return v;}
+function isGood(q,v){if(q.type==="single"||q.type==="vf")return v[0]===q.good;
+if(q.type==="multi")return v.length===q.good.length&&q.good.every(function(g){return v.includes(g);});
+if(q.type==="short")return q.good.some(function(g){return norm(g)===norm(v[0]);});
+if(q.type==="cloze")return q.cloze.every(function(c,i){return c.ans.some(function(a){return norm(a)===norm(v[i]);});});
+if(q.type==="match")return q.pairs.every(function(p,i){return v[i]===p[1];});return false;}
+function onVal(){var q=QUIZ.questions[st.order[st.i]];var v=selVals(q);if(!v.length||(q.type==="short"&&!v[0])){return;}
+var check=function(ok){finishVal(q,v,ok);};
+if(isGood(q,v)){check(true);}
+else if((q.type==="short"||(q.type==="cloze"&&v.join("")!==""))&&!isGood(q,v)){
+if(!quotaLeft()){check(false);return;}
+$("actzone").innerHTML="⏳ Vérification de votre réponse…";
+mistral([{role:"system",content:"Tu vérifies une réponse d'élève. Réponds UNIQUEMENT en JSON strict {\"ok\":true|false,\"c\":\"commentaire bref\"}. Accepte toute variante fidèle au sens : fautes d'orthographe, majuscules, ponctuation, pluriel, article, espaces, synonyme fidèle. Refuse seulement si le sens est réellement différent."},{role:"user",content:"Question: "+q.q+"\nRéponses attendues: "+(q.type==="short"?q.good.join(", "):q.cloze.map(function(c){return c.ans[0];}).join(", "))+"\nRéponse de l'élève: "+v.join(" | ")}],"mistral-small-latest",120).then(function(txt){
+var ok=false;var m=txt.replace(/```/g,"").match(/"ok"\s*:\s*(true|false|\[true\]|\[false\])/i);
+if(m)ok=/true/i.test(m[1]);
+check(ok);}).catch(function(){check(false);});
+}else check(false);}
+function finishVal(q,v,ok){$("actzone").innerHTML="";
+var goodFb=function(){if(q.type==="single"||q.type==="vf")return q.fb[q.good];if(q.type==="multi")return q.good.map(function(g){return q.fb[g];}).join(" ");return q.fb;};
+var badFb=function(){if(q.type==="single"||q.type==="vf")return q.fb[v[0]]||goodFb();if(q.type==="multi")return v.map(function(x){return q.fb[x];}).filter(Boolean).join(" ")||goodFb();return goodFb();};
+var exp=q.type==="cloze"?"La réponse complète : « "+q.cloze.map(function(c){return c.txt+c.ans[0];}).join("")+" » — "+q.fb:((ok?goodFb():badFb()));
+if(ok){st.score++;confetti();bigOK();}
+st.answers[st.i]={v:v.slice(),ok:ok};
+$("qcard").style.boxShadow=ok?"0 0 0 3px var(--acc)":"";
+markOpts(q,v,ok);
+var val=$("val");
+if(val){val.classList.add("pulse");val.innerHTML='Afficher l\'explication <span class="arrdown">↓</span>';val.onclick=function(){showFb(q,exp,ok);};}
+else{showFb(q,exp,ok);}
+}
+function showFb(q,exp,ok){var val=$("val");if(val){val.classList.remove("pulse");val.style.display="none";}
+$("fbzone").innerHTML='<div class="fb '+(ok?"good":"neutral")+'"><h4>'+(ok?"Réponse acceptée. ✅":"Explication")+'</h4>'+md(exp)+'</div>';
+var nb=(st.i<QUIZ.questions.length-1)?'<button class="btn" id="next">Question suivante →</button>':'<button class="btn" id="next">Voir le score →</button>';
+nb+='<button class="btn sec" id="redo">← Refaire cette question</button>';
+$("actzone").innerHTML=nb;
+$("next").onclick=function(){if(st.i<QUIZ.questions.length-1){st.i++;render();}else{st.done=true;renderScore();window.scrollTo(0,0);}};
+$("redo").onclick=function(){if(st.answers[st.i]&&st.answers[st.i].ok)st.score--;st.answers[st.i]=null;render();};
+}
+function markOpts(q,v,ok){if(q.type==="vf"||q.type==="single"||q.type==="multi"){document.querySelectorAll(".opt").forEach(function(o){var inp=o.querySelector("input");var val=inp?inp.value:"";o.classList.remove("sel");if(val===q.good||(q.type==="multi"&&q.good.includes(val)))o.classList.add("ok");else if(v.includes(val))o.classList.add("bad");});}}
+function confetti(){var cols=["#006400","#e74c3c","#f1c40f","#2980b9","#8e44ad"];for(var i=0;i<60;i++){var c=document.createElement("div");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%5];c.style.animationDuration=(1.5+Math.random()*1.5)+"s";c.style.animationDelay=(Math.random()*0.5)+"s";document.body.appendChild(c);setTimeout(function(el){return function(){el.remove();};}(c),4000);}}
+function bigOK(){var d=document.createElement("div");d.className="bigok";d.textContent="✅";document.body.appendChild(d);setTimeout(function(){d.remove();},950);}
+
+// ===== score =====
+function renderScore(){var app=$("app");var n=QUIZ.questions.length;var pct=Math.round(st.score/n*100);
+var missed=st.answers.map(function(a,i){return a&&a.ok?null:QUIZ.questions[st.order[i]];}).filter(Boolean);
+save("qcm_res_"+QID,{score:st.score,n:n,date:new Date().toISOString()});
+var html='<div class="card"><div class="big">'+st.score+' / '+n+'</div><p style="text-align:center">'+pct+'% — '+comment(pct)+'</p><div class="prog"><i style="width:'+pct+'%"></i></div>';
+html+='<div class="fb neutral" id="bilan"><h4>Bilan de votre performance</h4><div id="bilantxt">⏳ Bilan en préparation…</div></div>';
+html+='<button class="btn" id="rev">Revoir les réponses du QCM</button><button class="btn sec" id="again">Refaire le QCM</button></div>';
+app.innerHTML=html;$("rev").onclick=renderReview;$("again").onclick=function(){startQ();window.scrollTo(0,0);};
+var self=st;
+if(!quotaLeft()){$("bilantxt").innerHTML=md(fallbackBilan(self));return;}
+mistral([{role:"user",content:"Voici les résultats d'un QCM de philosophie (Terminale) sur le devoir de vérité (Constant contre Kant). Score : "+st.score+"/"+n+". Questions manquées : "+missed.map(function(q){return q.q;}).join(" ; ")+". Rédige un bilan de performance en style impersonnel : jamais tu ni vous, pas d'impératifs (tournures comme « Le score obtenu montre… », « Il convient de… »). Donne la performance globale, les types d'erreurs et 2 conseils."}],"mistral-small-latest",400).then(function(t){var txt=t||fallbackBilan(self);$("bilantxt").innerHTML=md(txt);save("qcm_bilan_"+QID,txt);}).catch(function(){$("bilantxt").innerHTML=md(fallbackBilan(self));});}
+function comment(p){return p>=85?"Excellente maîtrise du cours, les explications confirment l'essentiel.":p>=60?"Bonne base : revoyez les explications des questions manquées.":p>=40?"Le cours est à reprendre, en commençant par les questions manquées.":"Reprenez le cours et refaites le QCM après révision.";}
+function fallbackBilan(s){var missed=s.answers.map(function(a,i){return a&&a.ok?null:QUIZ.questions[s.order[i]].q;}).filter(Boolean);
+return "Le score obtenu montre "+(s.score/QUIZ.questions.length>=0.6?"une bonne assimilation globale":"des lacunes à combler")+". Il convient de revoir en priorité : "+(missed.length?missed.join(" ; "):"l'ensemble du cours, aucune erreur n'ayant été relevée")+". Il est recommandé de relire la thèse de Constant et la thèse de Kant, puis de refaire le QCM.";}
+
+// ===== review =====
+function renderReview(){var app=$("app");var html='<div class="card"><h3>Récapitulatif — '+QUIZ.title+'</h3>';
+if(hasChat()){html+='<button class="btn" id="saveqa">💾 Enregistrer les questions et réponses (texte)</button>';}
+html+='<button class="btn" id="res">Enregistrer mon résultat</button></div>';
+QUIZ.questions.forEach(function(q,i){var a=st.answers[i];var qi=st.order.indexOf?i:i;var q2=QUIZ.questions[st.order[i]];
+html+='<div class="card"><div class="tags">'+(q2.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+'</div><h4>'+esc(q2.q)+'</h4>';
+if(a){html+='<p><i>'+(Array.isArray(a.v)?a.v.join(", "):a.v)+' (votre réponse)</i> — '+(a.ok?"✔":"✖")+'</p>';}
+var good=(q2.type==="single"||q2.type==="vf")?q2.good:(q2.type==="multi"?q2.good.join(", "):(q2.type==="match"?q2.pairs.map(function(p){return p[0]+" = "+p[1];}).join(" ; "):(q2.type==="cloze"?q2.cloze.map(function(c){return c.ans[0];}).join(", "):q2.good.join(", "))));
+html+='<p><b>Réponse attendue :</b> '+esc(good)+'</p>';
+var fb=q2.type==="cloze"?("La réponse complète : « "+q2.cloze.map(function(c){return c.txt+c.ans[0];}).join("")+" » — "+q2.fb):(q2.type==="single"||q2.type==="vf"?q2.fb[q2.good]:(q2.type==="multi"?q2.good.map(function(g){return q2.fb[g];}).join(" "):q2.fb));
+html+='<div class="fb neutral"><h4>Explication</h4>'+md(fb)+'</div>';
+var key="chat_"+QID+"_"+i;var ch=load(key,[]);
+html+='<div class="chats" id="chats'+i+'">'+ch.map(function(c,j){return chatHTML(c.q,c.a,c.src,j,i);}).join("")+'</div>';
+html+='<button class="btn sec" data-q="'+i+'">Poser une question</button><div class="qbox" id="qbox'+i+'" style="display:none;margin-top:8px"><textarea id="ta'+i+'" rows="3" placeholder="Poser une autre question sur ce point du cours…"></textarea><button class="btn" data-send="'+i+'">Envoyer</button><button class="btn sec" data-shrink="'+i+'">Réduire</button></div></div>';});
+html+='<button class="btn" id="back">← Retour au score</button>';
+app.innerHTML=html;window.scrollTo(0,0);
+if($("saveqa"))$("saveqa").onclick=saveQA;
+$("res").onclick=saveResult;$("back").onclick=renderScore;
+app.querySelectorAll("button[data-q]").forEach(function(btn){btn.onclick=function(){var i=btn.dataset.q;$("qbox"+i).style.display="block";btn.style.display="none";};});
+app.querySelectorAll("button[data-shrink]").forEach(function(btn){btn.onclick=function(){var i=btn.dataset.shrink;$("qbox"+i).style.display="none";app.querySelector('button[data-q="'+i+'"]').style.display="";};});
+app.querySelectorAll("button[data-send]").forEach(function(btn){btn.onclick=function(){sendQ(btn.dataset.send);};});
+app.querySelectorAll("textarea").forEach(function(ta){ta.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendQ(ta.id.slice(2));}});});}
+function chatHTML(q,a,src,j,i){var h='<div class="chat"><div class="q">Question '+(j+1)+' : '+esc(q)+'</div><div class="a">'+md(a)+'</div>';
+if(src&&src.length){h+='<div class="src">Pages consultées : '+src.map(function(s){return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>';}).join(" · ")+'</div>';}
+h+='<div style="margin-top:6px"><textarea rows="2" id="cta'+i+'_'+j+'" placeholder="Poser une autre question sur ce point du cours…"></textarea><button class="btn" data-csend="'+i+'_'+j+'">Envoyer</button></div></div>';
+return h;}
+function sendQ(i,followUp,jj){var ta=$("cta"+i+"_"+jj)?$("cta"+i+"_"+jj):$("ta"+i);if(!ta)return;var txt=ta.value.trim();if(!txt)return;
+ta.value="";var key="chat_"+QID+"_"+i;var ch=load(key,[]);ch.push({q:txt,a:"",src:[]});save(key,ch);
+var zone=$("chats"+i);zone.insertAdjacentHTML("beforeend",'<div class="chat" id="pend"><div class="q">Question '+(ch.length)+' : '+esc(txt)+'</div><div class="a">⏳ Recherche d\'une réponse…</div></div>');zone.querySelector("#pend .last")&&0;
+if(!quotaLeft()){pendAnswer(i,"Limite quotidienne d'utilisation atteinte pour ce QCM.",[]);return;}
+var courseCtx=JSON.stringify(QUIZ.questions[st.order[i]].q+" — explication : "+QUIZ.questions[st.order[i]].fb);
+searchWeb(txt).then(function(srcs){
+var pend=zone.querySelector("#pend .a");if(pend)pend.innerHTML="⏳ Recherche d\'une réponse…";
+return mistral([{role:"system",content:"Tu réponds à une question d'élève de Terminale sur un cours de philosophie. Fonde la réponse d'abord sur l'explication de la séance ci-dessous, puis cite explicitement toute source utilisée (auteur ou site, titre) avec le lien exact. Réponds en markdown, en français, en vouvoyant l'élève.\nExplication de la séance : "+courseCtx},{role:"user",content:txt+" Sources trouvées : "+(srcs?srcs.map(function(s){return s[0]+" — "+s[1];}).join(" ; "):"aucune")}],"mistral-small-latest",600).then(function(ans){return {ans:ans,srcs:srcs};});})
+.then(function(r){pendAnswer(i,r.ans||"Aucune réponse n'a pu être obtenue. Réessayez plus tard.",r.srcs);})
+.catch(function(){pendAnswer(i,fallbackAns(txt),[]);});}
+function pendAnswer(i,ans,srcs){var key="chat_"+QID+"_"+i;var ch=load(key,[]);ch[ch.length-1].a=ans;ch[ch.length-1].src=srcs||[];save(key,ch);renderReviewChats(i);}
+function renderReviewChats(i){var key="chat_"+QID+"_"+i;var ch=load(key,[]);var zone=$("chats"+i);zone.innerHTML=ch.map(function(c,j){return chatHTML(c.q,c.a,c.src,j,i);}).join("");zone.querySelectorAll("button[data-csend]").forEach(function(btn){btn.onclick=function(){var p=btn.dataset.csend.split("_");sendQ(p[0],true,p[1]);};});zone.querySelectorAll("textarea").forEach(function(ta){ta.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();var p=ta.id.slice(3).split("_");sendQ(p[0],true,p[1]);}});});}
+function hasChat(){for(var i=0;i<QUIZ.questions.length;i++){if(load("chat_"+QID+"_"+i,[]).length)return true;}return false;}
+function fallbackAns(txt){return "Hors connexion, voici l'essentiel du cours sur ce point : la thèse de Kant (devoir absolu de vérité, impératif catégorique) est réfutée par Constant (le devoir de vérité n'existe qu'envers ceux qui ont droit à la vérité). Consultez l'explication affichée sous la question.";}
+
+// ===== web search (français) =====
+function isFrUrl(u){return /(\.fr|fr\.wikipedia\.org|cairn\.info|philomag\.com|openedition\.org|hal\.science|erudit\.org|persee\.fr|classiques\.uqac\.ca)/i.test(u);}
+function searchWeb(q){
+function wiki(){return fetch("https://fr.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*").then(function(r){return r.json();}).then(function(j){return (j.query&&j.query.search||[]).slice(0,4).map(function(s){return ["Wikipédia (fr) : "+s.title,"https://fr.wikipedia.org/wiki/"+encodeURIComponent(s.title.replace(/ /g,"_"))];});}).catch(function(){return [];});}
+function openalex(){return fetch("https://api.openalex.org/works?search="+encodeURIComponent(q)+"&filter=language:fr&per-page=4").then(function(r){return r.json();}).then(function(j){return (j.results||[]).slice(0,4).map(function(w){return [w.display_name,(w.doi||w.id)+""];});}).catch(function(){return [];});}
+function ddg(){return fetch("https://api.duckduckgo.com/?q="+encodeURIComponent(q+" philosophie")+"&format=json&no_html=1&skip_disambig=1").then(function(r){return r.json();}).then(function(j){var out=[];if(j.AbstractURL&&isFrUrl(j.AbstractURL))out.push([j.Heading||"DuckDuckGo",j.AbstractURL]);(j.RelatedTopics||[]).forEach(function(t){if(t.FirstURL&&t.Text&&isFrUrl(t.FirstURL)&&out.length<4)out.push([t.Text.slice(0,60),t.FirstURL]);});return out;}).catch(function(){return [];});}
+return Promise.all([wiki(),openalex(),ddg()]).then(function(rs){var seen={},out=[];rs.forEach(function(list){list.forEach(function(s){var k=s[1];if(!seen[k]&&isFrUrl(s[1])){seen[k]=1;out.push(s);}});});return out.slice(0,7);});}
+
+// ===== exports =====
+function dl(name,txt){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));a.download=name;a.click();}
+function saveQA(){var out=QUIZ.title+"\n"+QUIZ.sub+"\n\n";for(var i=0;i<QUIZ.questions.length;i++){var ch=load("chat_"+QID+"_"+i,[]);if(!ch.length)continue;out+="Question : "+QUIZ.questions[st.order[i]].q+"\n";ch.forEach(function(c){out+="Question posée : "+c.q+"\nRéponse : "+mdPlain(c.a)+"\nPages consultées : "+(c.src||[]).map(function(s){return s[0]+" ("+s[1]+")";}).join(" ; ")+"\n\n";});}
+if(out.trim()===QUIZ.title.trim()+"\n"+QUIZ.sub.trim()){alert("Aucune question posée pour le moment.");return;}
+dl(dlBase()+"-QuestionsReponses.txt",out);}
+function saveResult(){var n=QUIZ.questions.length,pct=Math.round(st.score/n*100);var out=QUIZ.title+"\n"+QUIZ.sub+"\nScore : "+st.score+" / "+n+" ("+pct+"%)\n\n";
+QUIZ.questions.forEach(function(q,i){var a=st.answers[i];var good=q.type==="single"||q.type==="vf"?q.good:(q.type==="multi"?q.good.join(", "):(q.type==="match"?q.pairs.map(function(p){return p[0]+" → "+p[1];}).join(" ; "):(q.type==="cloze"?q.cloze.map(function(c){return c.ans[0];}).join(", "):q.good.join(", "))));var fb=q.type==="cloze"?q.fb:(q.type==="single"||q.type==="vf"?q.fb[q.good]:(q.type==="multi"?q.good.map(function(g){return q.fb[g];}).join(" "):q.fb));
+out+=(i+1)+". "+q.q+"\nRéponse donnée : "+(a?(Array.isArray(a.v)?a.v.join(", "):a.v):"-")+"\nRésultat : "+(a?(a.ok?"réussie ✔":"manquée ✖"):"-")+"\nRéponse attendue : "+good+"\nExplication : "+mdPlain(fb)+"\n\n";});
+out+="Questions posées et réponses obtenues :\n";
+var any=false;for(var i=0;i<QUIZ.questions.length;i++){var ch=load("chat_"+QID+"_"+i,[]);ch.forEach(function(c){any=true;out+="\n"+QUIZ.questions[st.order[i]].q+"\nQuestion posée : "+c.q+"\nRéponse : "+mdPlain(c.a)+"\nPages consultées : "+(c.src||[]).map(function(s){return s[0]+" ("+s[1]+")";}).join(" ; ")+"\n";});}
+if(!any)out+="aucune.\n";dl(dlBase()+"-Resultat.txt",out);}
+
+// ===== floating nav =====
+$("fup").onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
+$("fdn").onclick=function(){window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});};
+
+// ===== help =====
+function helpHTML(){return '<div class="card"><h3 style="color:var(--acc)">Aide</h3><div>'+md(load("qcm_help_"+QID,HELP_DEF))+'</div><button class="btn sec" onclick="this.closest(\'.card\').remove()">Fermer</button></div>';}
+window.addEventListener("load",function(){var app=$("app");app.insertAdjacentHTML("beforeend",'<p class="help" id="helplink">Aide</p>');$("helplink").onclick=function(){app.insertAdjacentHTML("afterbegin",helpHTML());window.scrollTo(0,0);};});
+
+// ===== cheat codes =====
+var clicks=0,lastC=0;
+$("qtitle").addEventListener("click",function(){var now=Date.now();clicks=(now-lastC<700)?clicks+1:1;lastC=now;if(clicks>=3){clicks=0;editMode();}});
+var vclicks=0,lastV=0;
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#val");if(!b)return;var now=Date.now();vclicks=(now-lastV<500)?vclicks+1:1;lastV=now;if(vclicks>=3){vclicks=0;quickFill();}});
+function quickFill(){QUIZ.questions.forEach(function(q,i){st.answers[i]={ok:Math.random()<0.5,v:[]};});st.score=st.answers.filter(function(a){return a.ok;}).length;st.done=true;renderScore();}
+
+// ===== edit mode =====
+function editMode(){var app=$("app");
+var qs=quotaState();
+var panel='<div id="editbox"><b>Mode édition</b><div class="kv">QCM : '+esc(QUIZ.title)+' — identifiant : '+QID+'<br>Jour : '+new Date().toISOString().slice(0,10)+'<br>Identifiant de l\'appareil : '+esc(DEV)+'<br>Adresse IP : '+esc(localStorage.getItem("qcm_ip")||"na")+'<br>Clé de comptage : '+esc(quotaKey()+'_'+hash(localStorage.getItem("qcm_ip")||"na"))+'<br>Plafond quotidien : 25 — utilisations du jour : '+qs.used+' ('+qs.pct+'%)<br>Restant : '+(25-qs.used)+'<br>Limite de session (questions posées) : illimitée dans la session</div>';
+panel+='<div class="edrow"><label>Titre<input type="text" id="etitle" value="'+esc(QUIZ.title)+'"></label><label>Sous-titre<input type="text" id="esub" value="'+esc(QUIZ.sub)+'"></label></div>';
+panel+='<label>Page d\'aide<br><textarea id="ehelp" rows="4">'+esc(load("qcm_help_"+QID,HELP_DEF))+'</textarea></label><div id="eqlist"></div>';
+panel+='<button class="btn" id="eapply">Appliquer les modifications</button><button class="btn sec" id="eaddq">+ Ajouter une question</button><button class="btn sec" id="edljson">Télécharger le QCM (JSON)</button><button class="btn sec" id="edlhtml">Télécharger le QCM (HTML)</button><button class="btn sec" id="eclose">Fermer</button></div>';
+app.insertAdjacentHTML("afterbegin",panel);renderEqList();
+$("eapply").onclick=applyEdits;$("eaddq").onclick=function(){QUIZ.questions.push({type:"single",q:"Nouvelle question",good:"",opts:["",""],"fb":{"":""},tags:[]});renderEqList();};
+$("eclose").onclick=function(){$("editbox").remove();};
+$("edljson").onclick=function(){applyEdits();dl(dlBase()+".json",JSON.stringify(QUIZ,null,2));};
+$("edlhtml").onclick=function(){applyEdits();var html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+html=html.replace(/<script>[\s\S]*?<\/script>\s*<\/body>/,"");
+var cur=document.querySelector("script").textContent;
+var body=document.documentElement.outerHTML;
+var quizLine=body.match(/var QUIZ = \{[\s\S]*?\};/);
+var out=body.replace(quizLine[0],"var QUIZ = "+JSON.stringify(QUIZ)+";").replace(/var HELP_DEF = [\s\S]*?;/,'var HELP_DEF = "'+load("qcm_help_"+QID,HELP_DEF).replace(/"/g,'\\"')+'";');
+dl(dlBase()+".html","<!DOCTYPE html>\n"+out);};
+}
+function renderEqList(){var el=$("eqlist");el.innerHTML="";QUIZ.questions.forEach(function(q,i){
+var d=document.createElement("div");d.className="kv";var good=q.type==="single"||q.type==="vf"?q.good:(q.type==="multi"?q.good.join("|"):q.good?q.good.join("|"):"");
+var opts=q.type==="match"?q.pairs.map(function(p){return p[0]+"="+p[1];}).join(";"):(q.opts||[]).join(";");
+d.innerHTML='<b>Q'+(i+1)+'</b> <button class="btn sec" data-del="'+i+'">Supprimer</button><br><label>Intitulé<input type="text" data-eq="'+i+'" value="'+esc(q.q)+'"></label><br><label>Réponses correctes (séparées par |)<input type="text" data-eg="'+i+'" value="'+esc(good)+'"></label><br><label>Options (séparées par ;)<input type="text" data-eo="'+i+'" value="'+esc(opts)+'"></label><br><label>Explication<textarea rows="2" data-ef="'+i+'">'+esc(q.type==="single"||q.type==="vf"?q.fb[q.good]:(q.type==="multi"?q.good.map(function(g){return q.fb[g];}).join(" "):q.fb))+'</textarea></label><br><label>Tags (virgules)<input type="text" data-et="'+i+'" value="'+esc((q.tags||[]).join(","))+'"></label>';
+el.appendChild(d);d.querySelector("button[data-del]").onclick=function(){QUIZ.questions.splice(i,1);renderEqList();};});}
+function applyEdits(){QUIZ.title=$("etitle").value;QUIZ.sub=$("esub").value;save("qcm_help_"+QID,$("ehelp").value);
+var el=$("eqlist");el.querySelectorAll("[data-eq]").forEach(function(inp){var i=+inp.dataset.eq;QUIZ.questions[i].q=inp.value;});
+el.querySelectorAll("[data-eg]").forEach(function(inp){var i=+inp.dataset.eg;var g=inp.value.split("|").filter(Boolean);if(QUIZ.questions[i].type==="multi"){QUIZ.questions[i].good=g;}else if(QUIZ.questions[i].type==="single"||QUIZ.questions[i].type==="vf"){QUIZ.questions[i].good=g[0];}else{QUIZ.questions[i].good=g;}});
+el.querySelectorAll("[data-eo]").forEach(function(inp){var i=+inp.dataset.eo;var o=inp.value.split(";").filter(Boolean);if(QUIZ.questions[i].type==="match"){QUIZ.questions[i].pairs=o.map(function(p){var t=p.split("=");return [t[0],t.slice(1).join("=")];});}else{QUIZ.questions[i].opts=o;if(QUIZ.questions[i].type==="vf"){}else{var fb={};(QUIZ.questions[i].good instanceof Array?[QUIZ.questions[i].good]:[QUIZ.questions[i].good]).concat(o).forEach(function(x){fb[x]=QUIZ.questions[i].fb&&QUIZ.questions[i].fb[x]||"";});QUIZ.questions[i].fb=fb;}}});
+el.querySelectorAll("[data-ef]").forEach(function(ta){var i=+ta.dataset.ef;var q=QUIZ.questions[i];if(q.type==="single"||q.type==="vf")q.fb[q.good]=ta.value;else if(q.type==="multi")q.good.forEach(function(g){q.fb[g]=ta.value;});else q.fb=ta.value;});
+el.querySelectorAll("[data-et]").forEach(function(inp){var i=+inp.dataset.et;QUIZ.questions[i].tags=inp.value.split(",").map(function(s){return s.trim();}).filter(Boolean);});
+document.getElementById('qtitle').textContent=QUIZ.title;document.title=QUIZ.title;document.getElementById('qsub').textContent=QUIZ.sub||'';startQ();}
+
+// ===== init =====
+document.getElementById('qtitle').textContent=QUIZ.title;document.title=QUIZ.title;document.getElementById('qsub').textContent=QUIZ.sub||'';
+startQ();
+</script>
+</body>
+</html>
