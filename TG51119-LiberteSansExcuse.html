@@ -106,7 +106,205 @@ button.ghost{background:var(--ink)}
 <div id="editor" class="hidden"><div class="panel" id="editpanel"></div></div>
 <div class="scrollbtns"><button onclick="scrollPage(0)" title="Revenir tout en haut du QCM" aria-label="Revenir tout en haut"><span class="arr">↑</span></button><button onclick="scrollPage(1)" title="Aller tout en bas du QCM" aria-label="Aller tout en bas"><span class="arr">↓</span></button></div>
 <script>
-var QUIZ = {"title":"L'homme est libre et sans excuse","sub":"TG5 — Séance du 19 novembre 2026","questions":[{"type":"single","name":"Texte 4 de Sartre : quelle est la thèse de l'auteur, et où se trouve-t-elle dans le texte ?","options":[{"text":"L'homme est libre et sans excuse ; la thèse se trouve à la fin du texte (il n'y a pas de règle : la thèse n'est pas toujours au début).","correct":true,"feedback":"La thèse de Sartre n'est pas une thèse sur la maladie : le malade (le tuberculeux) est un cas particulier, un exemple que prend Sartre pour un raisonnement qui conduit à une thèse générale sur l'homme et sur la liberté humaine. La thèse : l'homme est libre et sans excuse. Elle se trouve dans le texte à la fin : « Autrement dit, la maladie est une condition à l'intérieur de laquelle l'homme est de nouveau libre et sans excuse. Il a à prendre la responsabilité de sa maladie. » Ce qui est important, c'est l'idée de responsabilité. On voit ici qu'il n'y a pas de règle pour repérer la thèse : dans le texte de Kant, c'était la première phrase ; ici elle se situe à la fin : tout dépend du texte."},{"text":"La maladie conditionne la liberté humaine : sans maladie, pas de liberté ; elle se trouve au début du texte.","correct":false,"feedback":""},{"text":"La tuberculose est une maladie incurable ; la thèse est au milieu du texte.","correct":false,"feedback":""},{"text":"La médecine vaincra la maladie grâce au vaccin ; la thèse est dans le dernier mot.","correct":false,"feedback":""}]},{"type":"multi","name":"Pourquoi l'exemple choisi par Sartre, la tuberculose, rend-il le problème frappant ? (plusieurs réponses exactes)","options":[{"text":"C'est une maladie grave, incurable à l'époque de Sartre, un véritable fléau social qui a fait des millions de morts en Europe (pas une maladie bénigne comme un rhume ou une grippe).","correct":true,"feedback":"L'exemple aurait eu la même efficacité avec une grippe ou un rhume ? Non : Sartre prend la tuberculose, une maladie infectieuse (le bacille de Koch), contagieuse, qui a fait des ravages en Europe, comme une pandémie, des millions de morts, parce qu'il n'y avait pas de vaccin. Découvert dans les années 1920 (Pasteur / Chaussé... le vaccin a permis de la combattre), la maladie n'a disparu définitivement qu'à partir des années 1950 : il a fallu vacciner tout le monde, les populations étant souvent réfractaires par crainte et ignorance des théories médicales."},{"text":"Elle change totalement l'existence de celui qu'elle infecte : c'est tout son être et toute sa vie qui sont touchés, plus rien ne sera comme avant.","correct":true,"feedback":"Face à cette maladie, c'est tout mon être qui est touché, toute ma vie : je ne peux plus vivre comme avant. Ce n'est pas l'exemple d'une maladie bénigne qui passerait comme un rhume ; c'est l'exemple d'une maladie incurable qui change fondamentalement l'existence."},{"text":"C'est une maladie qui ne change rien à la vie du malade, elle est invisible.","correct":false,"feedback":""},{"text":"C'est la seule maladie qui existait à l'époque de Sartre.","correct":false,"feedback":""}]},{"type":"single","name":"Quelle métaphore Sartre utilise-t-il pour désigner le changement de l'existence du malade, et que signifie-t-elle ?","options":[{"text":"Le bouquet de fleurs : j'étais un bouquet de possibilités ; la maladie retire des fleurs (pas seulement des pétales), le bouquet est diminué, réduit à quelques éléments : j'ai moins de possibilités qu'avant.","correct":true,"feedback":"Pour illustrer le changement radical de l'existence, Sartre prend l'image du bouquet de fleurs : « j'étais un bouquet de possibilités ; on y note quelques fleurs, le bouquet reste dans le vase, diminué, réduit à quelques éléments ». Les fleurs retirées, ce sont les possibilités que la maladie m'enlève : je ne peux plus devenir acteur ou sportif (avec mes deux pneumothorax, l'insuffisance respiratoire, les poumons abîmés, les alvéoles détruites, laughed l'oxygène se transforme mal dans le sang, on s'essouffle, on a moins d'énergie). Le projet de vie, l'idéal, le sens que je donnais à mon existence se trouvent limités par la maladie."},{"text":"La malédiction : la maladie est un châtiment divin que le malade mérite.","correct":false,"feedback":""},{"text":"Le vase vide : le malade ne peut plus rien faire du tout, il n'a plus aucune possibilité.","correct":false,"feedback":""},{"text":"La fleur unique : la maladie rend l'existence plus simple et plus pure.","correct":false,"feedback":""}]},{"type":"single","name":"À quelle perspective du programme ce texte correspond-il, au moins dans son premier moment ?","options":[{"text":"La perspective de l'existence humaine : c'est toute l'existence, tout le sens de l'existence, qui est changée par la maladie ; rien ne sera plus comme avant pour cet individu.","correct":true,"feedback":"Il faut reprendre la perspective de l'existence humaine : le premier moment du texte, avec l'exemple que présente l'auteur, concerne l'existence humaine. C'est toute l'existence, tout le sens de l'existence, qui est changé par la maladie : rien ne sera plus comme avant pour cet individu à partir du moment où il est infecté. Réflexe de méthode : réfléchir au texte (ou à un sujet de dissertation) en fonction des perspectives du programme, comme appris en première."},{"text":"La perspective de la politique : la maladie est un problème de société que l'État doit résoudre.","correct":false,"feedback":""},{"text":"La perspective de la connaissance : la maladie est d'abord un problème médical et biologique.","correct":false,"feedback":""},{"text":"La perspective de la morale et de la politique : la maladie interdit de faire des promesses.","correct":false,"feedback":""}]},{"type":"single","name":"En quoi la liberté humaine est-elle doublement limitée par la maladie, selon le cours ?","options":[{"text":"D'une part la maladie agit comme une contrainte, une force extérieure à la volonté (liberté extérieure, de mouvement) ; d'autre part elle réduit les possibilités de vie et atteint la volonté elle-même : je ne peux plus vouloir comme avant (liberté intérieure).","correct":true,"feedback":"La liberté humaine est doublement limitée. D'une part, la maladie agit comme une contrainte, une force extérieure à la volonté de l'individu : elle le contraint à ne pas être celui qu'il voulait être (impossible de devenir sportif de haut niveau avec l'insuffisance respiratoire). C'est toute l'existence qui est affectée puisque la maladie est incurable. D'autre part, la maladie ne réduit pas seulement la liberté extérieure (la liberté de mouvement, physique) : elle atteint la liberté intérieure, la volonté elle-même. Ce n'est pas seulement que je ne peux plus agir ou faire comme avant, à cause des conséquences physiques sur le corps ; c'est que je ne peux plus vouloir comme avant : je ne peux plus vouloir les mêmes choses. La maladie affecte ma conscience, ma volonté."},{"text":"Elle ne limite que le corps, la volonté reste intacte et entière.","correct":false,"feedback":""},{"text":"Elle ne limite que la volonté, le corps n'est pas concerné.","correct":false,"feedback":""},{"text":"Elle ne limite rien : le malade garde exactement les mêmes possibilités qu'avant.","correct":false,"feedback":""}]},{"type":"single","name":"Pourquoi la maladie pose-t-elle un problème existentiel et moral, et pas seulement médical ?","options":[{"text":"Parce qu'elle affecte le sens même que je peux donner à mon existence et qu'elle réduit le libre arbitre : la liberté même de vouloir, de ne pas vouloir ou de vouloir le contraire de ce que ma conscience et ma raison me recommandent.","correct":true,"feedback":"La maladie n'est pas seulement un problème médical ou biologique (comment guérir, comment atténuer les conséquences physiques : à l'époque il y avait des traitements, comme enfoncer une aiguille dans le poumon pour évacuer l'air stocké dans les tissus pulmonaires, mais des traitements douloureux et inefficaces). C'est aussi un problème existentiel : la maladie affecte le sens même que je peux donner à mon existence. Puisque je ne peux plus vouloir les mêmes choses qu'avant, ma liberté de vouloir se trouve réduite : or la liberté de vouloir, de ne pas vouloir, ou de vouloir le contraire de ce que ma conscience et ma raison me recommandent, c'est le libre arbitre. Le problème n'est donc pas simplement physique : il est existentiel, donc moral."},{"text":"Parce que la médecine de l'époque était incapable de la soigner, et rien d'autre.","correct":false,"feedback":""},{"text":"Parce que les malades refusent les vaccins par ignorance.","correct":false,"feedback":""},{"text":"Parce qu'il faut toujours recommencer les mêmes traitements, ce qui est fatigant.","correct":false,"feedback":""}]},{"type":"short","name":"Comment appelle-t-on la liberté de vouloir, de ne pas vouloir, ou de vouloir le contraire de ce que ma conscience et ma raison me recommandent ?","answers":["le libre arbitre","libre arbitre","le libre-arbitre","libre-arbitre"],"feedback":"Le libre arbitre : c'est la liberté de vouloir ou de ne pas vouloir, ou de vouloir le contraire de ce que ma conscience et ma raison me recommandent. La tuberculose de l'exemple réduit notre libre arbitre puisqu'elle affecte notre liberté même de vouloir. L'analyse de l'exemple conduit donc à comprendre que le problème posé n'est pas simplement physique ou médical, mais existentiel, donc moral."},{"type":"single","name":"Dans le deuxième paragraphe, que fait Sartre et comment commence-t-il son raisonnement ?","options":[{"text":"Il discute, il examine l'exemple qu'il vient de présenter ; il commence par une concession (« il est vrai de dire qu'on émousse ses possibilités »), avant le « mais » qui marque l'opposition.","correct":true,"feedback":"Comme Kant dans le deuxième moment du texte précédent, Sartre, dans le deuxième paragraphe, réfléchit à l'exemple qu'il vient de présenter : il le discute, il l'examine, pour lui-même mais aussi pour le lecteur (il nous fait réfléchir en même temps). Il commence par faire une concession, de même que Kant écrivait « sans doute » : « il est vrai de dire qu'on émousse ses possibilités ». Puis vient le « mais » : « mais il est aussi vrai de dire que j'y renonce, ou que je m'y cramponne, ou que je ne veux pas voir qu'elles me sont ôtées, ou que je me soumets à un régime systématique pour les reconquérir. » C'est un raisonnement concessif : accorder d'abord, pour mieux défendre ensuite sa thèse. Remarque de méthode : le but du raisonnement (le dépassement : la situation nouvelle quoi que venue du dehors doit être vécue, c'est-à-dire assumée dans un dépassement) est donné en premier dans le texte ; mais du point de vue du raisonnement, le but, comme tout but, est à la fin : on ne peut pas expliquer un texte en commençant par la fin, il faut être méthodique."},{"text":"Il conclut son raisonnement en rappelant la thèse : l'homme est libre et sans excuse.","correct":false,"feedback":""},{"text":"Il présente un nouvel exemple : un autre malade, guéri cette fois.","correct":false,"feedback":""},{"text":"Il raconte sa propre expérience de la maladie, dans un récit autobiographique.","correct":false,"feedback":""}]}]};
+var QUIZ = {
+ "title": "L'homme est libre et sans excuse",
+ "sub": "TG5 — Séance du 19 novembre 2026",
+ "questions": [
+  {
+   "type": "single",
+   "name": "Texte 4 de Sartre : quelle est la thèse de l'auteur, et où se trouve-t-elle dans le texte ?",
+   "options": [
+    {
+     "text": "L'homme est libre et sans excuse ; la thèse se trouve à la fin du texte (il n'y a pas de règle : la thèse n'est pas toujours au début).",
+     "correct": true,
+     "feedback": "La thèse de Sartre n'est pas une thèse sur la maladie : le malade (le tuberculeux) est un cas particulier, un exemple que prend Sartre pour un raisonnement qui conduit à une thèse générale sur l'homme et sur la liberté humaine. La thèse : l'homme est libre et sans excuse. Elle se trouve dans le texte à la fin : « Autrement dit, la maladie est une condition à l'intérieur de laquelle l'homme est de nouveau libre et sans excuse. Il a à prendre la responsabilité de sa maladie. » Ce qui est important, c'est l'idée de responsabilité. On voit ici qu'il n'y a pas de règle pour repérer la thèse : dans le texte de Kant, c'était la première phrase ; ici elle se situe à la fin : tout dépend du texte."
+    },
+    {
+     "text": "La maladie conditionne la liberté humaine : sans maladie, pas de liberté ; elle se trouve au début du texte.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "La tuberculose est une maladie incurable ; la thèse est au milieu du texte.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "La médecine vaincra la maladie grâce au vaccin ; la thèse est dans le dernier mot.",
+     "correct": false,
+     "feedback": ""
+    }
+   ]
+  },
+  {
+   "type": "multi",
+   "name": "Pourquoi l'exemple choisi par Sartre, la tuberculose, rend-il le problème frappant ? (plusieurs réponses exactes)",
+   "options": [
+    {
+     "text": "C'est une maladie grave, incurable à l'époque de Sartre, un véritable fléau social qui a fait des millions de morts en Europe (pas une maladie bénigne comme un rhume ou une grippe).",
+     "correct": true,
+     "feedback": "L'exemple aurait eu la même efficacité avec une grippe ou un rhume ? Non : Sartre prend la tuberculose, une maladie infectieuse (le bacille de Koch), contagieuse, qui a fait des ravages en Europe, comme une pandémie, des millions de morts, parce qu'il n'y avait pas de vaccin. Découvert dans les années 1920 (Pasteur / Chaussé... le vaccin a permis de la combattre), la maladie n'a disparu définitivement qu'à partir des années 1950 : il a fallu vacciner tout le monde, les populations étant souvent réfractaires par crainte et ignorance des théories médicales."
+    },
+    {
+     "text": "Elle change totalement l'existence de celui qu'elle infecte : c'est tout son être et toute sa vie qui sont touchés, plus rien ne sera comme avant.",
+     "correct": true,
+     "feedback": "Face à cette maladie, c'est tout mon être qui est touché, toute ma vie : je ne peux plus vivre comme avant. Ce n'est pas l'exemple d'une maladie bénigne qui passerait comme un rhume ; c'est l'exemple d'une maladie incurable qui change fondamentalement l'existence."
+    },
+    {
+     "text": "C'est une maladie qui ne change rien à la vie du malade, elle est invisible.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "C'est la seule maladie qui existait à l'époque de Sartre.",
+     "correct": false,
+     "feedback": ""
+    }
+   ]
+  },
+  {
+   "type": "single",
+   "name": "Quelle métaphore Sartre utilise-t-il pour désigner le changement de l'existence du malade, et que signifie-t-elle ?",
+   "options": [
+    {
+     "text": "Le bouquet de fleurs : j'étais un bouquet de possibilités ; la maladie retire des fleurs (pas seulement des pétales), le bouquet est diminué, réduit à quelques éléments : j'ai moins de possibilités qu'avant.",
+     "correct": true,
+     "feedback": "Pour illustrer le changement radical de l'existence, Sartre prend l'image du bouquet de fleurs : « j'étais un bouquet de possibilités ; on y note quelques fleurs, le bouquet reste dans le vase, diminué, réduit à quelques éléments ». Les fleurs retirées, ce sont les possibilités que la maladie m'enlève : je ne peux plus devenir acteur ou sportif (avec mes deux pneumothorax, l'insuffisance respiratoire, les poumons abîmés, les alvéoles détruites, laughed l'oxygène se transforme mal dans le sang, on s'essouffle, on a moins d'énergie). Le projet de vie, l'idéal, le sens que je donnais à mon existence se trouvent limités par la maladie."
+    },
+    {
+     "text": "La malédiction : la maladie est un châtiment divin que le malade mérite.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "Le vase vide : le malade ne peut plus rien faire du tout, il n'a plus aucune possibilité.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "La fleur unique : la maladie rend l'existence plus simple et plus pure.",
+     "correct": false,
+     "feedback": ""
+    }
+   ]
+  },
+  {
+   "type": "single",
+   "name": "À quelle perspective du programme ce texte correspond-il, au moins dans son premier moment ?",
+   "options": [
+    {
+     "text": "La perspective de l'existence humaine : c'est toute l'existence, tout le sens de l'existence, qui est changée par la maladie ; rien ne sera plus comme avant pour cet individu.",
+     "correct": true,
+     "feedback": "Il faut reprendre la perspective de l'existence humaine : le premier moment du texte, avec l'exemple que présente l'auteur, concerne l'existence humaine. C'est toute l'existence, tout le sens de l'existence, qui est changé par la maladie : rien ne sera plus comme avant pour cet individu à partir du moment où il est infecté. Réflexe de méthode : réfléchir au texte (ou à un sujet de dissertation) en fonction des perspectives du programme, comme appris en première."
+    },
+    {
+     "text": "La perspective de la politique : la maladie est un problème de société que l'État doit résoudre.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "La perspective de la connaissance : la maladie est d'abord un problème médical et biologique.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "La perspective de la morale et de la politique : la maladie interdit de faire des promesses.",
+     "correct": false,
+     "feedback": ""
+    }
+   ]
+  },
+  {
+   "type": "single",
+   "name": "En quoi la liberté humaine est-elle doublement limitée par la maladie, selon le cours ?",
+   "options": [
+    {
+     "text": "D'une part la maladie agit comme une contrainte, une force extérieure à la volonté (liberté extérieure, de mouvement) ; d'autre part elle réduit les possibilités de vie et atteint la volonté elle-même : je ne peux plus vouloir comme avant (liberté intérieure).",
+     "correct": true,
+     "feedback": "La liberté humaine est doublement limitée. D'une part, la maladie agit comme une contrainte, une force extérieure à la volonté de l'individu : elle le contraint à ne pas être celui qu'il voulait être (impossible de devenir sportif de haut niveau avec l'insuffisance respiratoire). C'est toute l'existence qui est affectée puisque la maladie est incurable. D'autre part, la maladie ne réduit pas seulement la liberté extérieure (la liberté de mouvement, physique) : elle atteint la liberté intérieure, la volonté elle-même. Ce n'est pas seulement que je ne peux plus agir ou faire comme avant, à cause des conséquences physiques sur le corps ; c'est que je ne peux plus vouloir comme avant : je ne peux plus vouloir les mêmes choses. La maladie affecte ma conscience, ma volonté."
+    },
+    {
+     "text": "Elle ne limite que le corps, la volonté reste intacte et entière.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "Elle ne limite que la volonté, le corps n'est pas concerné.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "Elle ne limite rien : le malade garde exactement les mêmes possibilités qu'avant.",
+     "correct": false,
+     "feedback": ""
+    }
+   ]
+  },
+  {
+   "type": "single",
+   "name": "Pourquoi la maladie pose-t-elle un problème existentiel et moral, et pas seulement médical ?",
+   "options": [
+    {
+     "text": "Parce qu'elle affecte le sens même que je peux donner à mon existence et qu'elle réduit le libre arbitre : la liberté même de vouloir, de ne pas vouloir ou de vouloir le contraire de ce que ma conscience et ma raison me recommandent.",
+     "correct": true,
+     "feedback": "La maladie n'est pas seulement un problème médical ou biologique (comment guérir, comment atténuer les conséquences physiques : à l'époque il y avait des traitements, comme enfoncer une aiguille dans le poumon pour évacuer l'air stocké dans les tissus pulmonaires, mais des traitements douloureux et inefficaces). C'est aussi un problème existentiel : la maladie affecte le sens même que je peux donner à mon existence. Puisque je ne peux plus vouloir les mêmes choses qu'avant, ma liberté de vouloir se trouve réduite : or la liberté de vouloir, de ne pas vouloir, ou de vouloir le contraire de ce que ma conscience et ma raison me recommandent, c'est le libre arbitre. Le problème n'est donc pas simplement physique : il est existentiel, donc moral."
+    },
+    {
+     "text": "Parce que la médecine de l'époque était incapable de la soigner, et rien d'autre.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "Parce que les malades refusent les vaccins par ignorance.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "Parce qu'il faut toujours recommencer les mêmes traitements, ce qui est fatigant.",
+     "correct": false,
+     "feedback": ""
+    }
+   ]
+  },
+  {
+   "type": "short",
+   "name": "Comment appelle-t-on la liberté de vouloir, de ne pas vouloir, ou de vouloir le contraire de ce que ma conscience et ma raison me recommandent ?",
+   "answers": [
+    "le libre arbitre",
+    "libre arbitre",
+    "le libre-arbitre",
+    "libre-arbitre"
+   ],
+   "feedback": "Le libre arbitre : c'est la liberté de vouloir ou de ne pas vouloir, ou de vouloir le contraire de ce que ma conscience et ma raison me recommandent. La tuberculose de l'exemple réduit notre libre arbitre puisqu'elle affecte notre liberté même de vouloir. L'analyse de l'exemple conduit donc à comprendre que le problème posé n'est pas simplement physique ou médical, mais existentiel, donc moral."
+  },
+  {
+   "type": "single",
+   "name": "Dans le deuxième paragraphe, que fait Sartre et comment commence-t-il son raisonnement ?",
+   "options": [
+    {
+     "text": "Il discute, il examine l'exemple qu'il vient de présenter ; il commence par une concession (« il est vrai de dire qu'on émousse ses possibilités »), avant le « mais » qui marque l'opposition.",
+     "correct": true,
+     "feedback": "Comme Kant dans le deuxième moment du texte précédent, Sartre, dans le deuxième paragraphe, réfléchit à l'exemple qu'il vient de présenter : il le discute, il l'examine, pour lui-même mais aussi pour le lecteur (il nous fait réfléchir en même temps). Il commence par faire une concession, de même que Kant écrivait « sans doute » : « il est vrai de dire qu'on émousse ses possibilités ». Puis vient le « mais » : « mais il est aussi vrai de dire que j'y renonce, ou que je m'y cramponne, ou que je ne veux pas voir qu'elles me sont ôtées, ou que je me soumets à un régime systématique pour les reconquérir. » C'est un raisonnement concessif : accorder d'abord, pour mieux défendre ensuite sa thèse. Remarque de méthode : le but du raisonnement (le dépassement : la situation nouvelle quoi que venue du dehors doit être vécue, c'est-à-dire assumée dans un dépassement) est donné en premier dans le texte ; mais du point de vue du raisonnement, le but, comme tout but, est à la fin : on ne peut pas expliquer un texte en commençant par la fin, il faut être méthodique."
+    },
+    {
+     "text": "Il conclut son raisonnement en rappelant la thèse : l'homme est libre et sans excuse.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "Il présente un nouvel exemple : un autre malade, guéri cette fois.",
+     "correct": false,
+     "feedback": ""
+    },
+    {
+     "text": "Il raconte sa propre expérience de la maladie, dans un récit autobiographique.",
+     "correct": false,
+     "feedback": ""
+    }
+   ]
+  }
+ ]
+};
 (function(o){for(var k in o){var v=o[k];if(typeof v==='string'){o[k]=nbsp(v);}else if(v&&typeof v==='object'){(function w(x){for(var j in x){var y=x[j];if(typeof y==='string'){x[j]=nbsp(y);}else if(y&&typeof y==='object'){w(y);}}})(v);}}})(QUIZ);
 var HELP_DEF = "## Comment fonctionne ce QCM ?\n\n**Déroulement.** Le QCM présente les questions une par une. Choisissez votre réponse puis cliquez sur **Valider** : un encart affiche alors « Réponse acceptée. » ou « Réponse incorrecte. » avec l'explication du cours. La barre de progression en haut indique votre avancement.\n\n**Types de questions.** Cinq formes possibles : choix unique (une seule bonne réponse), choix multiple (plusieurs bonnes réponses), réponse courte (tapez votre réponse, les variantes proches sont acceptées), association (relier chaque élément à sa définition) et texte à trous (complétez la phrase). Dans les questions à trous et les réponses courtes, la touche **Entrée** valide directement la réponse.\n\n**Écran de score.** À la fin, votre score s'affiche accompagné d'un bilan de votre performance : une analyse d'ensemble de votre performance (score, types d'erreurs), sans conseil ni recommandation.\n\n## L'écran « Revoir les réponses du QCM »\n\nDepuis l'écran de score, le bouton **Revoir les réponses du QCM** affiche le récapitulatif complet : pour chaque question, votre réponse, la bonne réponse mise en évidence et l'explication du cours.\n\n**Poser une question.** Sous chaque question du récapitulatif, le bouton **Poser une question** ouvre une recherche : la réponse est cherchée dans des sources en ligne (des pages consultées sont indiquées sous chaque réponse). Vous pouvez poser **plusieurs questions successives** : elles s'empilent les unes sous les autres et restent enregistrées dans le navigateur, même après avoir fermé la page. La touche Entrée envoie la question, le bouton **Réduire** referme la conversation.\n\n**Enregistrer.** Deux exports sont possibles :\n- **Enregistrer les questions et réponses (texte)** (en haut du récapitulatif) : enregistre uniquement les questions que vous avez posées et les réponses obtenues.\n- **Enregistrer mon résultat** (en bas de page) : enregistre tout votre résultat (chaque question, votre réponse, la réponse attendue, l'explication du cours) ainsi que toutes les questions posées et les réponses obtenues.\n\nLes fichiers obtenus sont des fichiers texte que vous pouvez conserver, imprimer ou consulter plus tard.\n\n## Apparence et navigation\n\n- Le menu défilant en haut à droite change l'apparence du QCM : plusieurs thèmes, dont le thème Pronote (par défaut) et un mode nuit. Votre choix est mémorisé par le navigateur.\n- Les deux boutons ronds à droite de l'écran permettent de **remonter tout en haut** (flèche du haut) ou de **descendre tout en bas** (flèche du bas) du QCM.\n- Chaque appareil dispose d'une **limite quotidienne d'utilisation** pour un QCM donné : au-delà, les recherches de réponses ne sont plus possibles jusqu'au lendemain, mais le QCM reste utilisable.";
 var HELP=lsGet("qcm_help_"+qid(),HELP_DEF);
@@ -767,3 +965,159 @@ function openEditor(){
         h+='<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px">';
         h+='<span class="lbl">Option '+(j+1)+'</span>';
         h+='<input type="text" id="eo'+k+'_'+j+'" value="'+esc(o.text)+'">';
+        h+='<label><input type="'+(q.type==='single'?'radio':'checkbox')+'" id="ec'+k+'_'+j+'" '+(o.correct?'checked':'')+' onchange="singleFix('+k+','+j+')"> Bonne réponse</label> ';
+        h+='<span class="lbl">Explication (feedback)</span><textarea rows="2" id="ef'+k+'_'+j+'">'+esc(o.feedback)+'</textarea>';
+        h+='<button class="mini" onclick="delOpt('+k+','+j+')">Retirer cette option</button></div>';
+      });
+      h+='<button class="mini" onclick="addOpt('+k+')">Ajouter une option</button>';
+    }else if(q.type==='short'){
+      h+='<span class="lbl">Réponses acceptées (séparées par des points-virgules)</span><input type="text" id="ea'+k+'" value="'+esc(q.answers.join(' ; '))+'">';
+      h+='<span class="lbl">Explication</span><textarea rows="3" id="ef'+k+'">'+esc(q.feedback)+'</textarea>';
+    }else if(q.type==='matching'){
+      q.pairs.forEach(function(pr,j){
+        h+='<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px"><input type="text" id="epq'+k+'_'+j+'" value="'+esc(pr.q)+'"> <input type="text" id="epa'+k+'_'+j+'" value="'+esc(pr.a)+'"> <button class="mini" onclick="delPair('+k+','+j+')">Retirer</button></div>';
+      });
+      h+='<button class="mini" onclick="addPair('+k+')">Ajouter une paire</button>';
+    }else{
+      h+='<span class="lbl">Texte à trous (syntaxe {1:SHORTANSWER:=réponse~~variante})</span><textarea rows="4" id="eq'+k+'">'+esc(q.segs.map(clozeRaw).join(''))+'</textarea>';
+    }
+    h+='</div>';
+  });
+  h+='<button class="ghost" onclick="addQ()">Ajouter une question (choix unique)</button><br>';
+  h+='<div class="eq"><span class="lbl">Page d\'aide (affichée par le bouton « ? »)</span><textarea rows="8" id="ehelp">'+esc(HELP)+'</textarea></div>';
+  h+='<button onclick="applyEdit()">Appliquer les modifications</button> ';
+  h+='<button class="ghost" onclick="downloadJson()">Télécharger le QCM (JSON)</button> ';
+  h+='<button class="ghost" onclick="downloadHtml()">Télécharger le QCM (HTML)</button> ';
+  h+='<button class="danger" onclick="document.getElementById(\'editor\').classList.add(\'hidden\')">Fermer sans appliquer</button>';
+  h+=quotaPanelHtml();
+  p.innerHTML=h;
+  document.getElementById('editor').classList.remove('hidden');
+}
+/* Panneau d'information sur la limite d'utilisation (affiché en tête et en pied du mode édition) */
+function quotaPanelHtml(){
+  var used=AI_DAILY_MAX-quotaLeft();
+  var left=Math.max(0,AI_DAILY_MAX-used);
+  var pct=Math.min(100,Math.round(100*used/AI_DAILY_MAX));
+  var h='<div class="eq" style="border:1px solid var(--line);padding:10px;margin:10px 0">';
+  h+='<strong>Limite d\'utilisation — données prises en compte</strong>';
+  h+='<p style="margin:6px 0">QCM : '+esc(QUIZ.title)+' (identifiant : '+qid()+')<br>';
+  h+='Jour : '+dayKey()+' — Identifiant de l\'appareil : '+esc(devId())+' — Adresse IP : '+esc(AI_IP)+'<br>';
+  h+='Clé de comptage : '+esc(quotaKey())+'</p>';
+  h+='<p style="margin:6px 0">Plafond : '+AI_DAILY_MAX+' utilisations par jour / appareil / IP / QCM — ';
+  h+='<strong>Niveau atteint : '+used+' / '+AI_DAILY_MAX+' ('+pct+'%)</strong> — Restant au total : <strong>'+left+'</strong></p>';
+  h+='<div style="background:var(--line);height:8px;border-radius:4px;overflow:hidden"><div style="background:var(--accent,#4a7);height:8px;width:'+pct+'%"></div></div>';
+  h+='<p style="margin:6px 0">Limite de session : '+AI_MAX+' questions — posées dans cette session : '+st.ai+'</p>';
+  h+='</div>';
+  return h;
+}
+function clozeRaw(seg){
+  return seg.t!==undefined?seg.t:'{1:SHORTANSWER:='+seg.blank.join('~~')+'}';
+}
+function singleFix(k,j){
+  if(QUIZ.questions[k].type!=='single')return;
+  QUIZ.questions[k].options.forEach(function(o,x){if(x!==j)document.getElementById('ec'+k+'_'+x).checked=false;});
+}
+function delQ(k){if(confirm('Supprimer cette question ?')){QUIZ.questions.splice(k,1);openEditor();}}
+function delOpt(k,j){QUIZ.questions[k].options.splice(j,1);openEditor();}
+function addOpt(k){QUIZ.questions[k].options.push({text:'Nouvelle option',correct:false,feedback:''});openEditor();}
+function delPair(k,j){QUIZ.questions[k].pairs.splice(j,1);openEditor();}
+function addPair(k){QUIZ.questions[k].pairs.push({q:'Élément',a:'Associé'});openEditor();}
+function addQ(){QUIZ.questions.push({type:'single',name:'Nouvelle question',options:[{text:'Bonne réponse',correct:true,feedback:''},{text:'Mauvaise réponse 1',correct:false,feedback:''},{text:'Mauvaise réponse 2',correct:false,feedback:''},{text:'Mauvaise réponse 3',correct:false,feedback:''}]});openEditor();}
+
+function applyEdit(){
+  QUIZ.title=document.getElementById('etitle').value||QUIZ.title;
+  var nh=document.getElementById('ehelp');
+  if(nh){HELP=nh.value;lsSet('qcm_help_'+qid(),HELP);}
+  document.getElementById('qtitle').textContent=QUIZ.title;
+  document.title=QUIZ.title;
+  QUIZ.sub=document.getElementById('esub').value||'';
+  document.getElementById('qsub').textContent=QUIZ.sub;
+  QUIZ.questions.forEach(function(q,k){
+    if(q.type==='single'||q.type==='multi'){
+      q.name=document.getElementById('eq'+k).value;
+      q.options.forEach(function(o,j){
+        o.text=document.getElementById('eo'+k+'_'+j).value;
+        o.correct=!!document.getElementById('ec'+k+'_'+j).checked;
+        o.feedback=document.getElementById('ef'+k+'_'+j).value;
+      });
+    }else if(q.type==='short'){
+      q.name=document.getElementById('eq'+k).value;
+      q.answers=document.getElementById('ea'+k).value.split(';').map(function(s){return s.trim();}).filter(Boolean);
+      q.feedback=document.getElementById('ef'+k).value;
+    }else if(q.type==='matching'){
+      q.name=document.getElementById('eq'+k).value;
+      q.pairs.forEach(function(p,j){
+        p.q=document.getElementById('epq'+k+'_'+j).value;
+        p.a=document.getElementById('epa'+k+'_'+j).value;
+      });
+    }else{
+      var raw=document.getElementById('eq'+k).value;
+      var segs=[],i=0,re=/\{1:(?:SHORTANSWER|MULTICHOICE|NUMERICAL):([^}]*)\}/g,m;
+      while((m=re.exec(raw))!==null){
+        if(m.index>i)segs.push({t:raw.slice(i,m.index)});
+        segs.push({blank:m[1].split(/~~|~/).map(function(a){return a.replace(/^=/,'').trim();})});
+        i=re.lastIndex;
+      }
+      if(i<raw.length)segs.push({t:raw.slice(i)});
+      q.segs=segs;
+    }
+  });
+  document.getElementById('editor').classList.add('hidden');
+  st.i=Math.min(st.i,QUIZ.questions.length-1);st.score=0;st.clicks=[];render();
+}
+/* Nom de fichier des téléchargements : ClasseMoisJour-Notion (ex. TG51116-ImperatifCategorique.html).
+   Classe extraite du sous-titre ou du titre ; mois et jour extraits de la date de la séance
+   dans le sous-titre (sinon date du jour) ; notion = dernière partie du titre, sans accents,
+   sans petits mots (l', le, de, …), chaque mot commençant par une majuscule. */
+function dlBase(){
+  var t=QUIZ.title||'qcm',sub=QUIZ.sub||'';
+  var m=sub.match(/([A-Z]{2,4}\d(?:\/[A-Z]{2,4}\d)*)/)||t.match(/([A-Z]{2,4}\d)/);
+  var cls=m?m[1].replace(/[^A-Za-z0-9]/g,''):'';
+  var mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var dm=sub.toLowerCase().match(/(\d{1,2})(?:er)?\s+([a-zéû]+)/);
+  var mo=dm?mois.indexOf(dm[2]):-1,mmdd;
+  if(dm&&mo>=0){mmdd=('0'+(mo+1)).slice(-2)+('0'+parseInt(dm[1],10)).slice(-2);}
+  else{var d=new Date();mmdd=('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);}
+  var notion=t.split(/ : | - | — /).pop().trim();
+  var stop={l:1,d:1,n:1,s:1,j:1,le:1,la:1,les:1,de:1,du:1,des:1,un:1,une:1,a:1,au:1,aux:1,et:1,en:1,y:1,ce:1,cet:1,cette:1,que:1,qui:1,est:1,il:1,elle:1,on:1,comme:1,autre:1,autres:1};
+  var slug=notion.replace(/[\u0027\u2019]/g,' ');
+  try{slug=slug.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){}
+  slug=slug.split(/[^A-Za-z0-9]+/).filter(function(w){return w&&!stop[w.toLowerCase()];}).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join('');
+  if(!slug)slug=t.replace(/[^A-Za-z0-9]/g,'')||'qcm';
+  return (cls?cls:'')+mmdd+'-'+slug;
+}
+function downloadJson(){
+  var blob=new Blob([JSON.stringify(QUIZ,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=dlBase()+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+}
+/* Enregistre la page HTML complète avec le QCM modifié :
+   exige que la déclaration « var QUIZ = {...}; » occupe une ligne unique. */
+function downloadHtml(){
+  applyEdit();
+  var sc=document.getElementsByTagName('script'),si=-1;
+  for(var i=0;i<sc.length;i++){if(sc[i].textContent.indexOf('var QUIZ = ')>=0){si=i;break;}}
+  if(si<0){alert('Enregistrement impossible : script du QCM introuvable.');return;}
+  var lines=sc[si].textContent.split('\n'),done=false;
+  for(var L=0;L<lines.length;L++){
+    if(lines[L].indexOf('var QUIZ = ')===0){lines[L]='var QUIZ = '+JSON.stringify(QUIZ)+';';done=true;break;}
+  }
+  if(!done){alert('Enregistrement impossible : la déclaration du QCM doit rester sur une ligne unique.');return;}
+  for(var L2=0;L2<lines.length;L2++){
+    if(lines[L2].indexOf('var HELP_DEF = ')===0){lines[L2]='var HELP_DEF = '+JSON.stringify(HELP)+';';break;}
+  }
+  var clone=document.documentElement.cloneNode(true);
+  clone.getElementsByTagName('script')[si].textContent=lines.join('\n');
+  var c=clone.querySelector('#quizcard'); if(c)c.innerHTML='';
+  var ed=clone.querySelector('#editor'); if(ed){ed.classList.add('hidden');var ep=clone.querySelector('#editpanel');if(ep)ep.innerHTML='';}
+  var blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=dlBase()+'.html';
+  document.body.appendChild(a);a.click();a.remove();
+}
+render();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="2FLsGifNUXOfV3HbBEvPfg==" data-cf-beacon='{"version":"2024.11.0","token":"36b4216ae2dc4d5488c249161e71fe1e","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
