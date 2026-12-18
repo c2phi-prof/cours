@@ -237,7 +237,7 @@ const M = {doc:"application/vnd.google-apps.document",sheet:"application/vnd.goo
 const TLAB = {doc:"Docs",sheet:"Tableurs",slide:"Diaporama",html:"Apps",form:"Questionnaires"};
 const TCOL = {doc:"#dbe7fd",sheet:"#d7f0dd",slide:"#fdeccc",html:"#ece0fb",form:"#e6dcf7"};
 const VLAB = {public:"🌐 Public",private:"🔒 Privé",archived:"🗄 Archivé"};
-const SOURCES = [["pinned","Mes épingles"],["github","GitHub"],["all","Tout Drive"],["mine","Mon Drive"],["shared","Partagés avec moi"],["f:1E0ynU5yTGcSG8KLSWFYth0US-uNp7D8d","C2phi > Docs"],["f:1ky9XPmYAvkPB_EHrp5Eo_hq0Xqk9cKs4","_PLAY 🎮"],["starred","Suivis ★"]];
+const SOURCES = [["pinned","Mes épingles"],["github","GitHub"],["all","Tout Drive"],["mine","Mon Drive"],["shared","Partagés avec moi"],["f:1E0ynU5yTGcSG8KLSWFYth0US-uNp7D8d","C2phi > Docs"],["f:1mby8KTdvfea0g8bZYYnL74yQbLlQG9MI","QCM"],["f:1ky9XPmYAvkPB_EHrp5Eo_hq0Xqk9cKs4","_PLAY 🎮"],["starred","Suivis ★"]];
 const VISF = [["any","Toutes visibilités"],["public","Publiques"],["private","Privées"],["archived","Archivées"]];
 const TYPES = [["all","Tout"],["doc","Docs"],["sheet","Tableurs"],["slide","Diaporama"],["form","Questionnaires"],["html","Apps"]];
 const WALLS = ["", "#f4efe6", "#e8f0ff", "#1d2b3a", "#2a1a2e", "linear-gradient(135deg,#ffecd2,#fcb69f)", "linear-gradient(135deg,#a1c4fd,#c2e9fb)", "linear-gradient(135deg,#d4fc79,#96e6a1)", "linear-gradient(135deg,#232526,#414345)", "linear-gradient(135deg,#c2185b,#512da8)"];
@@ -252,7 +252,10 @@ const isGh = id => meta(id).source === "github";
 // Dépôts GitHub publiés en site web (GitHub Pages) : les autres fichiers HTML ne sont pas des pages web et sont exclus.
 const GH_PAGES = new Set(["https-github.com-c2phi-prof-play", "home", "machine", "cours", "Carte", "Blog", "Machine-abstraite"]);
 function ghFix(o) { for (const [id, p] of Object.entries(o)) { const m = p?.meta; if (m?.source !== "github") continue; if (!GH_PAGES.has(m.repo) || !m.path) { delete o[id]; continue; } m.viewUrl = "https://c2phi-prof.github.io/" + encodeURIComponent(m.repo) + "/" + m.path.split("/").map(encodeURIComponent).join("/"); } return o; }
-const badgeOf = id => isGh(id) ? "GitHub" : TLAB[kind(meta(id).mimeType)];
+// Dossier Drive « QCM » (C2phi > Docs > QCM) : ses pages HTML comptent comme Questionnaires
+const QCM_DIRS = new Set(["1mby8KTdvfea0g8bZYYnL74yQbLlQG9MI"]);
+const typeOf = m => m && m.mimeType === M.html && QCM_DIRS.has(m.parentId) ? "form" : kind(m?.mimeType);
+const badgeOf = id => isGh(id) ? "GitHub" : TLAB[typeOf(meta(id))];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => typeof u === "string" && u.startsWith("https://") ? u : "#";
@@ -351,7 +354,11 @@ async function setVis(id, v) { const p = pinOf(id); p.vis = v; await sync(id); r
 
 function buildQuery() {
   const ts = S.type === "all" ? Object.values(M) : [M[S.type]];
-  let q = "(" + ts.map(m => "mimeType = '" + m + "'").join(" or ") + ") and trashed = false";
+  const qd = [...QCM_DIRS].map(d => "parentId = '" + d + "'");
+  let tq = ts.map(m => "mimeType = '" + m + "'").join(" or ");
+  if (S.type === "form") tq += " or (mimeType = '" + M.html + "' and (" + qd.join(" or ") + "))";
+  if (S.type === "html") tq = "mimeType = '" + M.html + "' and " + [...QCM_DIRS].map(d => "parentId != '" + d + "'").join(" and ");
+  let q = "(" + tq + ") and trashed = false";
   if (S.src === "mine") q += " and owner = 'me'";
   else if (S.src === "shared") q += " and sharedWithMe = true";
   else if (S.src === "starred") q += " and starred = true";
@@ -504,7 +511,7 @@ function renderLocal() {
   const ids = Object.keys(src).filter(id => {
     const m = src[id].meta || {};
     if (E && S.src === "github" && m.source !== "github") return false;
-    if (S.type !== "all" && kind(m.mimeType) !== S.type) return false;
+    if (S.type !== "all" && typeOf(m) !== S.type) return false;
     if (E && S.vis !== "any" && (src[id].vis || "private") !== S.vis) return false;
     if (q && !((m.title || "") + " " + (src[id].desc || "") + " " + (m.description || "") + " " + (m.snippet || "")).toLowerCase().includes(q)) return false;
     return true;
@@ -891,7 +898,7 @@ async function related(id) {
   if (isLocal()) {
     const src = E ? P : PP; const mine = new Set(src[id]?.boards || []);
     list = Object.keys(src).filter(x => x !== id && (src[x].boards || []).some(b => mine.has(b))).slice(0, 12);
-    if (!list.length) list = Object.keys(src).filter(x => x !== id && kind(src[x].meta?.mimeType) === kind(meta(id).mimeType)).slice(0, 12);
+    if (!list.length) list = Object.keys(src).filter(x => x !== id && typeOf(src[x].meta) === typeOf(meta(id))).slice(0, 12);
   } else if (mcp) {
     const f = meta(id); const ts = Object.values(M).map(m => "mimeType = '" + m + "'").join(" or ");
     const q = f.parentId ? "parentId = '" + f.parentId + "' and (" + ts + ") and trashed = false" : "mimeType = '" + f.mimeType + "' and trashed = false";
