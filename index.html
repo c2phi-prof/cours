@@ -105,7 +105,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .dl{padding:22px 24px;display:grid;gap:12px}
 .dl h2{font-size:24px}
 .zoom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-height:94vh;overflow:auto}
-.zoom .big{background:var(--chip);border-radius:24px 0 0 24px;overflow:hidden;min-height:320px}
+.zoom .big{position:relative;background:var(--chip);border-radius:24px 0 0 24px;overflow:hidden;min-height:320px}
 .zoom .big:has(> img){display:flex;align-items:center;justify-content:center;background:light-dark(#f2f2f4,#141416)!important}
 .zoom .big:has(> img) img{max-height:94vh;object-fit:contain}
 .zoom .big img{width:100%;display:block}
@@ -205,6 +205,7 @@ body.sel .pin.picked .cover{outline:4px solid var(--acc);outline-offset:-4px}
 body.sel #toast{bottom:150px}
 #selbar .n{font-weight:700;padding:0 6px}
 #selbar .btn{white-space:nowrap}
+.cover.vid::before,.big.vid::before{content:"";position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;border-radius:12px;background:#ff0033 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 44%27%3E%3Cpath d=%27M26 13l17 9-17 9z%27 fill=%27%23fff%27/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.35);z-index:2;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:60;max-width:92vw;display:none}
 .note{background:var(--acc2);border-radius:14px;padding:12px 14px;font-size:14px}
 @media(max-width:760px){header{padding:6px 10px}.bar{gap:6px}#types{order:2;flex-basis:100%}.brk{order:3}#by,#sform{order:4}.tab{padding:8px 9px;font-size:15px;min-height:40px}.ftitle{font-size:21px;padding:2px 4px}#login{padding:8px 12px;font-size:14px}.zoom{grid-template-columns:1fr}.zoom .big{border-radius:24px 24px 0 0}.mode{display:none}.zoom h2{font-size:26px}}
@@ -246,13 +247,13 @@ body.sel #toast{bottom:150px}
 <script>
 {
 const SRV = "Google Drive";
-const M = {doc:"application/vnd.google-apps.document",sheet:"application/vnd.google-apps.spreadsheet",slide:"application/vnd.google-apps.presentation",html:"text/html",form:"application/vnd.google-apps.form"};
-const TLAB = {doc:"Docs",sheet:"Tableurs",slide:"Diaporama",html:"Apps",form:"Questionnaires"};
-const TCOL = {doc:"#dbe7fd",sheet:"#d7f0dd",slide:"#fdeccc",html:"#ece0fb",form:"#e6dcf7"};
+const M = {doc:"application/vnd.google-apps.document",sheet:"application/vnd.google-apps.spreadsheet",slide:"application/vnd.google-apps.presentation",html:"text/html",form:"application/vnd.google-apps.form",video:"video/youtube"};
+const TLAB = {doc:"Docs",sheet:"Tableurs",slide:"Diaporama",html:"Apps",form:"Questionnaires",video:"Vidéos"};
+const TCOL = {doc:"#dbe7fd",sheet:"#d7f0dd",slide:"#fdeccc",html:"#ece0fb",form:"#e6dcf7",video:"#fde2e0"};
 const VLAB = {public:"🌐 Public",private:"🔒 Privé",archived:"🗄 Archivé"};
 const SOURCES = [["pinned","Mes épingles"],["github","GitHub"],["all","Tout Drive"],["mine","Mon Drive"],["shared","Partagés avec moi"],["f:1E0ynU5yTGcSG8KLSWFYth0US-uNp7D8d","C2phi > Docs"],["f:1mby8KTdvfea0g8bZYYnL74yQbLlQG9MI","QCM"],["f:1ky9XPmYAvkPB_EHrp5Eo_hq0Xqk9cKs4","_PLAY 🎮"],["starred","Suivis ★"]];
 const VISF = [["any","Toutes visibilités"],["public","Publiques"],["private","Privées"],["archived","Archivées"]];
-const TYPES = [["all","Tout"],["doc","Docs"],["sheet","Tableurs"],["slide","Diaporama"],["form","Questionnaires"],["html","Apps"]];
+const TYPES = [["all","Tout"],["doc","Docs"],["sheet","Tableurs"],["slide","Diaporama"],["form","Questionnaires"],["html","Apps"],["video","Vidéos"]];
 const WALLS = ["", "#f4efe6", "#e8f0ff", "#1d2b3a", "#2a1a2e", "linear-gradient(135deg,#ffecd2,#fcb69f)", "linear-gradient(135deg,#a1c4fd,#c2e9fb)", "linear-gradient(135deg,#d4fc79,#96e6a1)", "linear-gradient(135deg,#232526,#414345)", "linear-gradient(135deg,#c2185b,#512da8)"];
 const PUB = "pub/root/", PRIV = "priv/root/";
 const BY = [["modified", "Dernière modification"], ["created", "Date de création"], ["name", "Nom"]];
@@ -268,7 +269,7 @@ function ghFix(o) { for (const [id, p] of Object.entries(o)) { const m = p?.meta
 // Dossier Drive « QCM » (C2phi > Docs > QCM) : ses pages HTML comptent comme Questionnaires
 const QCM_DIRS = new Set(["1mby8KTdvfea0g8bZYYnL74yQbLlQG9MI"]);
 const typeOf = m => m && m.mimeType === M.html && QCM_DIRS.has(m.parentId) ? "form" : kind(m?.mimeType);
-const badgeOf = id => isGh(id) ? "GitHub" : TLAB[typeOf(meta(id))];
+const badgeOf = id => isGh(id) ? "GitHub" : meta(id).source === "youtube" ? "Vidéo" : TLAB[typeOf(meta(id))];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => typeof u === "string" && u.startsWith("https://") ? u : "#";
@@ -367,7 +368,7 @@ async function setBoardVis(bid, v) { B[bid].vis = v; await saveBoard(bid); for (
 async function setVis(id, v) { const p = pinOf(id); p.vis = v; await sync(id); rerender(id); if ($("#dlg").open) openZoom(id, true); toast(VLAB[v] + " : « " + (p.meta.title || "") + " »."); if (S.src === "pinned") renderSoon(); }
 
 function buildQuery() {
-  const ts = S.type === "all" ? Object.values(M) : [M[S.type]];
+  const ts = S.type === "all" ? Object.values(M).filter(m => m !== M.video) : [M[S.type]];
   const qd = [...QCM_DIRS].map(d => "parentId = '" + d + "'");
   let tq = ts.map(m => "mimeType = '" + m + "'").join(" or ");
   if (S.type === "form") tq += " or (mimeType = '" + M.html + "' and (" + qd.join(" or ") + "))";
@@ -450,6 +451,7 @@ const DEF_ART = {
   sheet: ['#0f9d58', '#81c995', '<rect x="80" y="42" width="140" height="136" rx="8" fill="#fff"/><g fill="#0f9d58"><rect x="96" y="60" width="108" height="16" rx="2"/></g><g fill="none" stroke="#0f9d58" stroke-width="3" opacity=".7"><rect x="96" y="76" width="108" height="86"/><path d="M132 76v86M168 76v86M96 105h108M96 133h108"/></g>'],
   slide: ['#f4b400', '#fdd663', '<rect x="62" y="50" width="176" height="112" rx="8" fill="#fff"/><rect x="80" y="68" width="88" height="10" rx="4" fill="#f4b400"/><rect x="80" y="88" width="60" height="7" rx="3" fill="#f4b400" opacity=".6"/><circle cx="196" cy="122" r="22" fill="#f4b400" opacity=".8"/><path d="M80 146l26-30 18 20 12-12 22 22z" fill="#f4b400" opacity=".55"/><rect x="140" y="166" width="20" height="16" fill="#fff" opacity=".8"/>'],
   form: ['#7e57c2', '#b39ddb', '<rect x="90" y="38" width="120" height="144" rx="8" fill="#fff"/><g fill="none" stroke="#7e57c2" stroke-width="4"><circle cx="114" cy="78" r="8"/><circle cx="114" cy="110" r="8"/><circle cx="114" cy="142" r="8"/></g><circle cx="114" cy="110" r="4" fill="#7e57c2"/><g fill="#7e57c2" opacity=".7"><rect x="132" y="74" width="58" height="8" rx="3"/><rect x="132" y="106" width="48" height="8" rx="3"/><rect x="132" y="138" width="54" height="8" rx="3"/></g>'],
+  video: ['#ff0033', '#ff8a80', '<rect x="70" y="52" width="160" height="112" rx="26" fill="#fff"/><path d="M134 86l42 22-42 22z" fill="#ff0033"/>'],
   html: ['#c2185b', '#f48fb1', '<rect x="58" y="46" width="184" height="128" rx="10" fill="#fff"/><rect x="58" y="46" width="184" height="22" rx="10" fill="#fce4ec"/><g fill="#c2185b"><circle cx="74" cy="57" r="4"/><circle cx="88" cy="57" r="4" opacity=".6"/><circle cx="102" cy="57" r="4" opacity=".35"/></g><g fill="none" stroke="#c2185b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M122 98l-22 22 22 22M178 98l22 22-22 22"/><path d="M160 92l-20 56" opacity=".7"/></g>']
 };
 function defaultCover(k, id) {
@@ -462,10 +464,10 @@ function coverHTML(id, big) {
   const bg = cv?.color || TCOL[k]; const ink = inkOn(bg);
   const hasPage = covers.get(id)?.page || pages.get(id) || cv?.page;
   if (hasPage) return big ? {style: "background:#fff", html: '<iframe class="webz" sandbox="allow-scripts allow-popups" data-web title="Aperçu de la page"></iframe>'} : {style: "background:#fff", html: '<div class="web' + (isGh(id) ? ' wide' : '') + '"><iframe sandbox="allow-scripts" data-web tabindex="-1" aria-hidden="true" title=""></iframe></div>'};
-  if (cv?.img) return {style: "background:" + esc(bg), html: '<img alt="" src="' + esc(cv.img) + '">'};
+  if (cv?.img) return {style: "background:" + esc(bg), cls: k === "video" ? " vid" : "", html: '<img alt="" src="' + esc(cv.img) + '">'};
   const shim = E && !cv && !big ? " shim" : "";
   const snip = (descText(id) || noTab(f.snip || f.snippet)).slice(0, big ? 600 : 140);
-  if (E && !cv && !big) return {style: "background:" + esc(bg) + ";color:" + ink + ";--h:" + (150 + hash(id) % 140) + "px", cls: shim, html: '<div class="txt">' + esc(f.title) + "</div>"};
+  if (E && !cv && !big && k !== "video") return {style: "background:" + esc(bg) + ";color:" + ink + ";--h:" + (150 + hash(id) % 140) + "px", cls: shim, html: '<div class="txt">' + esc(f.title) + "</div>"};
   return {style: "background:" + esc(bg), html: '<img class="defimg" alt="" src="' + defaultCover(isGh(id) ? "html" : k, id) + '">'};
 }
 function cardHTML(id) {
@@ -634,6 +636,7 @@ function startEdit(el, id) {
 function afterDesc(id, box) { if (box?.closest(".zoom")) openZoom(id, true); else if (box?.isConnected) { const c = box.closest("[data-id]"); c.innerHTML = cardHTML(id); hydrate(c, id); } rerender(id); }
 function confirmDesc(id, text, box) {
   const f = meta(id); const d = $("#cdlg");
+  if (f.source) { const p = pinOf(id); p.desc = text; sync(id).then(() => { afterDesc(id, box); toast("Description enregistrée dans l'app."); }); return; }
   d.innerHTML = '<div class="dl"><h2>Corriger la description dans Google Drive ?</h2><p style="margin:0">La description du fichier <b>' + esc(f.title) + '</b> sera remplacée par :</p><div class="note" style="white-space:pre-wrap">' + (text ? esc(text) : "<i>(description vide)</i>") + '</div><div id="cres"></div><div class="row"><button class="btn" id="cno">Annuler</button><button class="btn pri" id="cyes">Confirmer et écrire dans Drive</button></div></div>';
   d.showModal();
   $("#cno").onclick = () => d.close();
@@ -952,7 +955,7 @@ function openZoom(id, keep) {
   const who = f.ownerName || (f.owner || "").split("@")[0] || f.ownerInitial || "";
   const row = (l, h) => h ? '<div class="irow"><dt>' + l + "</dt><dd>" + h + "</dd></div>" : "";
   const cited = citedIn(intro);
-  d.innerHTML = '<div class="zoom back' + (E ? " editing" : "") + '"><div class="big" style="' + cv.style + '">' + cv.html + '</div><div class="side">' +
+  d.innerHTML = '<div class="zoom back' + (E ? " editing" : "") + '"><div class="big' + (cv.cls || "") + '" style="' + cv.style + '">' + cv.html + '</div><div class="side">' +
     '<div class="acts"><span class="badge tk">' + badgeOf(id) + "</span>" + (E ? '<button class="vis ' + v + '" data-act="vis">' + VLAB[v] + "</button>" : "") + '<span class="grow"></span>' +
     (E ? '<button class="save' + (saved ? " on" : "") + '" data-act="save">' + (saved ? "Enregistré" : "Enregistrer") + "</button>" : "") + '<button class="plainico" id="zx" aria-label="Fermer">✕</button></div>' +
     "<h2>" + esc(f.title) + "</h2>" +
