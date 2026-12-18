@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le devoir de vérité</title>
+<style>
+:root{--bg:#fff;--band:#f2f2f2;--txt:#222;--acc:#006400;--card:#fff;--line:#d9d9d9;--shadow:0 2px 8px rgba(0,0,0,.12);--ok:#e6f4e6;--bad:#fdecea;}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt);margin:0;padding:0 0 80px}
+.band{background:var(--band);padding:14px 20px;border-bottom:2px solid var(--acc);text-align:center}
+h1#qtitle{margin:0;font-size:1.5em;color:var(--acc)}
+.sub{color:#666;font-size:.9em;margin-top:4px}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:18px;margin:14px 0;animation:qin .35s ease both}
+@keyframes qin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.opt{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0;cursor:pointer;background:#fafafa;animation:qin .3s ease both}
+.opt:hover{background:#f0f0f0}
+.opt.sel{border-color:var(--acc);background:var(--ok)}
+.opt.ok{border-color:var(--acc);background:var(--ok)}
+.opt.bad{border-color:#c0392b;background:var(--bad);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.opt input{margin-right:8px}
+button.btn{background:var(--acc);color:#fff;border:none;border-radius:6px;padding:10px 18px;font-size:1em;cursor:pointer;margin:6px 6px 6px 0}
+button.btn:hover{filter:brightness(1.15)}
+button.btn.sec{background:#eee;color:var(--acc)}
+.tags{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{background:rgba(0,100,0,.08);color:var(--acc);border-radius:10px;padding:2px 10px;font-size:.75em}
+.fb{border-radius:8px;padding:12px 14px;margin:12px 0;animation:qin .3s ease both}
+.fb.good{background:var(--ok);border-left:4px solid var(--acc)}
+.fb.neutral{background:#f7f7f7;border-left:4px solid #999}
+.fb h4{margin:0 0 8px;color:var(--acc)}
+.prog{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.big{font-size:2.4em;text-align:center;color:var(--acc)}
+.float{position:fixed;right:16px;width:52px;height:52px;border-radius:50%!important;background:var(--card)!important;border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;z-index:60;display:flex;align-items:center;justify-content:center}
+.float:hover{outline:2px solid var(--acc)}
+.float .arr{color:var(--acc);font-weight:bold;font-size:26px}
+#fup{bottom:86px}#fdn{bottom:22px}
+.help{font-size:.85em;color:#777;text-align:center;cursor:pointer}
+.conf{position:fixed;top:-10px;width:10px;height:14px;z-index:200;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.bigok{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);font-size:90px;z-index:300;animation:zoom .9s ease forwards}
+@keyframes zoom{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+button.pulse{animation:pulse 1.2s ease-out infinite;transform-origin:center}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,100,0,.55)}60%{box-shadow:0 0 0 14px rgba(0,100,0,0)}100%{box-shadow:0 0 0 0 rgba(0,100,0,0)}}
+.pulse .arrdown{display:inline-block;animation:bounce 1.2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+textarea,input[type=text]{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:1em}
+.chat{background:#fafafa;border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;font-size:.95em}
+.chat .q{color:#555;font-style:italic}
+.chat .a{margin-top:6px}
+.chat a{color:var(--acc)}
+.src{font-size:.85em;color:#777;margin-top:6px}
+#editbox{background:var(--band);border:2px solid var(--acc);border-radius:8px;padding:14px;margin:10px 0}
+.edrow{display:flex;gap:8px;margin:6px 0;flex-wrap:wrap}
+.edrow>*{flex:1;min-width:120px}
+.kv{font-size:.8em;color:#555;background:#fff;border:1px dashed var(--line);border-radius:6px;padding:8px;margin:6px 0}
+.md h1,.md h2,.md h3{color:var(--acc);margin:.4em 0}
+.md ul{padding-left:20px}
+</style>
+</head>
+<body data-theme="pronote">
+<div class="band"><h1 id="qtitle">…</h1><div class="sub" id="qsub"></div></div>
+<div class="wrap" id="app"></div>
+<div id="fup" class="float" title="Haut de page"><span class="arr">↑</span></div>
+<div id="fdn" class="float" title="Bas de page"><span class="arr">↓</span></div>
+<script>
+var QUIZ = {"title": "Le besoin et le désir", "sub": "HLP1 — Séance du 18 décembre 2026", "questions": [{"type": "single", "q": "Quelle est la définition du besoin ?", "tags": ["le bonheur", "la nature", "le désir", "Bergson", "Levinas"], "good": "Une tendance naturelle que nous éprouvons sous la forme d'un manque, et qui nous pousse à agir", "opts": ["Une tendance naturelle que nous éprouvons sous la forme d'un manque, et qui nous pousse à agir", "Une aspiration qui ne procède d'aucun manque préalable", "Un sentiment moral qui nous ouvre à autrui", "Une exigence de la raison qui commande absolument"], "fb": {"Une tendance naturelle que nous éprouvons sous la forme d'un manque, et qui nous pousse à agir": "Le besoin est une tendance naturelle que nous éprouvons sous la forme d'un manque. C'est un mécanisme de tout être vivant (pas seulement de l'homme) qui le pousse à agir : nous cherchons naturellement à satisfaire nos besoins. D'où la thèse de Bergson : le besoin nous prépare à l'action. Le besoin nous ouvre au monde commun, où je cherche de quoi le satisfaire : rapport utilitaire au monde, dont la finalité est de se conserver soi-même (l'identité) et ultimement le bonheur comme contentement de soi. C'est le « besoin du même ».", "Une aspiration qui ne procède d'aucun manque préalable": "C'est la définition du désir (qui se réfère à Platon et aux plaisirs purs). Le besoin, lui, est une tendance naturelle éprouvée comme un manque, qui pousse à agir pour se conserver.", "Un sentiment moral qui nous ouvre à autrui": "Le besoin n'est pas un sentiment moral : c'est un mécanisme de tout être vivant, éprouvé comme un manque. L'ouverture à autrui relève du désir.", "Une exigence de la raison qui commande absolument": "Hors sujet : c'est l'impératif catégorique de Kant. Le besoin est une tendance naturelle éprouvée comme un manque."}}, {"type": "vf", "q": "Le besoin est propre à l'être humain.", "tags": ["la nature", "le désir", "Levinas"], "good": "Faux", "opts": ["Faux", "Vrai"], "fb": {"Faux": "Le besoin n'est pas propre à l'homme : c'est un mécanisme qui appartient à tout organisme vivant et qui le pousse à agir. C'est pourquoi le besoin relève de la logique de l'identité (le « besoin du même »), tandis que le désir nous ouvre à l'altérité.", "Vrai": "Le besoin n'est pas propre à l'homme : c'est un mécanisme de tout être vivant, une tendance naturelle éprouvée comme un manque, qui pousse à agir."}}, {"type": "short", "q": "Comment Levinas nomme-t-il la logique du besoin, qui consiste à se conserver soi-même ? (le besoin du …)", "tags": ["le désir", "le bonheur", "Levinas", "Même/autre"], "good": ["besoin du même", "le besoin du même"], "fb": "Levinas parle du « besoin du même » : en cherchant à satisfaire nos besoins, nous nous conservons nous-mêmes. La finalité du besoin est la conservation de soi, c'est-à-dire l'identité (ce qui fait que nous sommes nous-mêmes et pas un autre), et ultimement le bonheur comme contentement de soi. Le besoin est un rapport utilitaire au monde. À cette logique, Levinas oppose la logique du désir, qui nous ouvre à l'altérité.", "hint": "besoin du même"}, {"type": "single", "q": "À quoi le désir nous ouvre-t-il, contrairement au besoin ?", "tags": ["le désir", "autrui", "la conscience", "Levinas", "Même/autre"], "good": "À l'altérité : une autre subjectivité et un autre monde, c'est-à-dire à l'extériorité", "opts": ["À l'altérité : une autre subjectivité et un autre monde, c'est-à-dire à l'extériorité", "À la conservation de notre identité", "À la satisfaction de nos manques naturels", "À la reconnaissance de ce qui nous ressemble"], "fb": {"À l'altérité : une autre subjectivité et un autre monde, c'est-à-dire à l'extériorité": "Contrairement au besoin, le désir nous ouvre à l'altérité : le caractère de ce qui est autre que soi. Une autre subjectivité (une autre façon de penser et de sentir) et aussi un autre monde : un monde étranger, non familier, qui ne répond pas à mes besoins. Le désir nous ouvre à l'extériorité, à tout ce qui n'est pas semblable. D'où le « désir de l'Autre » avec une majuscule : l'Autre en tant qu'il ne me ressemble pas. Ce désir procède d'un être déjà comblé : autrui n'est ni mon ennemi (comme chez Hobbes), ni mon complément (comme dans la République de Platon).", "À la conservation de notre identité": "C'est la logique du besoin (le « besoin du même »). Le désir nous ouvre au contraire à l'altérité, à ce qui est autre que soi.", "À la satisfaction de nos manques naturels": "C'est le besoin qui répond à un manque. Le désir procède d'un être déjà comblé : une aspiration qu'aucun manque préalable ne conditionne (référence à Platon).", "À la reconnaissance de ce qui nous ressemble": "Reconnaître ce qui me ressemble, c'est le biais de l'empathie. Le désir nous ouvre à l'altérité : l'Autre en tant qu'il ne me ressemble pas."}}, {"type": "single", "q": "Le désir comporte un risque et une chance. Lesquels ?", "tags": ["le désir", "autrui", "la conscience", "Levinas"], "good": "Le risque de se perdre (angoisse, xénophobie), la chance de découvrir des ressources toujours nouvelles : par le désir je deviens autre", "opts": ["Le risque de se perdre (angoisse, xénophobie), la chance de découvrir des ressources toujours nouvelles : par le désir je deviens autre", "Le risque de souffrir, la chance de satisfaire tous ses besoins", "Le risque de désobéir à la loi, la chance d'être récompensé", "Le risque de mentir, la chance de dire la vérité"], "fb": {"Le risque de se perdre (angoisse, xénophobie), la chance de découvrir des ressources toujours nouvelles : par le désir je deviens autre": "Se tourner vers l'Autre comporte un risque : celui de se perdre. Nous nous éloignons de ce qui constitue notre identité et de tout ce qui nous est familier : c'est vécu comme inquiétude, angoisse, anxiété. Ce risque, en général, nous refusons de le prendre : c'est ce qui constitue les comportements xénophobes (la peur de l'étranger, de ce qui ne nous renvoie pas à notre propre image, de ce qui nous fait sortir de notre zone de confort). Mais la chance, en contrepartie, est que cela nous révèle des choses que nous ne connaissions pas : la relation avec autrui « me met en question, me vide de moi-même et ne cesse de me vider en me découvrant des ressources toujours nouvelles ». Voilà le paradoxe : par le désir, je deviens autre.", "Le risque de souffrir, la chance de satisfaire tous ses besoins": "Le désir n'est pas une affaire de satisfaction des besoins. Son risque est de se perdre (angoisse devant l'éloignement de son identité) ; sa chance est la découverte de ressources toujours nouvelles : par le désir je deviens autre.", "Le risque de désobéir à la loi, la chance d'être récompensé": "Hors sujet : le risque du désir est de se perdre, de sortir de sa zone de confort (d'où la xénophobie comme refus du risque) ; sa chance est la découverte de ressources nouvelles.", "Le risque de mentir, la chance de dire la vérité": "Hors sujet (thème du texte de Constant). Le risque du désir est de se perdre ; sa chance est de découvrir des ressources toujours nouvelles."}}, {"type": "vf", "q": "Respecter autrui, c'est reconnaître en lui ce qu'il a de semblable à moi.", "tags": ["autrui", "la justice", "le désir", "Levinas", "Même/autre"], "good": "Faux", "opts": ["Faux", "Vrai"], "fb": {"Faux": "Si respecter autrui revient à reconnaître seulement ce qu'il a de semblable à moi, je ne le respecte pas : je me projette en lui. J'aime en lui tout ce qui me ressemble, je m'aime moi-même à travers lui : je le considère comme un double de moi-même. C'est le biais de l'empathie. La difficulté, c'est de respecter ce qu'autrui a de différent, de singulier — difficile, car ce qui ne me ramène pas à mon identité est ce que je crains. Le fondement de la morale n'est pas dans l'autre que je reconnais, il est dans l'autre qui est différent de moi.", "Vrai": "Attention : reconnaître en autrui ce qu'il a de semblable à moi, c'est me projeter en lui, m'aimer à travers lui, le traiter comme un double de moi. Le respect véritable porte sur ce qu'autrui a de différent, de singulier."}}, {"type": "single", "q": "Pourquoi la tolérance et la compréhension ne suffisent-elles pas à définir le respect de l'autre ?", "tags": ["autrui", "la justice", "le langage", "Levinas"], "good": "Parce que comprendre, c'est étymologiquement « prendre avec soi » : c'est encore ramener l'autre vers ce qui nous est connu, refuser d'aller plus loin que ce que nous savons déjà", "opts": ["Parce que comprendre, c'est étymologiquement « prendre avec soi » : c'est encore ramener l'autre vers ce qui nous est connu, refuser d'aller plus loin que ce que nous savons déjà", "Parce que la tolérance est interdite par la loi morale", "Parce qu'on ne peut jamais rien comprendre des autres", "Parce que la tolérance suppose déjà de connaître parfaitement l'autre"], "fb": {"Parce que comprendre, c'est étymologiquement « prendre avec soi » : c'est encore ramener l'autre vers ce qui nous est connu, refuser d'aller plus loin que ce que nous savons déjà": "Être compréhensif ou tolérant, c'est encore refuser de changer, refuser d'aller plus loin que ce que nous savons déjà. « Comprendre », étymologiquement, c'est « prendre avec soi » : comprendre quelqu'un serait encore le ramener vers le connu, le semblable. Respecter l'autre en tant qu'autre ouvre au contraire tout un champ de comportements nouveaux, une ouverture vers l'inconnu qui ne se définit ni comme tolérance ni comme compréhension : tout cela reste de l'ordre de la reconnaissance de soi.", "Parce que la tolérance est interdite par la loi morale": "La raison est conceptuelle : comprendre = « prendre avec soi », ramener vers le connu. Le respect de l'autre en tant qu'autre est l'ouverture vers l'inconnu.", "Parce qu'on ne peut jamais rien comprendre des autres": "Levinas ne dit pas que la compréhension est impossible, mais qu'elle est insuffisante : elle ramène l'autre vers le connu, alors que le respect ouvre vers l'inconnu.", "Parce que la tolérance suppose déjà de connaître parfaitement l'autre": "Presque l'inverse : tolérer ou comprendre, c'est rester dans le connu, dans la reconnaissance de soi. Le respect de l'autre en tant qu'autre est l'ouverture vers l'inconnu."}}, {"type": "short", "q": "Que signifie « épiphanie » (terme d'origine religieuse, du grec « apparition ») ?", "tags": ["autrui", "la religion", "le désir", "Levinas"], "good": ["une révélation soudaine", "une apparition soudaine", "révélation soudaine", "apparition soudaine"], "fb": "L'épiphanie, terme religieux d'origine grecque (apparition, souvent d'une divinité), désigne une révélation soudaine : l'apparition d'un sens qui n'existait pas auparavant. Levinas parle de « l'Épiphanie d'autrui » : autrui se définit d'abord comme ce qui appartient au monde commun, mais il peut aussi se définir comme ce qui n'appartient pas à ce monde. L'Épiphanie du visage est « visitation » : une entrée, à tout instant nouvelle, dans l'immanence et l'historicité du phénomène.", "hint": "une révélation soudaine"}, {"type": "single", "q": "Que signifie ici le « monde » dans lequel autrui apparaît d'abord ? (exemple de la bouteille d'eau)", "tags": ["autrui", "la conscience", "la raison", "Levinas", "Merleau-Ponty"], "good": "Un réseau commun de significations qui ordonne le sens et la présence des choses : le monde nous est commun", "opts": ["Un réseau commun de significations qui ordonne le sens et la présence des choses : le monde nous est commun", "L'ensemble des planètes et de l'espace physique", "Le territoire national auquel appartiendrait chaque peuple", "La nature opposée à la culture humaine"], "fb": {"Un réseau commun de significations qui ordonne le sens et la présence des choses : le monde nous est commun": "Le monde désigne un ensemble de significations communes : des choses concrètes dont la signification est ordonnée par un réseau commun. Exemple : une bouteille d'eau dans un supermarché (marchandise interchangeable) n'a pas le même sens qu'au milieu d'un désert (présence vitale) ; de même, les objets et comportements n'ont pas le même sens au lycée qu'à l'extérieur (autrui s'y présente comme un semblable, un autre élève). Autrui est d'abord un être qui apparaît dans ce monde commun — mais son Épiphanie comporte une signification propre, indépendante de celle qu'il reçoit du monde.", "L'ensemble des planètes et de l'espace physique": "Le « monde » au sens phénoménologique n'est pas l'espace physique, mais un réseau commun de significations (bouteille d'eau au supermarché ou dans le désert).", "Le territoire national auquel appartiendrait chaque peuple": "Hors sujet : le monde est un réseau de significations communes, dans lequel autrui apparaît d'abord comme un semblable.", "La nature opposée à la culture humaine": "Le monde dont il est question est culturel : un ensemble de significations communes qui ordonne le sens des choses (le monde du lycée, etc.)."}}, {"type": "single", "q": "Qu'est-ce que le visage d'autrui, dans l'analyse de Levinas ?", "tags": ["autrui", "la justice", "le désir", "Levinas", "Même/autre"], "good": "Ce qui apparaît comme n'ayant pas de sens prédéterminé : ce qui, dans autrui, ne me correspond pas, ce qui n'est pas semblable à moi", "opts": ["Ce qui apparaît comme n'ayant pas de sens prédéterminé : ce qui, dans autrui, ne me correspond pas, ce qui n'est pas semblable à moi", "La partie du corps qui exprime le mieux les émotions communes à tous les hommes", "Le portrait que l'on peut se représenter et décrire par avance", "Le masque social que chacun porte dans le monde commun"], "fb": {"Ce qui apparaît comme n'ayant pas de sens prédéterminé : ce qui, dans autrui, ne me correspond pas, ce qui n'est pas semblable à moi": "Le visage d'autrui est ce qui apparaît comme n'ayant pas de sens prédéterminé. C'est la première manifestation propre à autrui, ce qui ne me correspond pas (alors que, du point de vue de l'espèce, autrui me ressemble : bras, jambes, une tête). C'est par le visage que j'entre dans la logique du désir, où autrui ne m'apparaît plus comme semblable mais comme entièrement différent de moi. Le visage condense l'extériorité : ce que je ne peux pas me représenter, ce qu'il y a de parfaitement nouveau et d'inconnu. De là suit toute l'analyse de la nudité du visage et de sa vulnérabilité.", "La partie du corps qui exprime le mieux les émotions communes à tous les hommes": "Le visage n'est pas défini par l'expressivité des émotions communes, mais par sa nudité : ce qui n'a pas de sens prédéterminé, ce qui condense l'extériorité et la vulnérabilité.", "Le portrait que l'on peut se représenter et décrire par avance": "C'est l'inverse : le visage est ce que je ne peux pas me représenter, le parfaitement nouveau et l'inconnu.", "Le masque social que chacun porte dans le monde commun": "Le masque, la fonction, l'accessoire font disparaître le visage. Le visage est ce qui apparaît sans sens prédéterminé, nu et vulnérable."}}, {"type": "single", "q": "Que signifie la présence du visage selon Levinas (page 53) ?", "tags": ["autrui", "le devoir", "la justice", "Levinas"], "good": "Un ordre irrécusable, un commandement : « Tu ne tueras point », tu respecteras autrui en tant que différent de toi-même", "opts": ["Un ordre irrécusable, un commandement : « Tu ne tueras point », tu respecteras autrui en tant que différent de toi-même", "Une invitation à mieux connaître les cultures étrangères", "Une information sur les sentiments de la personne en face de moi", "Un simple donné, une signification culturelle parmi d'autres"], "fb": {"Un ordre irrécusable, un commandement : « Tu ne tueras point », tu respecteras autrui en tant que différent de toi-même": "Levinas écrit : « la présence du visage signifie ainsi un ordre irrécusable, un commandement qui arrête la disponibilité de la conscience ». Quand je comprends que le visage d'autrui représente tout ce que je ne suis pas, tout ce qui n'est pas semblable à moi, le visage introduit un commandement éthique : « Tu ne tueras point », tu respecteras autrui en tant que différent de toi-même. Et à partir de ce commandement, le visage se présente aussi comme une responsabilité que j'ai envers autrui — une responsabilité infinie.", "Une invitation à mieux connaître les cultures étrangères": "La présence du visage signifie un ordre irrécusable, un commandement (« Tu ne tueras point »), puis une responsabilité infinie envers autrui.", "Une information sur les sentiments de la personne en face de moi": "Le visage n'est pas défini par son expressivité psychologique : il signifie un ordre irrécusable, un commandement éthique, et fonde une responsabilité infinie.", "Un simple donné, une signification culturelle parmi d'autres": "Levinas précise qu'autrui, dans son Épiphanie, n'est « ni une signification culturelle ni un simple donné » : il signifie par lui-même, et la présence du visage signifie un commandement."}}, {"type": "cloze", "q": "Complétez la citation soulignée page 53", "tags": ["autrui", "le devoir", "la justice", "Levinas"], "cloze": [{"txt": "« Être moi signifie dès lors ", "ans": ["ne pas pouvoir", "nepas pouvoir"]}, {"txt": " se dérober à la ", "ans": ["responsabilité", "responsabilite"]}, {"txt": " , comme si tout l'édifice de la création reposait sur mes épaules. »"}], "fb": "Formulation complète à retenir : « Être moi signifie dès lors ne pas pouvoir se dérober à la responsabilité, comme si tout l'édifice de la création reposait sur mes épaules. » À partir du commandement du visage (« Tu ne tueras point »), le visage se présente comme une responsabilité que j'ai envers autrui, et cette responsabilité est infinie. Irrécusable : ce que je ne peux pas récuser, rejeter, ou devant quoi je ne peux pas rester indifférent. Dès que je reconnais le visage comme ce qui ne me correspond pas, comme différent de moi, je ne peux plus faire comme si autrui n'existait pas : il ne s'agit plus de le tolérer."}, {"type": "match", "q": "Associez chaque concept à sa définition.", "tags": ["le désir", "autrui", "la nature", "Levinas", "Même/autre"], "pairs": [["Le besoin", "Tendance naturelle éprouvée comme un manque, qui pousse à se conserver soi-même"], ["Le désir", "Aspiration sans manque préalable, qui nous ouvre à l'altérité"], ["L'identité", "Ce qui fait que nous sommes nous-mêmes et pas un autre"], ["L'altérité", "Le caractère de ce qui est autre que soi, différent de moi"], ["L'épiphanie", "Une révélation soudaine, l'apparition d'un sens qui n'existait pas auparavant"], ["Le visage", "Ce qui n'a pas de sens prédéterminé : commandement éthique et responsabilité infinie"]], "fb": "Associations à retenir : le besoin, tendance naturelle éprouvée comme un manque (Bergson : le besoin nous prépare à l'action), pousse à se conserver soi-même ; le désir, aspiration sans manque préalable, nous ouvre à l'altérité ; l'identité, ce qui fait que nous sommes nous-mêmes et pas un autre ; l'altérité, le caractère de ce qui est autre que soi ; l'épiphanie, une révélation soudaine (l'apparition d'un sens qui n'existait pas) ; le visage, ce qui n'a pas de sens prédéterminé, ce qui condense l'extériorité, commandement éthique (« Tu ne tueras point ») et responsabilité infinie."}]};
+var HELP_DEF = "Ce QCM vous permet de réviser la séance de cours. Les questions s'affichent une par une : choisissez une réponse (ou plusieurs pour les questions à choix multiple), complétez les trous pour les textes à trous, puis validez avec le bouton « Valider » ou la touche Entrée. Après validation, une explication du cours s'affiche : lisez-la attentivement, elle précise la réponse attendue et développe le point du cours concerné. En cas de bonne réponse, la validation est confirmée par « Réponse acceptée. ✅ ». En cas d'erreur, l'explication du cours est affichée sans commentaire négatif. Le bouton « ← Refaire cette question » permet de revenir sur la question courante pour la tenter à nouveau. À la fin du QCM, un score vous est présenté avec un bilan de votre performance, puis deux écrans sont accessibles : « Revoir les réponses du QCM » (toutes les questions avec vos réponses, les réponses attendues et les explications) et « Refaire le QCM ». Dans l'écran de révision, un bouton « Poser une question » ouvre une conversation pour chaque question : vous pouvez poser plusieurs questions successives, elles sont conservées d'une session à l'autre. Deux exports texte sont disponibles : « Enregistrer les questions et réponses » (vos questions posées et les réponses obtenues) et « Enregistrer mon résultat » (score et récapitulatif complet). Les deux boutons circulaires en bas à droite de l'écran permettent de remonter en haut de la page ou de descendre en bas. Une limite quotidienne d'utilisation s'applique aux fonctionnalités de question-réponse (25 interactions par jour et par QCM).";
+</script>
+<script>
+// ===== API & quota =====
+var MKEY="mstrl_rWaAuPNbjAcCqKNJDj7XjTiFhS3AdBds_2jbUGh";
+function ai(model){return model||"ministral-3b-latest";}
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return h.toString(36);}
+var QID=hash(QUIZ.title), DEV=(function(){var k="qcm_dev_"+QID,v=localStorage.getItem(k);if(!v){v="d"+Math.random().toString(36).slice(2);localStorage.setItem(k,v);}return v;})();
+function quotaKey(){return "qcm_quota_"+QID+"_"+DEV+"_"+new Date().toISOString().slice(0,10);}
+function quotaLeft(){var ip=localStorage.getItem("qcm_ip")||"na";var k=quotaKey()+"_"+hash(ip);var n=parseInt(localStorage.getItem(k)||"0",10);return 25-n;}
+function quotaUse(){var ip=localStorage.getItem("qcm_ip")||"na";var k=quotaKey()+"_"+hash(ip);var n=parseInt(localStorage.getItem(k)||"0",10)+1;localStorage.setItem(k,String(n));return n<=25;}
+function quotaState(){var ip=localStorage.getItem("qcm_ip")||"na";var k=quotaKey()+"_"+hash(ip);var n=parseInt(localStorage.getItem(k)||"0",10);return {key:k,used:n,max:25,pct:Math.round(n/25*100)};}
+(function(){fetch("https://api.ipify.org?format=text").then(function(r){return r.text();}).then(function(t){localStorage.setItem("qcm_ip",t.trim());}).catch(function(){localStorage.setItem("qcm_ip","na");});})();
+
+function mistral(msgs,m,tok){return fetch("https://api.mistral.ai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+MKEY},body:JSON.stringify({model:ai(m),temperature:0,max_tokens:tok||400,messages:msgs})}).then(function(r){return r.json();}).then(function(j){return (j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||"";});}
+
+// ===== helpers =====
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:!?«»"'()\[\]]/g," ").replace(/[-'’]/g," ").replace(/\s+/g," ").trim();}
+function md(s){s=esc(s);s=s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");s=s.replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>");s=s.replace(/^[-] (.*)$/gm,"<li>$1</li>").replace(/(<li>.*?<\/li>)(?!\s*<li>)/g,"<ul>$1</ul>");s=s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');return '<div class="md">'+s.replace(/\n/g,"<br>")+'</div>';}
+function mdPlain(s){return String(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g,"$1 ($2)").replace(/\*\*/g,"").replace(/^#+\s*/gm,"").replace(/^-\s*/gm,"• ");}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function $(id){return document.getElementById(id);}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function dlBase(){var m=QUIZ.sub.match(/(TG\d+|HLP\d+)/);var c=m?m[1]:"";var dm=QUIZ.sub.match(/(\d+) (\w+) (\d{4})/);var mois=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];var d;if(dm){d=dm[3]+String(mois.indexOf(dm[2])+1).padStart(2,"0")+dm[1].padStart(2,"0");}else{d=new Date().toISOString().slice(0,10).replace(/-/g,"");}
+var t=QUIZ.title.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['\s]/g,"").split(/\W+/).filter(function(w){return w&&!["le","la","les","l","de","des","du","un","une","que","qui","est","comme","d","et","en","a"].includes(w.toLowerCase());}).map(function(w){return w[0].toUpperCase()+w.slice(1);}).join("");
+var h=QUIZ.sub.match(/(\d{2})h(\d{2})/);return (c?c+"-":"")+d+"-"+(h?h[1]+"h"+h[2]:"00h00")+"-"+t;}
+
+// ===== state =====
+var st={i:0,score:0,answers:[],order:[],done:false};
+function startQ(){st={i:0,score:0,answers:[],order:[],done:false};QUIZ.questions.forEach(function(q,j){st.order.push(j);});render();}
+
+// ===== render =====
+function render(){var app=$("app");var q=QUIZ.questions[st.order[st.i]];
+var html='<div class="prog"><i style="width:'+((st.i)/(QUIZ.questions.length)*100)+'%"></i></div>';
+html+='<div class="card" id="qcard"><div class="tags">'+(q.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+'</div>';
+html+='<h3 id="qtext">'+(st.i+1)+' / '+QUIZ.questions.length+' — '+esc(q.q)+'</h3><div id="qbody"></div></div>';
+app.innerHTML=html;
+renderBody(q);
+}
+function renderBody(q){var b=$("qbody");var html="";
+if(q.type==="vf"||q.type==="single"){var opts=q.type==="vf"?q.opts.slice():shuf(q.opts);html=opts.map(function(o){return '<label class="opt" style="animation-delay:'+(opts.indexOf(o)*60)+'ms"><input type="radio" name="o" value="'+esc(o)+'">'+esc(o)+'</label>';}).join("");}
+else if(q.type==="multi"){var opts=shuf(q.opts);html=opts.map(function(o){return '<label class="opt" style="animation-delay:'+(opts.indexOf(o)*60)+'ms"><input type="checkbox" value="'+esc(o)+'">'+esc(o)+'</label>';}).join("");}
+else if(q.type==="short"||q.type==="cloze"){var n=q.type==="cloze"?q.cloze.length:1;for(var k=0;k<n;k++){html+='<input type="text" class="tin" id="tin'+k+'" placeholder="Votre réponse…">';}}
+else if(q.type==="match"){var right=shuf(q.pairs.map(function(p){return p[1];}));html=q.pairs.map(function(p,i){return '<div class="opt" style="padding:8px"><b>'+esc(p[0])+'</b><br><select id="sel'+i+'" style="width:100%;margin-top:6px">'+right.map(function(r){return '<option>'+esc(r)+'</option>';}).join("")+'</select></div>';}).join("");}
+html+='<div id="fbzone"></div><button class="btn" id="val">Valider</button><span id="actzone"></span>';
+b.innerHTML=html;$("val").onclick=onVal;b.querySelectorAll("input.tin").forEach(function(inp){inp.addEventListener("keydown",function(e){if(e.key==="Enter")onVal();});});}
+function selVals(q){var v=[];if(q.type==="vf"||q.type==="single"){var r=document.querySelector('input[name="o"]:checked');if(r)v.push(r.value);}
+else if(q.type==="multi"){document.querySelectorAll('input[type=checkbox]:checked').forEach(function(c){v.push(c.value);});}
+else if(q.type==="short"){v=[$("tin0").value.trim()];}
+else if(q.type==="cloze"){v=q.cloze.map(function(c,i){return $("tin"+i).value.trim();});}
+else if(q.type==="match"){v=q.pairs.map(function(p,i){return $("sel"+i).value;});}
+return v;}
+function isGood(q,v){if(q.type==="single"||q.type==="vf")return v[0]===q.good;
+if(q.type==="multi")return v.length===q.good.length&&q.good.every(function(g){return v.includes(g);});
+if(q.type==="short")return q.good.some(function(g){return norm(g)===norm(v[0]);});
+if(q.type==="cloze")return q.cloze.every(function(c,i){return c.ans.some(function(a){return norm(a)===norm(v[i]);});});
+if(q.type==="match")return q.pairs.every(function(p,i){return v[i]===p[1];});return false;}
+function onVal(){var q=QUIZ.questions[st.order[st.i]];var v=selVals(q);if(!v.length||(q.type==="short"&&!v[0])){return;}
+var check=function(ok){finishVal(q,v,ok);};
+if(isGood(q,v)){check(true);}
+else if((q.type==="short"||(q.type==="cloze"&&v.join("")!==""))&&!isGood(q,v)){
+if(!quotaLeft()){check(false);return;}
+$("actzone").innerHTML="⏳ Vérification de votre réponse…";
+mistral([{role:"system",content:"Tu vérifies une réponse d'élève. Réponds UNIQUEMENT en JSON strict {\"ok\":true|false,\"c\":\"commentaire bref\"}. Accepte toute variante fidèle au sens : fautes d'orthographe, majuscules, ponctuation, pluriel, article, espaces, synonyme fidèle. Refuse seulement si le sens est réellement différent."},{role:"user",content:"Question: "+q.q+"\nRéponses attendues: "+(q.type==="short"?q.good.join(", "):q.cloze.map(function(c){return c.ans[0];}).join(", "))+"\nRéponse de l'élève: "+v.join(" | ")}],"mistral-small-latest",120).then(function(txt){
+var ok=false;var m=txt.replace(/```/g,"").match(/"ok"\s*:\s*(true|false|\[true\]|\[false\])/i);
+if(m)ok=/true/i.test(m[1]);
+check(ok);}).catch(function(){check(false);});
+}else check(false);}
+function finishVal(q,v,ok){$("actzone").innerHTML="";
+var goodFb=function(){if(q.type==="single"||q.type==="vf")return q.fb[q.good];if(q.type==="multi")return q.good.map(function(g){return q.fb[g];}).join(" ");return q.fb;};
+var badFb=function(){if(q.type==="single"||q.type==="vf")return q.fb[v[0]]||goodFb();if(q.type==="multi")return v.map(function(x){return q.fb[x];}).filter(Boolean).join(" ")||goodFb();return goodFb();};
+var exp=q.type==="cloze"?"La réponse complète : « "+q.cloze.map(function(c){return c.txt+c.ans[0];}).join("")+" » — "+q.fb:((ok?goodFb():badFb()));
+if(ok){st.score++;confetti();bigOK();}
+st.answers[st.i]={v:v.slice(),ok:ok};
+$("qcard").style.boxShadow=ok?"0 0 0 3px var(--acc)":"";
+markOpts(q,v,ok);
+var val=$("val");
+if(val){val.classList.add("pulse");val.innerHTML='Afficher l\'explication <span class="arrdown">↓</span>';val.onclick=function(){showFb(q,exp,ok);};}
+else{showFb(q,exp,ok);}
+}
+function showFb(q,exp,ok){var val=$("val");if(val){val.classList.remove("pulse");val.style.display="none";}
+$("fbzone").innerHTML='<div class="fb '+(ok?"good":"neutral")+'"><h4>'+(ok?"Réponse acceptée. ✅":"Explication")+'</h4>'+md(exp)+'</div>';
+var nb=(st.i<QUIZ.questions.length-1)?'<button class="btn" id="next">Question suivante →</button>':'<button class="btn" id="next">Voir le score →</button>';
+nb+='<button class="btn sec" id="redo">← Refaire cette question</button>';
+$("actzone").innerHTML=nb;
+$("next").onclick=function(){if(st.i<QUIZ.questions.length-1){st.i++;render();}else{st.done=true;renderScore();window.scrollTo(0,0);}};
+$("redo").onclick=function(){if(st.answers[st.i]&&st.answers[st.i].ok)st.score--;st.answers[st.i]=null;render();};
+}
+function markOpts(q,v,ok){if(q.type==="vf"||q.type==="single"||q.type==="multi"){document.querySelectorAll(".opt").forEach(function(o){var inp=o.querySelector("input");var val=inp?inp.value:"";o.classList.remove("sel");if(val===q.good||(q.type==="multi"&&q.good.includes(val)))o.classList.add("ok");else if(v.includes(val))o.classList.add("bad");});}}
+function confetti(){var cols=["#006400","#e74c3c","#f1c40f","#2980b9","#8e44ad"];for(var i=0;i<60;i++){var c=document.createElement("div");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%5];c.style.animationDuration=(1.5+Math.random()*1.5)+"s";c.style.animationDelay=(Math.random()*0.5)+"s";document.body.appendChild(c);setTimeout(function(el){return function(){el.remove();};}(c),4000);}}
+function bigOK(){var d=document.createElement("div");d.className="bigok";d.textContent="✅";document.body.appendChild(d);setTimeout(function(){d.remove();},950);}
+
+// ===== score =====
+function renderScore(){var app=$("app");var n=QUIZ.questions.length;var pct=Math.round(st.score/n*100);
+var missed=st.answers.map(function(a,i){return a&&a.ok?null:QUIZ.questions[st.order[i]];}).filter(Boolean);
+save("qcm_res_"+QID,{score:st.score,n:n,date:new Date().toISOString()});
+var html='<div class="card"><div class="big">'+st.score+' / '+n+'</div><p style="text-align:center">'+pct+'% — '+comment(pct)+'</p><div class="prog"><i style="width:'+pct+'%"></i></div>';
+html+='<div class="fb neutral" id="bilan"><h4>Bilan de votre performance</h4><div id="bilantxt">⏳ Bilan en préparation…</div></div>';
+html+='<button class="btn" id="rev">Revoir les réponses du QCM</button><button class="btn sec" id="again">Refaire le QCM</button></div>';
+app.innerHTML=html;$("rev").onclick=renderReview;$("again").onclick=function(){startQ();window.scrollTo(0,0);};
+var self=st;
+if(!quotaLeft()){$("bilantxt").innerHTML=md(fallbackBilan(self));return;}
+mistral([{role:"user",content:"Voici les résultats d'un QCM de philosophie (Terminale) sur le devoir de vérité (Constant contre Kant). Score : "+st.score+"/"+n+". Questions manquées : "+missed.map(function(q){return q.q;}).join(" ; ")+". Rédige un bilan de performance en style impersonnel : jamais tu ni vous, pas d'impératifs (tournures comme « Le score obtenu montre… », « Il convient de… »). Donne la performance globale, les types d'erreurs et 2 conseils."}],"mistral-small-latest",400).then(function(t){var txt=t||fallbackBilan(self);$("bilantxt").innerHTML=md(txt);save("qcm_bilan_"+QID,txt);}).catch(function(){$("bilantxt").innerHTML=md(fallbackBilan(self));});}
+function comment(p){return p>=85?"Excellente maîtrise du cours, les explications confirment l'essentiel.":p>=60?"Bonne base : revoyez les explications des questions manquées.":p>=40?"Le cours est à reprendre, en commençant par les questions manquées.":"Reprenez le cours et refaites le QCM après révision.";}
+function fallbackBilan(s){var missed=s.answers.map(function(a,i){return a&&a.ok?null:QUIZ.questions[s.order[i]].q;}).filter(Boolean);
+return "Le score obtenu montre "+(s.score/QUIZ.questions.length>=0.6?"une bonne assimilation globale":"des lacunes à combler")+". Il convient de revoir en priorité : "+(missed.length?missed.join(" ; "):"l'ensemble du cours, aucune erreur n'ayant été relevée")+". Il est recommandé de relire la thèse de Constant et la thèse de Kant, puis de refaire le QCM.";}
+
+// ===== review =====
+function renderReview(){var app=$("app");var html='<div class="card"><h3>Récapitulatif — '+QUIZ.title+'</h3>';
+if(hasChat()){html+='<button class="btn" id="saveqa">💾 Enregistrer les questions et réponses (texte)</button>';}
+html+='<button class="btn" id="res">Enregistrer mon résultat</button></div>';
+QUIZ.questions.forEach(function(q,i){var a=st.answers[i];var qi=st.order.indexOf?i:i;var q2=QUIZ.questions[st.order[i]];
+html+='<div class="card"><div class="tags">'+(q2.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+'</div><h4>'+esc(q2.q)+'</h4>';
+if(a){html+='<p><i>'+(Array.isArray(a.v)?a.v.join(", "):a.v)+' (votre réponse)</i> — '+(a.ok?"✔":"✖")+'</p>';}
+var good=(q2.type==="single"||q2.type==="vf")?q2.good:(q2.type==="multi"?q2.good.join(", "):(q2.type==="match"?q2.pairs.map(function(p){return p[0]+" = "+p[1];}).join(" ; "):(q2.type==="cloze"?q2.cloze.map(function(c){return c.ans[0];}).join(", "):q2.good.join(", "))));
+html+='<p><b>Réponse attendue :</b> '+esc(good)+'</p>';
+var fb=q2.type==="cloze"?("La réponse complète : « "+q2.cloze.map(function(c){return c.txt+c.ans[0];}).join("")+" » — "+q2.fb):(q2.type==="single"||q2.type==="vf"?q2.fb[q2.good]:(q2.type==="multi"?q2.good.map(function(g){return q2.fb[g];}).join(" "):q2.fb));
+html+='<div class="fb neutral"><h4>Explication</h4>'+md(fb)+'</div>';
+var key="chat_"+QID+"_"+i;var ch=load(key,[]);
+html+='<div class="chats" id="chats'+i+'">'+ch.map(function(c,j){return chatHTML(c.q,c.a,c.src,j,i);}).join("")+'</div>';
+html+='<button class="btn sec" data-q="'+i+'">Poser une question</button><div class="qbox" id="qbox'+i+'" style="display:none;margin-top:8px"><textarea id="ta'+i+'" rows="3" placeholder="Poser une autre question sur ce point du cours…"></textarea><button class="btn" data-send="'+i+'">Envoyer</button><button class="btn sec" data-shrink="'+i+'">Réduire</button></div></div>';});
+html+='<button class="btn" id="back">← Retour au score</button>';
+app.innerHTML=html;window.scrollTo(0,0);
+if($("saveqa"))$("saveqa").onclick=saveQA;
+$("res").onclick=saveResult;$("back").onclick=renderScore;
+app.querySelectorAll("button[data-q]").forEach(function(btn){btn.onclick=function(){var i=btn.dataset.q;$("qbox"+i).style.display="block";btn.style.display="none";};});
+app.querySelectorAll("button[data-shrink]").forEach(function(btn){btn.onclick=function(){var i=btn.dataset.shrink;$("qbox"+i).style.display="none";app.querySelector('button[data-q="'+i+'"]').style.display="";};});
+app.querySelectorAll("button[data-send]").forEach(function(btn){btn.onclick=function(){sendQ(btn.dataset.send);};});
+app.querySelectorAll("textarea").forEach(function(ta){ta.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendQ(ta.id.slice(2));}});});}
+function chatHTML(q,a,src,j,i){var h='<div class="chat"><div class="q">Question '+(j+1)+' : '+esc(q)+'</div><div class="a">'+md(a)+'</div>';
+if(src&&src.length){h+='<div class="src">Pages consultées : '+src.map(function(s){return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>';}).join(" · ")+'</div>';}
+h+='<div style="margin-top:6px"><textarea rows="2" id="cta'+i+'_'+j+'" placeholder="Poser une autre question sur ce point du cours…"></textarea><button class="btn" data-csend="'+i+'_'+j+'">Envoyer</button></div></div>';
+return h;}
+function sendQ(i,followUp,jj){var ta=$("cta"+i+"_"+jj)?$("cta"+i+"_"+jj):$("ta"+i);if(!ta)return;var txt=ta.value.trim();if(!txt)return;
+ta.value="";var key="chat_"+QID+"_"+i;var ch=load(key,[]);ch.push({q:txt,a:"",src:[]});save(key,ch);
+var zone=$("chats"+i);zone.insertAdjacentHTML("beforeend",'<div class="chat" id="pend"><div class="q">Question '+(ch.length)+' : '+esc(txt)+'</div><div class="a">⏳ Recherche d\'une réponse…</div></div>');zone.querySelector("#pend .last")&&0;
+if(!quotaLeft()){pendAnswer(i,"Limite quotidienne d'utilisation atteinte pour ce QCM.",[]);return;}
+var courseCtx=JSON.stringify(QUIZ.questions[st.order[i]].q+" — explication : "+QUIZ.questions[st.order[i]].fb);
+searchWeb(txt).then(function(srcs){
+var pend=zone.querySelector("#pend .a");if(pend)pend.innerHTML="⏳ Recherche d\'une réponse…";
+return mistral([{role:"system",content:"Tu réponds à une question d'élève de Terminale sur un cours de philosophie. Fonde la réponse d'abord sur l'explication de la séance ci-dessous, puis cite explicitement toute source utilisée (auteur ou site, titre) avec le lien exact. Réponds en markdown, en français, en vouvoyant l'élève.\nExplication de la séance : "+courseCtx},{role:"user",content:txt+" Sources trouvées : "+(srcs?srcs.map(function(s){return s[0]+" — "+s[1];}).join(" ; "):"aucune")}],"mistral-small-latest",600).then(function(ans){return {ans:ans,srcs:srcs};});})
+.then(function(r){pendAnswer(i,r.ans||"Aucune réponse n'a pu être obtenue. Réessayez plus tard.",r.srcs);})
+.catch(function(){pendAnswer(i,fallbackAns(txt),[]);});}
+function pendAnswer(i,ans,srcs){var key="chat_"+QID+"_"+i;var ch=load(key,[]);ch[ch.length-1].a=ans;ch[ch.length-1].src=srcs||[];save(key,ch);renderReviewChats(i);}
+function renderReviewChats(i){var key="chat_"+QID+"_"+i;var ch=load(key,[]);var zone=$("chats"+i);zone.innerHTML=ch.map(function(c,j){return chatHTML(c.q,c.a,c.src,j,i);}).join("");zone.querySelectorAll("button[data-csend]").forEach(function(btn){btn.onclick=function(){var p=btn.dataset.csend.split("_");sendQ(p[0],true,p[1]);};});zone.querySelectorAll("textarea").forEach(function(ta){ta.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();var p=ta.id.slice(3).split("_");sendQ(p[0],true,p[1]);}});});}
+function hasChat(){for(var i=0;i<QUIZ.questions.length;i++){if(load("chat_"+QID+"_"+i,[]).length)return true;}return false;}
+function fallbackAns(txt){return "Hors connexion, voici l'essentiel du cours sur ce point : la thèse de Kant (devoir absolu de vérité, impératif catégorique) est réfutée par Constant (le devoir de vérité n'existe qu'envers ceux qui ont droit à la vérité). Consultez l'explication affichée sous la question.";}
+
+// ===== web search (français) =====
+function isFrUrl(u){return /(\.fr|fr\.wikipedia\.org|cairn\.info|philomag\.com|openedition\.org|hal\.science|erudit\.org|persee\.fr|classiques\.uqac\.ca)/i.test(u);}
+function searchWeb(q){
+function wiki(){return fetch("https://fr.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*").then(function(r){return r.json();}).then(function(j){return (j.query&&j.query.search||[]).slice(0,4).map(function(s){return ["Wikipédia (fr) : "+s.title,"https://fr.wikipedia.org/wiki/"+encodeURIComponent(s.title.replace(/ /g,"_"))];});}).catch(function(){return [];});}
+function openalex(){return fetch("https://api.openalex.org/works?search="+encodeURIComponent(q)+"&filter=language:fr&per-page=4").then(function(r){return r.json();}).then(function(j){return (j.results||[]).slice(0,4).map(function(w){return [w.display_name,(w.doi||w.id)+""];});}).catch(function(){return [];});}
+function ddg(){return fetch("https://api.duckduckgo.com/?q="+encodeURIComponent(q+" philosophie")+"&format=json&no_html=1&skip_disambig=1").then(function(r){return r.json();}).then(function(j){var out=[];if(j.AbstractURL&&isFrUrl(j.AbstractURL))out.push([j.Heading||"DuckDuckGo",j.AbstractURL]);(j.RelatedTopics||[]).forEach(function(t){if(t.FirstURL&&t.Text&&isFrUrl(t.FirstURL)&&out.length<4)out.push([t.Text.slice(0,60),t.FirstURL]);});return out;}).catch(function(){return [];});}
+return Promise.all([wiki(),openalex(),ddg()]).then(function(rs){var seen={},out=[];rs.forEach(function(list){list.forEach(function(s){var k=s[1];if(!seen[k]&&isFrUrl(s[1])){seen[k]=1;out.push(s);}});});return out.slice(0,7);});}
+
+// ===== exports =====
+function dl(name,txt){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));a.download=name;a.click();}
+function saveQA(){var out=QUIZ.title+"\n"+QUIZ.sub+"\n\n";for(var i=0;i<QUIZ.questions.length;i++){var ch=load("chat_"+QID+"_"+i,[]);if(!ch.length)continue;out+="Question : "+QUIZ.questions[st.order[i]].q+"\n";ch.forEach(function(c){out+="Question posée : "+c.q+"\nRéponse : "+mdPlain(c.a)+"\nPages consultées : "+(c.src||[]).map(function(s){return s[0]+" ("+s[1]+")";}).join(" ; ")+"\n\n";});}
+if(out.trim()===QUIZ.title.trim()+"\n"+QUIZ.sub.trim()){alert("Aucune question posée pour le moment.");return;}
+dl(dlBase()+"-QuestionsReponses.txt",out);}
+function saveResult(){var n=QUIZ.questions.length,pct=Math.round(st.score/n*100);var out=QUIZ.title+"\n"+QUIZ.sub+"\nScore : "+st.score+" / "+n+" ("+pct+"%)\n\n";
+QUIZ.questions.forEach(function(q,i){var a=st.answers[i];var good=q.type==="single"||q.type==="vf"?q.good:(q.type==="multi"?q.good.join(", "):(q.type==="match"?q.pairs.map(function(p){return p[0]+" → "+p[1];}).join(" ; "):(q.type==="cloze"?q.cloze.map(function(c){return c.ans[0];}).join(", "):q.good.join(", "))));var fb=q.type==="cloze"?q.fb:(q.type==="single"||q.type==="vf"?q.fb[q.good]:(q.type==="multi"?q.good.map(function(g){return q.fb[g];}).join(" "):q.fb));
+out+=(i+1)+". "+q.q+"\nRéponse donnée : "+(a?(Array.isArray(a.v)?a.v.join(", "):a.v):"-")+"\nRésultat : "+(a?(a.ok?"réussie ✔":"manquée ✖"):"-")+"\nRéponse attendue : "+good+"\nExplication : "+mdPlain(fb)+"\n\n";});
+out+="Questions posées et réponses obtenues :\n";
+var any=false;for(var i=0;i<QUIZ.questions.length;i++){var ch=load("chat_"+QID+"_"+i,[]);ch.forEach(function(c){any=true;out+="\n"+QUIZ.questions[st.order[i]].q+"\nQuestion posée : "+c.q+"\nRéponse : "+mdPlain(c.a)+"\nPages consultées : "+(c.src||[]).map(function(s){return s[0]+" ("+s[1]+")";}).join(" ; ")+"\n";});}
+if(!any)out+="aucune.\n";dl(dlBase()+"-Resultat.txt",out);}
+
+// ===== floating nav =====
+$("fup").onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
+$("fdn").onclick=function(){window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});};
+
+// ===== help =====
+function helpHTML(){return '<div class="card"><h3 style="color:var(--acc)">Aide</h3><div>'+md(load("qcm_help_"+QID,HELP_DEF))+'</div><button class="btn sec" onclick="this.closest(\'.card\').remove()">Fermer</button></div>';}
+window.addEventListener("load",function(){var app=$("app");app.insertAdjacentHTML("beforeend",'<p class="help" id="helplink">Aide</p>');$("helplink").onclick=function(){app.insertAdjacentHTML("afterbegin",helpHTML());window.scrollTo(0,0);};});
+
+// ===== cheat codes =====
+var clicks=0,lastC=0;
+$("qtitle").addEventListener("click",function(){var now=Date.now();clicks=(now-lastC<700)?clicks+1:1;lastC=now;if(clicks>=3){clicks=0;editMode();}});
+var vclicks=0,lastV=0;
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#val");if(!b)return;var now=Date.now();vclicks=(now-lastV<500)?vclicks+1:1;lastV=now;if(vclicks>=3){vclicks=0;quickFill();}});
+function quickFill(){QUIZ.questions.forEach(function(q,i){st.answers[i]={ok:Math.random()<0.5,v:[]};});st.score=st.answers.filter(function(a){return a.ok;}).length;st.done=true;renderScore();}
+
+// ===== edit mode =====
+function editMode(){var app=$("app");
+var qs=quotaState();
+var panel='<div id="editbox"><b>Mode édition</b><div class="kv">QCM : '+esc(QUIZ.title)+' — identifiant : '+QID+'<br>Jour : '+new Date().toISOString().slice(0,10)+'<br>Identifiant de l\'appareil : '+esc(DEV)+'<br>Adresse IP : '+esc(localStorage.getItem("qcm_ip")||"na")+'<br>Clé de comptage : '+esc(quotaKey()+'_'+hash(localStorage.getItem("qcm_ip")||"na"))+'<br>Plafond quotidien : 25 — utilisations du jour : '+qs.used+' ('+qs.pct+'%)<br>Restant : '+(25-qs.used)+'<br>Limite de session (questions posées) : illimitée dans la session</div>';
+panel+='<div class="edrow"><label>Titre<input type="text" id="etitle" value="'+esc(QUIZ.title)+'"></label><label>Sous-titre<input type="text" id="esub" value="'+esc(QUIZ.sub)+'"></label></div>';
+panel+='<label>Page d\'aide<br><textarea id="ehelp" rows="4">'+esc(load("qcm_help_"+QID,HELP_DEF))+'</textarea></label><div id="eqlist"></div>';
+panel+='<button class="btn" id="eapply">Appliquer les modifications</button><button class="btn sec" id="eaddq">+ Ajouter une question</button><button class="btn sec" id="edljson">Télécharger le QCM (JSON)</button><button class="btn sec" id="edlhtml">Télécharger le QCM (HTML)</button><button class="btn sec" id="eclose">Fermer</button></div>';
+app.insertAdjacentHTML("afterbegin",panel);renderEqList();
+$("eapply").onclick=applyEdits;$("eaddq").onclick=function(){QUIZ.questions.push({type:"single",q:"Nouvelle question",good:"",opts:["",""],"fb":{"":""},tags:[]});renderEqList();};
+$("eclose").onclick=function(){$("editbox").remove();};
+$("edljson").onclick=function(){applyEdits();dl(dlBase()+".json",JSON.stringify(QUIZ,null,2));};
+$("edlhtml").onclick=function(){applyEdits();var html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+html=html.replace(/<script>[\s\S]*?<\/script>\s*<\/body>/,"");
+var cur=document.querySelector("script").textContent;
+var body=document.documentElement.outerHTML;
+var quizLine=body.match(/var QUIZ = \{[\s\S]*?\};/);
+var out=body.replace(quizLine[0],"var QUIZ = "+JSON.stringify(QUIZ)+";").replace(/var HELP_DEF = [\s\S]*?;/,'var HELP_DEF = "'+load("qcm_help_"+QID,HELP_DEF).replace(/"/g,'\\"')+'";');
+dl(dlBase()+".html","<!DOCTYPE html>\n"+out);};
+}
+function renderEqList(){var el=$("eqlist");el.innerHTML="";QUIZ.questions.forEach(function(q,i){
+var d=document.createElement("div");d.className="kv";var good=q.type==="single"||q.type==="vf"?q.good:(q.type==="multi"?q.good.join("|"):q.good?q.good.join("|"):"");
+var opts=q.type==="match"?q.pairs.map(function(p){return p[0]+"="+p[1];}).join(";"):(q.opts||[]).join(";");
+d.innerHTML='<b>Q'+(i+1)+'</b> <button class="btn sec" data-del="'+i+'">Supprimer</button><br><label>Intitulé<input type="text" data-eq="'+i+'" value="'+esc(q.q)+'"></label><br><label>Réponses correctes (séparées par |)<input type="text" data-eg="'+i+'" value="'+esc(good)+'"></label><br><label>Options (séparées par ;)<input type="text" data-eo="'+i+'" value="'+esc(opts)+'"></label><br><label>Explication<textarea rows="2" data-ef="'+i+'">'+esc(q.type==="single"||q.type==="vf"?q.fb[q.good]:(q.type==="multi"?q.good.map(function(g){return q.fb[g];}).join(" "):q.fb))+'</textarea></label><br><label>Tags (virgules)<input type="text" data-et="'+i+'" value="'+esc((q.tags||[]).join(","))+'"></label>';
+el.appendChild(d);d.querySelector("button[data-del]").onclick=function(){QUIZ.questions.splice(i,1);renderEqList();};});}
+function applyEdits(){QUIZ.title=$("etitle").value;QUIZ.sub=$("esub").value;save("qcm_help_"+QID,$("ehelp").value);
+var el=$("eqlist");el.querySelectorAll("[data-eq]").forEach(function(inp){var i=+inp.dataset.eq;QUIZ.questions[i].q=inp.value;});
+el.querySelectorAll("[data-eg]").forEach(function(inp){var i=+inp.dataset.eg;var g=inp.value.split("|").filter(Boolean);if(QUIZ.questions[i].type==="multi"){QUIZ.questions[i].good=g;}else if(QUIZ.questions[i].type==="single"||QUIZ.questions[i].type==="vf"){QUIZ.questions[i].good=g[0];}else{QUIZ.questions[i].good=g;}});
+el.querySelectorAll("[data-eo]").forEach(function(inp){var i=+inp.dataset.eo;var o=inp.value.split(";").filter(Boolean);if(QUIZ.questions[i].type==="match"){QUIZ.questions[i].pairs=o.map(function(p){var t=p.split("=");return [t[0],t.slice(1).join("=")];});}else{QUIZ.questions[i].opts=o;if(QUIZ.questions[i].type==="vf"){}else{var fb={};(QUIZ.questions[i].good instanceof Array?[QUIZ.questions[i].good]:[QUIZ.questions[i].good]).concat(o).forEach(function(x){fb[x]=QUIZ.questions[i].fb&&QUIZ.questions[i].fb[x]||"";});QUIZ.questions[i].fb=fb;}}});
+el.querySelectorAll("[data-ef]").forEach(function(ta){var i=+ta.dataset.ef;var q=QUIZ.questions[i];if(q.type==="single"||q.type==="vf")q.fb[q.good]=ta.value;else if(q.type==="multi")q.good.forEach(function(g){q.fb[g]=ta.value;});else q.fb=ta.value;});
+el.querySelectorAll("[data-et]").forEach(function(inp){var i=+inp.dataset.et;QUIZ.questions[i].tags=inp.value.split(",").map(function(s){return s.trim();}).filter(Boolean);});
+document.getElementById('qtitle').textContent=QUIZ.title;document.title=QUIZ.title;document.getElementById('qsub').textContent=QUIZ.sub||'';startQ();}
+
+// ===== init =====
+document.getElementById('qtitle').textContent=QUIZ.title;document.title=QUIZ.title;document.getElementById('qsub').textContent=QUIZ.sub||'';
+startQ();
+</script>
+</body>
+</html>
