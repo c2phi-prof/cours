@@ -100,7 +100,379 @@ button.ghost{background:var(--ink)}
 <div id="editor" class="hidden"><div class="panel" id="editpanel"></div></div>
 <div class="scrollbtns"><button onclick="scrollPage(0)" title="Revenir tout en haut du QCM" aria-label="Revenir tout en haut"><span class="arr">↑</span></button><button onclick="scrollPage(1)" title="Aller tout en bas du QCM" aria-label="Aller tout en bas"><span class="arr">↓</span></button></div>
 <script>
-var QUIZ = {"title":"Les pièges de l'empathie","sub":"HLP1 — Séance du 4 décembre 2026","questions":[{"type":"single","name":"Pourquoi est-il logiquement impossible de répondre à une question de dissertation en deux parties ?","options":[{"text":"Si la deuxième partie complète la première, il n'y a qu'une seule partie ; si elle s'y oppose, on ne fait qu'opposer deux thèses, ce qui ne répond pas à un problème.","correct":true,"feedback":"Répondre en deux parties est une question de logique, pas de temps. Si la deuxième partie vient compléter la première, c'est qu'il n'y a en réalité qu'une seule partie. Si elle s'oppose à la première, on ne fait qu'opposer deux points de vue, deux thèses : or on ne peut pas répondre à un problème en opposant simplement des thèses. Ce qu'exige une dissertation, c'est une progression de la réflexion vers une solution : au moins trois moments, trois idées différentes qui font progresser vers la réponse. Si l'on a besoin de temps, on met moins d'arguments par moment, on résume, mais on ne sacrifie pas la logique du plan."},{"text":"Parce qu'on n'a jamais assez de temps en deux heures pour écrire trois parties.","correct":false,"feedback":"Répondre en deux parties est une question de logique, pas de temps. Si la deuxième partie vient compléter la première, c'est qu'il n'y a en réalité qu'une seule partie. Si elle s'oppose à la première, on ne fait qu'opposer deux points de vue, deux thèses : or on ne peut pas répondre à un problème en opposant simplement des thèses. Ce qu'exige une dissertation, c'est une progression de la réflexion vers une solution : au moins trois moments, trois idées différentes qui font progresser vers la réponse. Si l'on a besoin de temps, on met moins d'arguments par moment, on résume, mais on ne sacrifie pas la logique du plan."},{"text":"Parce que le correcteur exige mécaniquement trois parties, quel que soit le sujet.","correct":false,"feedback":"Répondre en deux parties est une question de logique, pas de temps. Si la deuxième partie vient compléter la première, c'est qu'il n'y a en réalité qu'une seule partie. Si elle s'oppose à la première, on ne fait qu'opposer deux points de vue, deux thèses : or on ne peut pas répondre à un problème en opposant simplement des thèses. Ce qu'exige une dissertation, c'est une progression de la réflexion vers une solution : au moins trois moments, trois idées différentes qui font progresser vers la réponse. Si l'on a besoin de temps, on met moins d'arguments par moment, on résume, mais on ne sacrifie pas la logique du plan."},{"text":"Parce qu'une question de dissertation ne peut jamais recevoir de réponse.","correct":false,"feedback":"Répondre en deux parties est une question de logique, pas de temps. Si la deuxième partie vient compléter la première, c'est qu'il n'y a en réalité qu'une seule partie. Si elle s'oppose à la première, on ne fait qu'opposer deux points de vue, deux thèses : or on ne peut pas répondre à un problème en opposant simplement des thèses. Ce qu'exige une dissertation, c'est une progression de la réflexion vers une solution : au moins trois moments, trois idées différentes qui font progresser vers la réponse. Si l'on a besoin de temps, on met moins d'arguments par moment, on résume, mais on ne sacrifie pas la logique du plan."}],"tags":["méthode"]},{"type":"single","name":"Vrai ou faux : faire un plan d'au moins trois moments est une question de temps.","options":[{"text":"Faux","correct":true,"feedback":"Faux : ce n'est pas une question de temps, mais de logique. On peut organiser sa réflexion en trois moments en deux heures comme en dix minutes (par exemple au grand oral, où le plan en deux parties est tout aussi impossible). Si l'on manque de temps, on met moins d'arguments dans chaque moment, mais on garde la progression vers une solution."},{"text":"Vrai","correct":false,"feedback":"Faux : ce n'est pas une question de temps, mais de logique. On peut organiser sa réflexion en trois moments en deux heures comme en dix minutes (par exemple au grand oral, où le plan en deux parties est tout aussi impossible). Si l'on manque de temps, on met moins d'arguments dans chaque moment, mais on garde la progression vers une solution."}],"tags":["méthode"]},{"type":"matching","name":"Associez chaque moment du plan possible du sujet « L'homme a-t-il besoin d'un maître ? » à son contenu.","pairs":[{"q":"Premier moment","a":"Le maître au sens de l'éducateur répond à un besoin humain : sans instinct, l'homme doit être éduqué pour devenir adulte et libre"},{"q":"Deuxième moment","a":"La même finalité (rendre libre) peut être assurée par une éducation sans maître : Rousseau, Rancière"},{"q":"Troisième moment","a":"Le maître au sens de celui qui domine ne répond à aucun besoin, et pourtant les hommes réclament des figures d'autorité : La Boétie"}],"feedback":"Le plan esquissé en correction : 1) si le maître est défini comme l'éducateur (le maître d'école, le précepteur), il répond à un besoin humain essiel : l'homme naît sans instinct, il n'est pas déjà constitué (Kant), il doit être éduqué pour devenir adulte, c'est-à-dire libre. 2) La même finalité (rendre l'enfant libre, digne de l'existence humaine) peut être garantie par une autre forme d'éducation, sans maître : Rousseau (l'éducation négative, qu'il vaut mieux appeler éducation sans maître), Rancière. 3) Si le maître est défini comme celui qui domine (le maître de l'esclave), il ne satisfait a priori aucun besoin : personne ne demande un maître pour être battu. Et pourtant les hommes réclament des figures d'autorité, des gens qu'ils veulent suivre aveuglément, qui ne veulent pas penser par eux-mêmes : La Boétie (Discours de la servitude volontaire), Tocqueville (les dangers de la société démocratique américaine). L'erreur d'une copie : n'avoir défini le maître que du côté positif (l'éducateur), sans penser au maître de l'esclave, ce qui privait le sujet de sa tension.","tags":["méthode","Kant","Rousseau","La Boétie"]},{"type":"single","name":"Que doit contenir la fiche de remédiation à faire à partir de la copie du DS ?","options":[{"text":"Sur une copie double : l'appréciation collée en première page, puis domaine par domaine (problématique, argumentation, connaissances, expression écrite) la correction des erreurs, et enfin les résolutions à retenir.","correct":true,"feedback":"La fiche de remédiation se fait sur une copie double : en première page, on colle l'appréciation détaillée (qui porte sur quatre domaines de compétences : la problématique, l'argumentation, les connaissances du cours, l'expression écrite) ; puis, domaine par domaine, on cherche à corriger les erreurs relevées (les phrases marquées d'une croix dans la marge, signalant des fautes graves ou trop nombreuses, sont à réécrire correctement) ; enfin, pour la fois suivante, on note des résolutions : les points dont il faut se souvenir pour ne pas répéter les mêmes erreurs. Un corrigé du DS sera distribué la semaine prochaine."},{"text":"La copie du DS recopiée en entier, sans commentaire.","correct":false,"feedback":"La fiche de remédiation se fait sur une copie double : en première page, on colle l'appréciation détaillée (qui porte sur quatre domaines de compétences : la problématique, l'argumentation, les connaissances du cours, l'expression écrite) ; puis, domaine par domaine, on cherche à corriger les erreurs relevées (les phrases marquées d'une croix dans la marge, signalant des fautes graves ou trop nombreuses, sont à réécrire correctement) ; enfin, pour la fois suivante, on note des résolutions : les points dont il faut se souvenir pour ne pas répéter les mêmes erreurs. Un corrigé du DS sera distribué la semaine prochaine."},{"text":"Un résumé du cours de l'année, sans rapport avec la copie.","correct":false,"feedback":"La fiche de remédiation se fait sur une copie double : en première page, on colle l'appréciation détaillée (qui porte sur quatre domaines de compétences : la problématique, l'argumentation, les connaissances du cours, l'expression écrite) ; puis, domaine par domaine, on cherche à corriger les erreurs relevées (les phrases marquées d'une croix dans la marge, signalant des fautes graves ou trop nombreuses, sont à réécrire correctement) ; enfin, pour la fois suivante, on note des résolutions : les points dont il faut se souvenir pour ne pas répéter les mêmes erreurs. Un corrigé du DS sera distribué la semaine prochaine."},{"text":"La liste des auteurs du programme et leurs œuvres.","correct":false,"feedback":"La fiche de remédiation se fait sur une copie double : en première page, on colle l'appréciation détaillée (qui porte sur quatre domaines de compétences : la problématique, l'argumentation, les connaissances du cours, l'expression écrite) ; puis, domaine par domaine, on cherche à corriger les erreurs relevées (les phrases marquées d'une croix dans la marge, signalant des fautes graves ou trop nombreuses, sont à réécrire correctement) ; enfin, pour la fois suivante, on note des résolutions : les points dont il faut se souvenir pour ne pas répéter les mêmes erreurs. Un corrigé du DS sera distribué la semaine prochaine."}],"tags":["méthode"]},{"type":"single","name":"Quel équivalent français le professeur propose-t-il pour le concept de « grievability » de Judith Butler ?","options":[{"text":"La pleurabilité : à quel point une vie est endeuillable, à quel point on attribue une valeur à sa disparition (grief, en anglais : être en deuil, faire son deuil).","correct":true,"feedback":"Le concept de grievability de Judith Butler se traduit par la pleurabilité : à quel point une vie est endeuillable, à quel point on attribue à une vie une valeur, ce qui permet aussi d'attribuer une valeur à sa disparition. En anglais, grief, c'est être en deuil, faire son deuil : pas seulement verser des larmes. Butler forge ce concept à partir d'un constat : l'époque contemporaine produit beaucoup de morts dont personne ne pleure la disparition. Pourquoi s'émouvoir de la perte de certaines vies plus que d'autres ? Pour qu'une mort émeuve, il faut que la vie ait d'abord été reconnue comme ayant une valeur."},{"text":"La gravité : le sérieux avec lequel on considère un événement.","correct":false,"feedback":"Le concept de grievability de Judith Butler se traduit par la pleurabilité : à quel point une vie est endeuillable, à quel point on attribue à une vie une valeur, ce qui permet aussi d'attribuer une valeur à sa disparition. En anglais, grief, c'est être en deuil, faire son deuil : pas seulement verser des larmes. Butler forge ce concept à partir d'un constat : l'époque contemporaine produit beaucoup de morts dont personne ne pleure la disparition. Pourquoi s'émouvoir de la perte de certaines vies plus que d'autres ? Pour qu'une mort émeuve, il faut que la vie ait d'abord été reconnue comme ayant une valeur."},{"text":"La culpabilité : le blâme moral attaché à une disparition.","correct":false,"feedback":"Le concept de grievability de Judith Butler se traduit par la pleurabilité : à quel point une vie est endeuillable, à quel point on attribue à une vie une valeur, ce qui permet aussi d'attribuer une valeur à sa disparition. En anglais, grief, c'est être en deuil, faire son deuil : pas seulement verser des larmes. Butler forge ce concept à partir d'un constat : l'époque contemporaine produit beaucoup de morts dont personne ne pleure la disparition. Pourquoi s'émouvoir de la perte de certaines vies plus que d'autres ? Pour qu'une mort émeuve, il faut que la vie ait d'abord été reconnue comme ayant une valeur."},{"text":"La pluralité : le fait que les vies humaines sont toujours multiples.","correct":false,"feedback":"Le concept de grievability de Judith Butler se traduit par la pleurabilité : à quel point une vie est endeuillable, à quel point on attribue à une vie une valeur, ce qui permet aussi d'attribuer une valeur à sa disparition. En anglais, grief, c'est être en deuil, faire son deuil : pas seulement verser des larmes. Butler forge ce concept à partir d'un constat : l'époque contemporaine produit beaucoup de morts dont personne ne pleure la disparition. Pourquoi s'émouvoir de la perte de certaines vies plus que d'autres ? Pour qu'une mort émeuve, il faut que la vie ait d'abord été reconnue comme ayant une valeur."}],"tags":["Butler","la justice"]},{"type":"single","name":"Quelle est la différence entre un biais cognitif et un préjugé ?","options":[{"text":"Le biais cognitif est naturel et inévitable, même quand on le connaît (comme une illusion d'optique) ; le préjugé est une croyance construite culturellement. Les deux peuvent s'associer.","correct":true,"feedback":"Le biais cognitif est naturel : il vient du fonctionnement de notre cerveau, et on n'y peut rien. Même si l'on connaît le mécanisme d'une illusion d'optique, on ne peut pas empêcher d'en être victime (le soleil paraît plus gros à l'horizon, bien qu'on sache que c'est la Terre qui tourne ; les yeux plus gros que le ventre). Le préjugé, lui, est construit culturellement : c'est une croyance, une opinion, qui n'a rien de naturel. Ce que montre l'exemple du documentaire (l'étude de 2016 sur les préjugés raciaux dans l'évaluation de la douleur : des étudiants en médecine donnant jusqu'à 30 % de morphine en moins, parce qu'ils croient, sur la foi de faux savoirs médicaux, que la peau noire serait moins sensible) : les biais cognitifs naturels et les préjugés sociaux peuvent s'associer et s'alimenter mutuellement."},{"text":"Le biais cognitif est une croyance culturelle ; le préjugé est naturel.","correct":false,"feedback":"Le biais cognitif est naturel : il vient du fonctionnement de notre cerveau, et on n'y peut rien. Même si l'on connaît le mécanisme d'une illusion d'optique, on ne peut pas empêcher d'en être victime (le soleil paraît plus gros à l'horizon, bien qu'on sache que c'est la Terre qui tourne ; les yeux plus gros que le ventre). Le préjugé, lui, est construit culturellement : c'est une croyance, une opinion, qui n'a rien de naturel. Ce que montre l'exemple du documentaire (l'étude de 2016 sur les préjugés raciaux dans l'évaluation de la douleur : des étudiants en médecine donnant jusqu'à 30 % de morphine en moins, parce qu'ils croient, sur la foi de faux savoirs médicaux, que la peau noire serait moins sensible) : les biais cognitifs naturels et les préjugés sociaux peuvent s'associer et s'alimenter mutuellement."},{"text":"Il n'y a aucune différence : les deux mots sont des synonymes.","correct":false,"feedback":"Le biais cognitif est naturel : il vient du fonctionnement de notre cerveau, et on n'y peut rien. Même si l'on connaît le mécanisme d'une illusion d'optique, on ne peut pas empêcher d'en être victime (le soleil paraît plus gros à l'horizon, bien qu'on sache que c'est la Terre qui tourne ; les yeux plus gros que le ventre). Le préjugé, lui, est construit culturellement : c'est une croyance, une opinion, qui n'a rien de naturel. Ce que montre l'exemple du documentaire (l'étude de 2016 sur les préjugés raciaux dans l'évaluation de la douleur : des étudiants en médecine donnant jusqu'à 30 % de morphine en moins, parce qu'ils croient, sur la foi de faux savoirs médicaux, que la peau noire serait moins sensible) : les biais cognitifs naturels et les préjugés sociaux peuvent s'associer et s'alimenter mutuellement."},{"text":"Le préjugé disparaît dès qu'on le connaît ; le biais, non.","correct":false,"feedback":"Le biais cognitif est naturel : il vient du fonctionnement de notre cerveau, et on n'y peut rien. Même si l'on connaît le mécanisme d'une illusion d'optique, on ne peut pas empêcher d'en être victime (le soleil paraît plus gros à l'horizon, bien qu'on sache que c'est la Terre qui tourne ; les yeux plus gros que le ventre). Le préjugé, lui, est construit culturellement : c'est une croyance, une opinion, qui n'a rien de naturel. Ce que montre l'exemple du documentaire (l'étude de 2016 sur les préjugés raciaux dans l'évaluation de la douleur : des étudiants en médecine donnant jusqu'à 30 % de morphine en moins, parce qu'ils croient, sur la foi de faux savoirs médicaux, que la peau noire serait moins sensible) : les biais cognitifs naturels et les préjugés sociaux peuvent s'associer et s'alimenter mutuellement."}],"tags":["la raison","la culture"]},{"type":"matching","name":"Associez chaque forme de déshumanisation à sa définition.","pairs":[{"q":"La déshumanisation mécaniste","a":"Réduire un groupe d'humains à des objets, des corps (jusqu'aux expériences médicales dans les génocides)"},{"q":"La déshumanisation animalisante","a":"Assimiler des individus à des animaux (rongeurs, insectes), ce qui rend dicible l'éradication"},{"q":"La déshumanisation morale","a":"Attribuer au groupe une déviance morale qui le pose comme menace à un ordre du monde jugé bon"}],"feedback":"Sama Karaki liste trois grandes formes de déshumanisation. La déshumanisation mécaniste : on abaisse un groupe au rang d'objets, de corps (dans plusieurs génocides, les corps ont été utilisés pour des expériences médicales). La déshumanisation animalisante : on assimile des individus à des animaux (les Juifs rongeurs, l'éradication des insectes), ces métaphores facilitant le retrait de l'empathie morale. La déshumanisation morale : on ne retire pas l'humanité de l'autre, mais on lui attribue des formes de déviance morale qui le positionnent comme hostile, menace potentielle à un ordre du monde que l'on considère comme bon (par exemple certains discours politiques sur les minorités). Ce mécanisme a pour corollaire, chez Butler, l'absence de deuil, la non-pleurabilité des victimes.","tags":["la justice","Butler"]},{"type":"single","name":"Qu'est-ce que la victimisation, dernier phénomène étudié dans la vidéo ?","options":[{"text":"Tirer un bénéfice ou un intérêt du statut de victime : revendiquer ce statut peut donner une supériorité morale tout en rejetant la responsabilité de son comportement (psychologue Ofer Zur).","correct":true,"feedback":"La victimisation, c'est le fait de victimiser : essayer de tirer un bénéfice, un intérêt, du statut de victime. Le psychologue Ofer Zur, cité par Sama Karaki, explique que revendiquer le statut de victime et rejeter le blâme sur autrui peut permettre d'accéder à une supériorité morale tout en rejetant la responsabilité de son propre comportement. Exemples analysés : le « racisme anti-blanc », qui ignore les rapports objectifs de force et de domination pour s'asseoir sur un ressenti de perte de privilège ; la réaction masculiniste à l'ouverture de la parole après #MeToo. Attention, précise le professeur : ce ne sont pas forcément des intentions individuelles délibérées : un homme qui a vécu dans une société patriarcale et se trouve soudain scruté peut se vivre comme victime."},{"text":"Le fait d'être réellement victime d'une domination.","correct":false,"feedback":"La victimisation, c'est le fait de victimiser : essayer de tirer un bénéfice, un intérêt, du statut de victime. Le psychologue Ofer Zur, cité par Sama Karaki, explique que revendiquer le statut de victime et rejeter le blâme sur autrui peut permettre d'accéder à une supériorité morale tout en rejetant la responsabilité de son propre comportement. Exemples analysés : le « racisme anti-blanc », qui ignore les rapports objectifs de force et de domination pour s'asseoir sur un ressenti de perte de privilège ; la réaction masculiniste à l'ouverture de la parole après #MeToo. Attention, précise le professeur : ce ne sont pas forcément des intentions individuelles délibérées : un homme qui a vécu dans une société patriarcale et se trouve soudain scruté peut se vivre comme victime."},{"text":"Le fait de plaindre sincèrement les victimes d'une injustice.","correct":false,"feedback":"La victimisation, c'est le fait de victimiser : essayer de tirer un bénéfice, un intérêt, du statut de victime. Le psychologue Ofer Zur, cité par Sama Karaki, explique que revendiquer le statut de victime et rejeter le blâme sur autrui peut permettre d'accéder à une supériorité morale tout en rejetant la responsabilité de son propre comportement. Exemples analysés : le « racisme anti-blanc », qui ignore les rapports objectifs de force et de domination pour s'asseoir sur un ressenti de perte de privilège ; la réaction masculiniste à l'ouverture de la parole après #MeToo. Attention, précise le professeur : ce ne sont pas forcément des intentions individuelles délibérées : un homme qui a vécu dans une société patriarcale et se trouve soudain scruté peut se vivre comme victime."},{"text":"Le refus de reconnaître les victimes d'un crime.","correct":false,"feedback":"La victimisation, c'est le fait de victimiser : essayer de tirer un bénéfice, un intérêt, du statut de victime. Le psychologue Ofer Zur, cité par Sama Karaki, explique que revendiquer le statut de victime et rejeter le blâme sur autrui peut permettre d'accéder à une supériorité morale tout en rejetant la responsabilité de son propre comportement. Exemples analysés : le « racisme anti-blanc », qui ignore les rapports objectifs de force et de domination pour s'asseoir sur un ressenti de perte de privilège ; la réaction masculiniste à l'ouverture de la parole après #MeToo. Attention, précise le professeur : ce ne sont pas forcément des intentions individuelles délibérées : un homme qui a vécu dans une société patriarcale et se trouve soudain scruté peut se vivre comme victime."}],"tags":["la justice"]},{"type":"single","name":"Pourquoi l'empathie conduit-elle nécessairement à une forme de déshumanisation ?","options":[{"text":"Parce qu'être empathique envers certaines personnes implique d'être insensible envers les autres : l'empathie est forcément sélective, donc injuste, et c'est un biais dont on ne se rend pas compte.","correct":true,"feedback":"La logique de l'empathie, c'est-à-dire fonder son jugement sur ce que l'on ressent, conduit à la déshumanisation. Car éprouver de l'empathie pour certaines personnes va de pair avec ne pas éprouver de sentiments pour d'autres : être empathique, c'est forcément être sélectif, et l'on n'est jamais empathique envers tout le monde. Si je suis sensible pour certaines personnes, c'est parce que je suis insensible envers les autres : les deux sont liés. Voilà pourquoi l'empathie pose un problème de justice : on n'est pas juste quand on est empathique, et on ne s'en rend pas compte parce que c'est un biais cognitif, et que ceux envers qui l'on est indifférent, on ne les connaît pas, précisément parce qu'ils nous sont indifférents. On peut aimer les chiens, les chats, les animaux domestiques, et continuer de manger de la viande : on ne peut pas être empathique envers tout."},{"text":"Parce que l'empathie est une maladie mentale.","correct":false,"feedback":"La logique de l'empathie, c'est-à-dire fonder son jugement sur ce que l'on ressent, conduit à la déshumanisation. Car éprouver de l'empathie pour certaines personnes va de pair avec ne pas éprouver de sentiments pour d'autres : être empathique, c'est forcément être sélectif, et l'on n'est jamais empathique envers tout le monde. Si je suis sensible pour certaines personnes, c'est parce que je suis insensible envers les autres : les deux sont liés. Voilà pourquoi l'empathie pose un problème de justice : on n'est pas juste quand on est empathique, et on ne s'en rend pas compte parce que c'est un biais cognitif, et que ceux envers qui l'on est indifférent, on ne les connaît pas, précisément parce qu'ils nous sont indifférents. On peut aimer les chiens, les chats, les animaux domestiques, et continuer de manger de la viande : on ne peut pas être empathique envers tout."},{"text":"Parce que l'empathie oblige à s'identifier aux animaux plutôt qu'aux humains.","correct":false,"feedback":"La logique de l'empathie, c'est-à-dire fonder son jugement sur ce que l'on ressent, conduit à la déshumanisation. Car éprouver de l'empathie pour certaines personnes va de pair avec ne pas éprouver de sentiments pour d'autres : être empathique, c'est forcément être sélectif, et l'on n'est jamais empathique envers tout le monde. Si je suis sensible pour certaines personnes, c'est parce que je suis insensible envers les autres : les deux sont liés. Voilà pourquoi l'empathie pose un problème de justice : on n'est pas juste quand on est empathique, et on ne s'en rend pas compte parce que c'est un biais cognitif, et que ceux envers qui l'on est indifférent, on ne les connaît pas, précisément parce qu'ils nous sont indifférents. On peut aimer les chiens, les chats, les animaux domestiques, et continuer de manger de la viande : on ne peut pas être empathique envers tout."},{"text":"Parce qu'on peut être empathique envers tout le monde sans exception.","correct":false,"feedback":"La logique de l'empathie, c'est-à-dire fonder son jugement sur ce que l'on ressent, conduit à la déshumanisation. Car éprouver de l'empathie pour certaines personnes va de pair avec ne pas éprouver de sentiments pour d'autres : être empathique, c'est forcément être sélectif, et l'on n'est jamais empathique envers tout le monde. Si je suis sensible pour certaines personnes, c'est parce que je suis insensible envers les autres : les deux sont liés. Voilà pourquoi l'empathie pose un problème de justice : on n'est pas juste quand on est empathique, et on ne s'en rend pas compte parce que c'est un biais cognitif, et que ceux envers qui l'on est indifférent, on ne les connaît pas, précisément parce qu'ils nous sont indifférents. On peut aimer les chiens, les chats, les animaux domestiques, et continuer de manger de la viande : on ne peut pas être empathique envers tout."}],"tags":["la justice","la conscience"]},{"type":"single","name":"Que montre l'exemple du procès Gisèle Pelicot, analysé dans la vidéo ?","options":[{"text":"Notre empathie est manipulable : la défense creuse le passé de la victime pour lui retirer de l'innocence (« victime imparfaite ») et présente les coupables comme parfaitement insérés (« coupables parfaits ») : c'est le capital d'innocence qui règle notre empathie.","correct":true,"feedback":"On accorde naturellement notre empathie aux victimes, et cette empathie est d'autant plus puissante que la victime passe pour innocente : c'est le capital d'innocence. Le procès Gisèle Pelicot montre la manipulation de ce capital : les avocats de la défense creusaient dans le passé de la victime des événements sans rapport avec le procès pour lui retirer de son innocence (la « victime imparfaite »), tandis que les violeurs étaient présentés comme parfaitement insérés professionnellement, familialement, socialement (le sapeur-pompier, le transporteur de personnes handicapées) : des « coupables parfaits ». Notre empathie est très facilement manipulable : c'est pourquoi il est dangereux de fonder notre boussole morale sur l'empathie."},{"text":"Que la justice condamne toujours correctement les coupables.","correct":false,"feedback":"On accorde naturellement notre empathie aux victimes, et cette empathie est d'autant plus puissante que la victime passe pour innocente : c'est le capital d'innocence. Le procès Gisèle Pelicot montre la manipulation de ce capital : les avocats de la défense creusaient dans le passé de la victime des événements sans rapport avec le procès pour lui retirer de son innocence (la « victime imparfaite »), tandis que les violeurs étaient présentés comme parfaitement insérés professionnellement, familialement, socialement (le sapeur-pompier, le transporteur de personnes handicapées) : des « coupables parfaits ». Notre empathie est très facilement manipulable : c'est pourquoi il est dangereux de fonder notre boussole morale sur l'empathie."},{"text":"Que l'innocence d'une victime n'a aucune influence sur l'opinion.","correct":false,"feedback":"On accorde naturellement notre empathie aux victimes, et cette empathie est d'autant plus puissante que la victime passe pour innocente : c'est le capital d'innocence. Le procès Gisèle Pelicot montre la manipulation de ce capital : les avocats de la défense creusaient dans le passé de la victime des événements sans rapport avec le procès pour lui retirer de son innocence (la « victime imparfaite »), tandis que les violeurs étaient présentés comme parfaitement insérés professionnellement, familialement, socialement (le sapeur-pompier, le transporteur de personnes handicapées) : des « coupables parfaits ». Notre empathie est très facilement manipulable : c'est pourquoi il est dangereux de fonder notre boussole morale sur l'empathie."},{"text":"Que l'empathie du public est identique pour toutes les parties du procès.","correct":false,"feedback":"On accorde naturellement notre empathie aux victimes, et cette empathie est d'autant plus puissante que la victime passe pour innocente : c'est le capital d'innocence. Le procès Gisèle Pelicot montre la manipulation de ce capital : les avocats de la défense creusaient dans le passé de la victime des événements sans rapport avec le procès pour lui retirer de son innocence (la « victime imparfaite »), tandis que les violeurs étaient présentés comme parfaitement insérés professionnellement, familialement, socialement (le sapeur-pompier, le transporteur de personnes handicapées) : des « coupables parfaits ». Notre empathie est très facilement manipulable : c'est pourquoi il est dangereux de fonder notre boussole morale sur l'empathie."}],"tags":["la justice"]},{"type":"single","name":"Selon Sama Karaki, pourquoi la « culture de l'empathie », devenue une sorte de mantra, est-elle problématique ?","options":[{"text":"Elle dépolitise les événements et nourrit une gratification morale chez celui qui compatit : le monde devient une opportunité d'émancipation personnelle, jusqu'à une forme de tourisme affectif.","correct":true,"feedback":"Pour Sama Karaki, le mot d'empathie est devenu une sorte de mantra depuis quelques années, et cette culture de l'empathie est problématique : elle a pour effet de dépolitiser les événements en nourrissant une sorte de gratification morale chez celui qui compatit. Au centre d'une culture de développement personnel, on vit le monde comme une opportunité d'émancipation personnelle : on peut, en s'immergeant dans les expériences affectives des autres, finir par consommer l'expérience d'autrui comme une forme de tourisme affectif."},{"text":"Elle rend les gens trop tristes.","correct":false,"feedback":"Pour Sama Karaki, le mot d'empathie est devenu une sorte de mantra depuis quelques années, et cette culture de l'empathie est problématique : elle a pour effet de dépolitiser les événements en nourrissant une sorte de gratification morale chez celui qui compatit. Au centre d'une culture de développement personnel, on vit le monde comme une opportunité d'émancipation personnelle : on peut, en s'immergeant dans les expériences affectives des autres, finir par consommer l'expérience d'autrui comme une forme de tourisme affectif."},{"text":"Elle pousse les gens à s'engager politiquement de façon excessive.","correct":false,"feedback":"Pour Sama Karaki, le mot d'empathie est devenu une sorte de mantra depuis quelques années, et cette culture de l'empathie est problématique : elle a pour effet de dépolitiser les événements en nourrissant une sorte de gratification morale chez celui qui compatit. Au centre d'une culture de développement personnel, on vit le monde comme une opportunité d'émancipation personnelle : on peut, en s'immergeant dans les expériences affectives des autres, finir par consommer l'expérience d'autrui comme une forme de tourisme affectif."},{"text":"Elle interdit tout sentiment envers autrui.","correct":false,"feedback":"Pour Sama Karaki, le mot d'empathie est devenu une sorte de mantra depuis quelques années, et cette culture de l'empathie est problématique : elle a pour effet de dépolitiser les événements en nourrissant une sorte de gratification morale chez celui qui compatit. Au centre d'une culture de développement personnel, on vit le monde comme une opportunité d'émancipation personnelle : on peut, en s'immergeant dans les expériences affectives des autres, finir par consommer l'expérience d'autrui comme une forme de tourisme affectif."}],"tags":["la justice","la conscience"]},{"type":"single","name":"Quelles sont les trois raisons de se méfier de l'empathie, résumées en fin de première partie ?","options":[{"text":"C'est une illusion (un biais cognitif) ; ce biais est facilement manipulable ; on ne doit donc pas fonder nos jugements moraux sur l'empathie.","correct":true,"feedback":"Les trois raisons de se méfier de l'empathie : premièrement, c'est une illusion, un biais cognitif (sélectif, relatif, inconscient), comme la première partie du chapitre l'a montré ; deuxièmement, ce biais cognitif est facilement manipulable (capital d'innocence, victimes et coupables parfaits, victimisation) ; troisièmement, on ne doit pas fonder nos jugements moraux sur l'empathie, parce qu'elle conduit à la partialité, à l'injustice. D'où la question qui ouvre la deuxième partie du chapitre : sur quoi d'autre fonder nos jugements moraux ?"},{"text":"Elle est trop universelle, trop rationnelle et trop froide.","correct":false,"feedback":"Les trois raisons de se méfier de l'empathie : premièrement, c'est une illusion, un biais cognitif (sélectif, relatif, inconscient), comme la première partie du chapitre l'a montré ; deuxièmement, ce biais cognitif est facilement manipulable (capital d'innocence, victimes et coupables parfaits, victimisation) ; troisièmement, on ne doit pas fonder nos jugements moraux sur l'empathie, parce qu'elle conduit à la partialité, à l'injustice. D'où la question qui ouvre la deuxième partie du chapitre : sur quoi d'autre fonder nos jugements moraux ?"},{"text":"Elle est interdite par la morale, inutile en politique et absente du cerveau.","correct":false,"feedback":"Les trois raisons de se méfier de l'empathie : premièrement, c'est une illusion, un biais cognitif (sélectif, relatif, inconscient), comme la première partie du chapitre l'a montré ; deuxièmement, ce biais cognitif est facilement manipulable (capital d'innocence, victimes et coupables parfaits, victimisation) ; troisièmement, on ne doit pas fonder nos jugements moraux sur l'empathie, parce qu'elle conduit à la partialité, à l'injustice. D'où la question qui ouvre la deuxième partie du chapitre : sur quoi d'autre fonder nos jugements moraux ?"},{"text":"Elle est une vertu parfaite dont il faut seulement se montrer digne.","correct":false,"feedback":"Les trois raisons de se méfier de l'empathie : premièrement, c'est une illusion, un biais cognitif (sélectif, relatif, inconscient), comme la première partie du chapitre l'a montré ; deuxièmement, ce biais cognitif est facilement manipulable (capital d'innocence, victimes et coupables parfaits, victimisation) ; troisièmement, on ne doit pas fonder nos jugements moraux sur l'empathie, parce qu'elle conduit à la partialité, à l'injustice. D'où la question qui ouvre la deuxième partie du chapitre : sur quoi d'autre fonder nos jugements moraux ?"}],"tags":["la justice","la conscience"]},{"type":"cloze","name":"Complétez la conclusion de la première partie.","segs":[{"t":"Il faut se méfier de l'empathie : c'est une illusion, un biais "},{"blank":["cognitif"]},{"t":" ; ce biais est facilement "},{"blank":["manipulable"]},{"t":" ; et l'on ne doit pas fonder nos jugements "},{"blank":["moraux"]},{"t":" sur l'empathie. Question pour la suite du chapitre : sur quoi d'autre les fonder ?"}],"feedback":"La conclusion à retenir : il faut se méfier de l'empathie, d'abord parce que c'est une illusion, un biais cognitif ; ensuite parce que ce biais est facilement manipulable ; enfin parce qu'on ne doit pas fonder nos jugements moraux sur l'empathie. Reste la question de la deuxième partie : sur quoi d'autre faut-il fonder nos jugements moraux ? Réponse la semaine prochaine."}]}
+var QUIZ = {
+ "title": "Les pièges de l'empathie",
+ "sub": "HLP1 — Séance du 4 décembre 2026",
+ "questions": [
+  {
+   "type": "single",
+   "name": "Pourquoi est-il logiquement impossible de répondre à une question de dissertation en deux parties ?",
+   "options": [
+    {
+     "text": "Si la deuxième partie complète la première, il n'y a qu'une seule partie ; si elle s'y oppose, on ne fait qu'opposer deux thèses, ce qui ne répond pas à un problème.",
+     "correct": true,
+     "feedback": "Répondre en deux parties est une question de logique, pas de temps. Si la deuxième partie vient compléter la première, c'est qu'il n'y a en réalité qu'une seule partie. Si elle s'oppose à la première, on ne fait qu'opposer deux points de vue, deux thèses : or on ne peut pas répondre à un problème en opposant simplement des thèses. Ce qu'exige une dissertation, c'est une progression de la réflexion vers une solution : au moins trois moments, trois idées différentes qui font progresser vers la réponse. Si l'on a besoin de temps, on met moins d'arguments par moment, on résume, mais on ne sacrifie pas la logique du plan."
+    },
+    {
+     "text": "Parce qu'on n'a jamais assez de temps en deux heures pour écrire trois parties.",
+     "correct": false,
+     "feedback": "Répondre en deux parties est une question de logique, pas de temps. Si la deuxième partie vient compléter la première, c'est qu'il n'y a en réalité qu'une seule partie. Si elle s'oppose à la première, on ne fait qu'opposer deux points de vue, deux thèses : or on ne peut pas répondre à un problème en opposant simplement des thèses. Ce qu'exige une dissertation, c'est une progression de la réflexion vers une solution : au moins trois moments, trois idées différentes qui font progresser vers la réponse. Si l'on a besoin de temps, on met moins d'arguments par moment, on résume, mais on ne sacrifie pas la logique du plan."
+    },
+    {
+     "text": "Parce que le correcteur exige mécaniquement trois parties, quel que soit le sujet.",
+     "correct": false,
+     "feedback": "Répondre en deux parties est une question de logique, pas de temps. Si la deuxième partie vient compléter la première, c'est qu'il n'y a en réalité qu'une seule partie. Si elle s'oppose à la première, on ne fait qu'opposer deux points de vue, deux thèses : or on ne peut pas répondre à un problème en opposant simplement des thèses. Ce qu'exige une dissertation, c'est une progression de la réflexion vers une solution : au moins trois moments, trois idées différentes qui font progresser vers la réponse. Si l'on a besoin de temps, on met moins d'arguments par moment, on résume, mais on ne sacrifie pas la logique du plan."
+    },
+    {
+     "text": "Parce qu'une question de dissertation ne peut jamais recevoir de réponse.",
+     "correct": false,
+     "feedback": "Répondre en deux parties est une question de logique, pas de temps. Si la deuxième partie vient compléter la première, c'est qu'il n'y a en réalité qu'une seule partie. Si elle s'oppose à la première, on ne fait qu'opposer deux points de vue, deux thèses : or on ne peut pas répondre à un problème en opposant simplement des thèses. Ce qu'exige une dissertation, c'est une progression de la réflexion vers une solution : au moins trois moments, trois idées différentes qui font progresser vers la réponse. Si l'on a besoin de temps, on met moins d'arguments par moment, on résume, mais on ne sacrifie pas la logique du plan."
+    }
+   ],
+   "tags": [
+    "méthode"
+   ]
+  },
+  {
+   "type": "single",
+   "name": "Vrai ou faux : faire un plan d'au moins trois moments est une question de temps.",
+   "options": [
+    {
+     "text": "Faux",
+     "correct": true,
+     "feedback": "Faux : ce n'est pas une question de temps, mais de logique. On peut organiser sa réflexion en trois moments en deux heures comme en dix minutes (par exemple au grand oral, où le plan en deux parties est tout aussi impossible). Si l'on manque de temps, on met moins d'arguments dans chaque moment, mais on garde la progression vers une solution."
+    },
+    {
+     "text": "Vrai",
+     "correct": false,
+     "feedback": "Faux : ce n'est pas une question de temps, mais de logique. On peut organiser sa réflexion en trois moments en deux heures comme en dix minutes (par exemple au grand oral, où le plan en deux parties est tout aussi impossible). Si l'on manque de temps, on met moins d'arguments dans chaque moment, mais on garde la progression vers une solution."
+    }
+   ],
+   "tags": [
+    "méthode"
+   ]
+  },
+  {
+   "type": "matching",
+   "name": "Associez chaque moment du plan possible du sujet « L'homme a-t-il besoin d'un maître ? » à son contenu.",
+   "pairs": [
+    {
+     "q": "Premier moment",
+     "a": "Le maître au sens de l'éducateur répond à un besoin humain : sans instinct, l'homme doit être éduqué pour devenir adulte et libre"
+    },
+    {
+     "q": "Deuxième moment",
+     "a": "La même finalité (rendre libre) peut être assurée par une éducation sans maître : Rousseau, Rancière"
+    },
+    {
+     "q": "Troisième moment",
+     "a": "Le maître au sens de celui qui domine ne répond à aucun besoin, et pourtant les hommes réclament des figures d'autorité : La Boétie"
+    }
+   ],
+   "feedback": "Le plan esquissé en correction : 1) si le maître est défini comme l'éducateur (le maître d'école, le précepteur), il répond à un besoin humain essiel : l'homme naît sans instinct, il n'est pas déjà constitué (Kant), il doit être éduqué pour devenir adulte, c'est-à-dire libre. 2) La même finalité (rendre l'enfant libre, digne de l'existence humaine) peut être garantie par une autre forme d'éducation, sans maître : Rousseau (l'éducation négative, qu'il vaut mieux appeler éducation sans maître), Rancière. 3) Si le maître est défini comme celui qui domine (le maître de l'esclave), il ne satisfait a priori aucun besoin : personne ne demande un maître pour être battu. Et pourtant les hommes réclament des figures d'autorité, des gens qu'ils veulent suivre aveuglément, qui ne veulent pas penser par eux-mêmes : La Boétie (Discours de la servitude volontaire), Tocqueville (les dangers de la société démocratique américaine). L'erreur d'une copie : n'avoir défini le maître que du côté positif (l'éducateur), sans penser au maître de l'esclave, ce qui privait le sujet de sa tension.",
+   "tags": [
+    "méthode",
+    "Kant",
+    "Rousseau",
+    "La Boétie"
+   ]
+  },
+  {
+   "type": "single",
+   "name": "Que doit contenir la fiche de remédiation à faire à partir de la copie du DS ?",
+   "options": [
+    {
+     "text": "Sur une copie double : l'appréciation collée en première page, puis domaine par domaine (problématique, argumentation, connaissances, expression écrite) la correction des erreurs, et enfin les résolutions à retenir.",
+     "correct": true,
+     "feedback": "La fiche de remédiation se fait sur une copie double : en première page, on colle l'appréciation détaillée (qui porte sur quatre domaines de compétences : la problématique, l'argumentation, les connaissances du cours, l'expression écrite) ; puis, domaine par domaine, on cherche à corriger les erreurs relevées (les phrases marquées d'une croix dans la marge, signalant des fautes graves ou trop nombreuses, sont à réécrire correctement) ; enfin, pour la fois suivante, on note des résolutions : les points dont il faut se souvenir pour ne pas répéter les mêmes erreurs. Un corrigé du DS sera distribué la semaine prochaine."
+    },
+    {
+     "text": "La copie du DS recopiée en entier, sans commentaire.",
+     "correct": false,
+     "feedback": "La fiche de remédiation se fait sur une copie double : en première page, on colle l'appréciation détaillée (qui porte sur quatre domaines de compétences : la problématique, l'argumentation, les connaissances du cours, l'expression écrite) ; puis, domaine par domaine, on cherche à corriger les erreurs relevées (les phrases marquées d'une croix dans la marge, signalant des fautes graves ou trop nombreuses, sont à réécrire correctement) ; enfin, pour la fois suivante, on note des résolutions : les points dont il faut se souvenir pour ne pas répéter les mêmes erreurs. Un corrigé du DS sera distribué la semaine prochaine."
+    },
+    {
+     "text": "Un résumé du cours de l'année, sans rapport avec la copie.",
+     "correct": false,
+     "feedback": "La fiche de remédiation se fait sur une copie double : en première page, on colle l'appréciation détaillée (qui porte sur quatre domaines de compétences : la problématique, l'argumentation, les connaissances du cours, l'expression écrite) ; puis, domaine par domaine, on cherche à corriger les erreurs relevées (les phrases marquées d'une croix dans la marge, signalant des fautes graves ou trop nombreuses, sont à réécrire correctement) ; enfin, pour la fois suivante, on note des résolutions : les points dont il faut se souvenir pour ne pas répéter les mêmes erreurs. Un corrigé du DS sera distribué la semaine prochaine."
+    },
+    {
+     "text": "La liste des auteurs du programme et leurs œuvres.",
+     "correct": false,
+     "feedback": "La fiche de remédiation se fait sur une copie double : en première page, on colle l'appréciation détaillée (qui porte sur quatre domaines de compétences : la problématique, l'argumentation, les connaissances du cours, l'expression écrite) ; puis, domaine par domaine, on cherche à corriger les erreurs relevées (les phrases marquées d'une croix dans la marge, signalant des fautes graves ou trop nombreuses, sont à réécrire correctement) ; enfin, pour la fois suivante, on note des résolutions : les points dont il faut se souvenir pour ne pas répéter les mêmes erreurs. Un corrigé du DS sera distribué la semaine prochaine."
+    }
+   ],
+   "tags": [
+    "méthode"
+   ]
+  },
+  {
+   "type": "single",
+   "name": "Quel équivalent français le professeur propose-t-il pour le concept de « grievability » de Judith Butler ?",
+   "options": [
+    {
+     "text": "La pleurabilité : à quel point une vie est endeuillable, à quel point on attribue une valeur à sa disparition (grief, en anglais : être en deuil, faire son deuil).",
+     "correct": true,
+     "feedback": "Le concept de grievability de Judith Butler se traduit par la pleurabilité : à quel point une vie est endeuillable, à quel point on attribue à une vie une valeur, ce qui permet aussi d'attribuer une valeur à sa disparition. En anglais, grief, c'est être en deuil, faire son deuil : pas seulement verser des larmes. Butler forge ce concept à partir d'un constat : l'époque contemporaine produit beaucoup de morts dont personne ne pleure la disparition. Pourquoi s'émouvoir de la perte de certaines vies plus que d'autres ? Pour qu'une mort émeuve, il faut que la vie ait d'abord été reconnue comme ayant une valeur."
+    },
+    {
+     "text": "La gravité : le sérieux avec lequel on considère un événement.",
+     "correct": false,
+     "feedback": "Le concept de grievability de Judith Butler se traduit par la pleurabilité : à quel point une vie est endeuillable, à quel point on attribue à une vie une valeur, ce qui permet aussi d'attribuer une valeur à sa disparition. En anglais, grief, c'est être en deuil, faire son deuil : pas seulement verser des larmes. Butler forge ce concept à partir d'un constat : l'époque contemporaine produit beaucoup de morts dont personne ne pleure la disparition. Pourquoi s'émouvoir de la perte de certaines vies plus que d'autres ? Pour qu'une mort émeuve, il faut que la vie ait d'abord été reconnue comme ayant une valeur."
+    },
+    {
+     "text": "La culpabilité : le blâme moral attaché à une disparition.",
+     "correct": false,
+     "feedback": "Le concept de grievability de Judith Butler se traduit par la pleurabilité : à quel point une vie est endeuillable, à quel point on attribue à une vie une valeur, ce qui permet aussi d'attribuer une valeur à sa disparition. En anglais, grief, c'est être en deuil, faire son deuil : pas seulement verser des larmes. Butler forge ce concept à partir d'un constat : l'époque contemporaine produit beaucoup de morts dont personne ne pleure la disparition. Pourquoi s'émouvoir de la perte de certaines vies plus que d'autres ? Pour qu'une mort émeuve, il faut que la vie ait d'abord été reconnue comme ayant une valeur."
+    },
+    {
+     "text": "La pluralité : le fait que les vies humaines sont toujours multiples.",
+     "correct": false,
+     "feedback": "Le concept de grievability de Judith Butler se traduit par la pleurabilité : à quel point une vie est endeuillable, à quel point on attribue à une vie une valeur, ce qui permet aussi d'attribuer une valeur à sa disparition. En anglais, grief, c'est être en deuil, faire son deuil : pas seulement verser des larmes. Butler forge ce concept à partir d'un constat : l'époque contemporaine produit beaucoup de morts dont personne ne pleure la disparition. Pourquoi s'émouvoir de la perte de certaines vies plus que d'autres ? Pour qu'une mort émeuve, il faut que la vie ait d'abord été reconnue comme ayant une valeur."
+    }
+   ],
+   "tags": [
+    "Butler",
+    "la justice"
+   ]
+  },
+  {
+   "type": "single",
+   "name": "Quelle est la différence entre un biais cognitif et un préjugé ?",
+   "options": [
+    {
+     "text": "Le biais cognitif est naturel et inévitable, même quand on le connaît (comme une illusion d'optique) ; le préjugé est une croyance construite culturellement. Les deux peuvent s'associer.",
+     "correct": true,
+     "feedback": "Le biais cognitif est naturel : il vient du fonctionnement de notre cerveau, et on n'y peut rien. Même si l'on connaît le mécanisme d'une illusion d'optique, on ne peut pas empêcher d'en être victime (le soleil paraît plus gros à l'horizon, bien qu'on sache que c'est la Terre qui tourne ; les yeux plus gros que le ventre). Le préjugé, lui, est construit culturellement : c'est une croyance, une opinion, qui n'a rien de naturel. Ce que montre l'exemple du documentaire (l'étude de 2016 sur les préjugés raciaux dans l'évaluation de la douleur : des étudiants en médecine donnant jusqu'à 30 % de morphine en moins, parce qu'ils croient, sur la foi de faux savoirs médicaux, que la peau noire serait moins sensible) : les biais cognitifs naturels et les préjugés sociaux peuvent s'associer et s'alimenter mutuellement."
+    },
+    {
+     "text": "Le biais cognitif est une croyance culturelle ; le préjugé est naturel.",
+     "correct": false,
+     "feedback": "Le biais cognitif est naturel : il vient du fonctionnement de notre cerveau, et on n'y peut rien. Même si l'on connaît le mécanisme d'une illusion d'optique, on ne peut pas empêcher d'en être victime (le soleil paraît plus gros à l'horizon, bien qu'on sache que c'est la Terre qui tourne ; les yeux plus gros que le ventre). Le préjugé, lui, est construit culturellement : c'est une croyance, une opinion, qui n'a rien de naturel. Ce que montre l'exemple du documentaire (l'étude de 2016 sur les préjugés raciaux dans l'évaluation de la douleur : des étudiants en médecine donnant jusqu'à 30 % de morphine en moins, parce qu'ils croient, sur la foi de faux savoirs médicaux, que la peau noire serait moins sensible) : les biais cognitifs naturels et les préjugés sociaux peuvent s'associer et s'alimenter mutuellement."
+    },
+    {
+     "text": "Il n'y a aucune différence : les deux mots sont des synonymes.",
+     "correct": false,
+     "feedback": "Le biais cognitif est naturel : il vient du fonctionnement de notre cerveau, et on n'y peut rien. Même si l'on connaît le mécanisme d'une illusion d'optique, on ne peut pas empêcher d'en être victime (le soleil paraît plus gros à l'horizon, bien qu'on sache que c'est la Terre qui tourne ; les yeux plus gros que le ventre). Le préjugé, lui, est construit culturellement : c'est une croyance, une opinion, qui n'a rien de naturel. Ce que montre l'exemple du documentaire (l'étude de 2016 sur les préjugés raciaux dans l'évaluation de la douleur : des étudiants en médecine donnant jusqu'à 30 % de morphine en moins, parce qu'ils croient, sur la foi de faux savoirs médicaux, que la peau noire serait moins sensible) : les biais cognitifs naturels et les préjugés sociaux peuvent s'associer et s'alimenter mutuellement."
+    },
+    {
+     "text": "Le préjugé disparaît dès qu'on le connaît ; le biais, non.",
+     "correct": false,
+     "feedback": "Le biais cognitif est naturel : il vient du fonctionnement de notre cerveau, et on n'y peut rien. Même si l'on connaît le mécanisme d'une illusion d'optique, on ne peut pas empêcher d'en être victime (le soleil paraît plus gros à l'horizon, bien qu'on sache que c'est la Terre qui tourne ; les yeux plus gros que le ventre). Le préjugé, lui, est construit culturellement : c'est une croyance, une opinion, qui n'a rien de naturel. Ce que montre l'exemple du documentaire (l'étude de 2016 sur les préjugés raciaux dans l'évaluation de la douleur : des étudiants en médecine donnant jusqu'à 30 % de morphine en moins, parce qu'ils croient, sur la foi de faux savoirs médicaux, que la peau noire serait moins sensible) : les biais cognitifs naturels et les préjugés sociaux peuvent s'associer et s'alimenter mutuellement."
+    }
+   ],
+   "tags": [
+    "la raison",
+    "la culture"
+   ]
+  },
+  {
+   "type": "matching",
+   "name": "Associez chaque forme de déshumanisation à sa définition.",
+   "pairs": [
+    {
+     "q": "La déshumanisation mécaniste",
+     "a": "Réduire un groupe d'humains à des objets, des corps (jusqu'aux expériences médicales dans les génocides)"
+    },
+    {
+     "q": "La déshumanisation animalisante",
+     "a": "Assimiler des individus à des animaux (rongeurs, insectes), ce qui rend dicible l'éradication"
+    },
+    {
+     "q": "La déshumanisation morale",
+     "a": "Attribuer au groupe une déviance morale qui le pose comme menace à un ordre du monde jugé bon"
+    }
+   ],
+   "feedback": "Sama Karaki liste trois grandes formes de déshumanisation. La déshumanisation mécaniste : on abaisse un groupe au rang d'objets, de corps (dans plusieurs génocides, les corps ont été utilisés pour des expériences médicales). La déshumanisation animalisante : on assimile des individus à des animaux (les Juifs rongeurs, l'éradication des insectes), ces métaphores facilitant le retrait de l'empathie morale. La déshumanisation morale : on ne retire pas l'humanité de l'autre, mais on lui attribue des formes de déviance morale qui le positionnent comme hostile, menace potentielle à un ordre du monde que l'on considère comme bon (par exemple certains discours politiques sur les minorités). Ce mécanisme a pour corollaire, chez Butler, l'absence de deuil, la non-pleurabilité des victimes.",
+   "tags": [
+    "la justice",
+    "Butler"
+   ]
+  },
+  {
+   "type": "single",
+   "name": "Qu'est-ce que la victimisation, dernier phénomène étudié dans la vidéo ?",
+   "options": [
+    {
+     "text": "Tirer un bénéfice ou un intérêt du statut de victime : revendiquer ce statut peut donner une supériorité morale tout en rejetant la responsabilité de son comportement (psychologue Ofer Zur).",
+     "correct": true,
+     "feedback": "La victimisation, c'est le fait de victimiser : essayer de tirer un bénéfice, un intérêt, du statut de victime. Le psychologue Ofer Zur, cité par Sama Karaki, explique que revendiquer le statut de victime et rejeter le blâme sur autrui peut permettre d'accéder à une supériorité morale tout en rejetant la responsabilité de son propre comportement. Exemples analysés : le « racisme anti-blanc », qui ignore les rapports objectifs de force et de domination pour s'asseoir sur un ressenti de perte de privilège ; la réaction masculiniste à l'ouverture de la parole après #MeToo. Attention, précise le professeur : ce ne sont pas forcément des intentions individuelles délibérées : un homme qui a vécu dans une société patriarcale et se trouve soudain scruté peut se vivre comme victime."
+    },
+    {
+     "text": "Le fait d'être réellement victime d'une domination.",
+     "correct": false,
+     "feedback": "La victimisation, c'est le fait de victimiser : essayer de tirer un bénéfice, un intérêt, du statut de victime. Le psychologue Ofer Zur, cité par Sama Karaki, explique que revendiquer le statut de victime et rejeter le blâme sur autrui peut permettre d'accéder à une supériorité morale tout en rejetant la responsabilité de son propre comportement. Exemples analysés : le « racisme anti-blanc », qui ignore les rapports objectifs de force et de domination pour s'asseoir sur un ressenti de perte de privilège ; la réaction masculiniste à l'ouverture de la parole après #MeToo. Attention, précise le professeur : ce ne sont pas forcément des intentions individuelles délibérées : un homme qui a vécu dans une société patriarcale et se trouve soudain scruté peut se vivre comme victime."
+    },
+    {
+     "text": "Le fait de plaindre sincèrement les victimes d'une injustice.",
+     "correct": false,
+     "feedback": "La victimisation, c'est le fait de victimiser : essayer de tirer un bénéfice, un intérêt, du statut de victime. Le psychologue Ofer Zur, cité par Sama Karaki, explique que revendiquer le statut de victime et rejeter le blâme sur autrui peut permettre d'accéder à une supériorité morale tout en rejetant la responsabilité de son propre comportement. Exemples analysés : le « racisme anti-blanc », qui ignore les rapports objectifs de force et de domination pour s'asseoir sur un ressenti de perte de privilège ; la réaction masculiniste à l'ouverture de la parole après #MeToo. Attention, précise le professeur : ce ne sont pas forcément des intentions individuelles délibérées : un homme qui a vécu dans une société patriarcale et se trouve soudain scruté peut se vivre comme victime."
+    },
+    {
+     "text": "Le refus de reconnaître les victimes d'un crime.",
+     "correct": false,
+     "feedback": "La victimisation, c'est le fait de victimiser : essayer de tirer un bénéfice, un intérêt, du statut de victime. Le psychologue Ofer Zur, cité par Sama Karaki, explique que revendiquer le statut de victime et rejeter le blâme sur autrui peut permettre d'accéder à une supériorité morale tout en rejetant la responsabilité de son propre comportement. Exemples analysés : le « racisme anti-blanc », qui ignore les rapports objectifs de force et de domination pour s'asseoir sur un ressenti de perte de privilège ; la réaction masculiniste à l'ouverture de la parole après #MeToo. Attention, précise le professeur : ce ne sont pas forcément des intentions individuelles délibérées : un homme qui a vécu dans une société patriarcale et se trouve soudain scruté peut se vivre comme victime."
+    }
+   ],
+   "tags": [
+    "la justice"
+   ]
+  },
+  {
+   "type": "single",
+   "name": "Pourquoi l'empathie conduit-elle nécessairement à une forme de déshumanisation ?",
+   "options": [
+    {
+     "text": "Parce qu'être empathique envers certaines personnes implique d'être insensible envers les autres : l'empathie est forcément sélective, donc injuste, et c'est un biais dont on ne se rend pas compte.",
+     "correct": true,
+     "feedback": "La logique de l'empathie, c'est-à-dire fonder son jugement sur ce que l'on ressent, conduit à la déshumanisation. Car éprouver de l'empathie pour certaines personnes va de pair avec ne pas éprouver de sentiments pour d'autres : être empathique, c'est forcément être sélectif, et l'on n'est jamais empathique envers tout le monde. Si je suis sensible pour certaines personnes, c'est parce que je suis insensible envers les autres : les deux sont liés. Voilà pourquoi l'empathie pose un problème de justice : on n'est pas juste quand on est empathique, et on ne s'en rend pas compte parce que c'est un biais cognitif, et que ceux envers qui l'on est indifférent, on ne les connaît pas, précisément parce qu'ils nous sont indifférents. On peut aimer les chiens, les chats, les animaux domestiques, et continuer de manger de la viande : on ne peut pas être empathique envers tout."
+    },
+    {
+     "text": "Parce que l'empathie est une maladie mentale.",
+     "correct": false,
+     "feedback": "La logique de l'empathie, c'est-à-dire fonder son jugement sur ce que l'on ressent, conduit à la déshumanisation. Car éprouver de l'empathie pour certaines personnes va de pair avec ne pas éprouver de sentiments pour d'autres : être empathique, c'est forcément être sélectif, et l'on n'est jamais empathique envers tout le monde. Si je suis sensible pour certaines personnes, c'est parce que je suis insensible envers les autres : les deux sont liés. Voilà pourquoi l'empathie pose un problème de justice : on n'est pas juste quand on est empathique, et on ne s'en rend pas compte parce que c'est un biais cognitif, et que ceux envers qui l'on est indifférent, on ne les connaît pas, précisément parce qu'ils nous sont indifférents. On peut aimer les chiens, les chats, les animaux domestiques, et continuer de manger de la viande : on ne peut pas être empathique envers tout."
+    },
+    {
+     "text": "Parce que l'empathie oblige à s'identifier aux animaux plutôt qu'aux humains.",
+     "correct": false,
+     "feedback": "La logique de l'empathie, c'est-à-dire fonder son jugement sur ce que l'on ressent, conduit à la déshumanisation. Car éprouver de l'empathie pour certaines personnes va de pair avec ne pas éprouver de sentiments pour d'autres : être empathique, c'est forcément être sélectif, et l'on n'est jamais empathique envers tout le monde. Si je suis sensible pour certaines personnes, c'est parce que je suis insensible envers les autres : les deux sont liés. Voilà pourquoi l'empathie pose un problème de justice : on n'est pas juste quand on est empathique, et on ne s'en rend pas compte parce que c'est un biais cognitif, et que ceux envers qui l'on est indifférent, on ne les connaît pas, précisément parce qu'ils nous sont indifférents. On peut aimer les chiens, les chats, les animaux domestiques, et continuer de manger de la viande : on ne peut pas être empathique envers tout."
+    },
+    {
+     "text": "Parce qu'on peut être empathique envers tout le monde sans exception.",
+     "correct": false,
+     "feedback": "La logique de l'empathie, c'est-à-dire fonder son jugement sur ce que l'on ressent, conduit à la déshumanisation. Car éprouver de l'empathie pour certaines personnes va de pair avec ne pas éprouver de sentiments pour d'autres : être empathique, c'est forcément être sélectif, et l'on n'est jamais empathique envers tout le monde. Si je suis sensible pour certaines personnes, c'est parce que je suis insensible envers les autres : les deux sont liés. Voilà pourquoi l'empathie pose un problème de justice : on n'est pas juste quand on est empathique, et on ne s'en rend pas compte parce que c'est un biais cognitif, et que ceux envers qui l'on est indifférent, on ne les connaît pas, précisément parce qu'ils nous sont indifférents. On peut aimer les chiens, les chats, les animaux domestiques, et continuer de manger de la viande : on ne peut pas être empathique envers tout."
+    }
+   ],
+   "tags": [
+    "la justice",
+    "la conscience"
+   ]
+  },
+  {
+   "type": "single",
+   "name": "Que montre l'exemple du procès Gisèle Pelicot, analysé dans la vidéo ?",
+   "options": [
+    {
+     "text": "Notre empathie est manipulable : la défense creuse le passé de la victime pour lui retirer de l'innocence (« victime imparfaite ») et présente les coupables comme parfaitement insérés (« coupables parfaits ») : c'est le capital d'innocence qui règle notre empathie.",
+     "correct": true,
+     "feedback": "On accorde naturellement notre empathie aux victimes, et cette empathie est d'autant plus puissante que la victime passe pour innocente : c'est le capital d'innocence. Le procès Gisèle Pelicot montre la manipulation de ce capital : les avocats de la défense creusaient dans le passé de la victime des événements sans rapport avec le procès pour lui retirer de son innocence (la « victime imparfaite »), tandis que les violeurs étaient présentés comme parfaitement insérés professionnellement, familialement, socialement (le sapeur-pompier, le transporteur de personnes handicapées) : des « coupables parfaits ». Notre empathie est très facilement manipulable : c'est pourquoi il est dangereux de fonder notre boussole morale sur l'empathie."
+    },
+    {
+     "text": "Que la justice condamne toujours correctement les coupables.",
+     "correct": false,
+     "feedback": "On accorde naturellement notre empathie aux victimes, et cette empathie est d'autant plus puissante que la victime passe pour innocente : c'est le capital d'innocence. Le procès Gisèle Pelicot montre la manipulation de ce capital : les avocats de la défense creusaient dans le passé de la victime des événements sans rapport avec le procès pour lui retirer de son innocence (la « victime imparfaite »), tandis que les violeurs étaient présentés comme parfaitement insérés professionnellement, familialement, socialement (le sapeur-pompier, le transporteur de personnes handicapées) : des « coupables parfaits ». Notre empathie est très facilement manipulable : c'est pourquoi il est dangereux de fonder notre boussole morale sur l'empathie."
+    },
+    {
+     "text": "Que l'innocence d'une victime n'a aucune influence sur l'opinion.",
+     "correct": false,
+     "feedback": "On accorde naturellement notre empathie aux victimes, et cette empathie est d'autant plus puissante que la victime passe pour innocente : c'est le capital d'innocence. Le procès Gisèle Pelicot montre la manipulation de ce capital : les avocats de la défense creusaient dans le passé de la victime des événements sans rapport avec le procès pour lui retirer de son innocence (la « victime imparfaite »), tandis que les violeurs étaient présentés comme parfaitement insérés professionnellement, familialement, socialement (le sapeur-pompier, le transporteur de personnes handicapées) : des « coupables parfaits ». Notre empathie est très facilement manipulable : c'est pourquoi il est dangereux de fonder notre boussole morale sur l'empathie."
+    },
+    {
+     "text": "Que l'empathie du public est identique pour toutes les parties du procès.",
+     "correct": false,
+     "feedback": "On accorde naturellement notre empathie aux victimes, et cette empathie est d'autant plus puissante que la victime passe pour innocente : c'est le capital d'innocence. Le procès Gisèle Pelicot montre la manipulation de ce capital : les avocats de la défense creusaient dans le passé de la victime des événements sans rapport avec le procès pour lui retirer de son innocence (la « victime imparfaite »), tandis que les violeurs étaient présentés comme parfaitement insérés professionnellement, familialement, socialement (le sapeur-pompier, le transporteur de personnes handicapées) : des « coupables parfaits ». Notre empathie est très facilement manipulable : c'est pourquoi il est dangereux de fonder notre boussole morale sur l'empathie."
+    }
+   ],
+   "tags": [
+    "la justice"
+   ]
+  },
+  {
+   "type": "single",
+   "name": "Selon Sama Karaki, pourquoi la « culture de l'empathie », devenue une sorte de mantra, est-elle problématique ?",
+   "options": [
+    {
+     "text": "Elle dépolitise les événements et nourrit une gratification morale chez celui qui compatit : le monde devient une opportunité d'émancipation personnelle, jusqu'à une forme de tourisme affectif.",
+     "correct": true,
+     "feedback": "Pour Sama Karaki, le mot d'empathie est devenu une sorte de mantra depuis quelques années, et cette culture de l'empathie est problématique : elle a pour effet de dépolitiser les événements en nourrissant une sorte de gratification morale chez celui qui compatit. Au centre d'une culture de développement personnel, on vit le monde comme une opportunité d'émancipation personnelle : on peut, en s'immergeant dans les expériences affectives des autres, finir par consommer l'expérience d'autrui comme une forme de tourisme affectif."
+    },
+    {
+     "text": "Elle rend les gens trop tristes.",
+     "correct": false,
+     "feedback": "Pour Sama Karaki, le mot d'empathie est devenu une sorte de mantra depuis quelques années, et cette culture de l'empathie est problématique : elle a pour effet de dépolitiser les événements en nourrissant une sorte de gratification morale chez celui qui compatit. Au centre d'une culture de développement personnel, on vit le monde comme une opportunité d'émancipation personnelle : on peut, en s'immergeant dans les expériences affectives des autres, finir par consommer l'expérience d'autrui comme une forme de tourisme affectif."
+    },
+    {
+     "text": "Elle pousse les gens à s'engager politiquement de façon excessive.",
+     "correct": false,
+     "feedback": "Pour Sama Karaki, le mot d'empathie est devenu une sorte de mantra depuis quelques années, et cette culture de l'empathie est problématique : elle a pour effet de dépolitiser les événements en nourrissant une sorte de gratification morale chez celui qui compatit. Au centre d'une culture de développement personnel, on vit le monde comme une opportunité d'émancipation personnelle : on peut, en s'immergeant dans les expériences affectives des autres, finir par consommer l'expérience d'autrui comme une forme de tourisme affectif."
+    },
+    {
+     "text": "Elle interdit tout sentiment envers autrui.",
+     "correct": false,
+     "feedback": "Pour Sama Karaki, le mot d'empathie est devenu une sorte de mantra depuis quelques années, et cette culture de l'empathie est problématique : elle a pour effet de dépolitiser les événements en nourrissant une sorte de gratification morale chez celui qui compatit. Au centre d'une culture de développement personnel, on vit le monde comme une opportunité d'émancipation personnelle : on peut, en s'immergeant dans les expériences affectives des autres, finir par consommer l'expérience d'autrui comme une forme de tourisme affectif."
+    }
+   ],
+   "tags": [
+    "la justice",
+    "la conscience"
+   ]
+  },
+  {
+   "type": "single",
+   "name": "Quelles sont les trois raisons de se méfier de l'empathie, résumées en fin de première partie ?",
+   "options": [
+    {
+     "text": "C'est une illusion (un biais cognitif) ; ce biais est facilement manipulable ; on ne doit donc pas fonder nos jugements moraux sur l'empathie.",
+     "correct": true,
+     "feedback": "Les trois raisons de se méfier de l'empathie : premièrement, c'est une illusion, un biais cognitif (sélectif, relatif, inconscient), comme la première partie du chapitre l'a montré ; deuxièmement, ce biais cognitif est facilement manipulable (capital d'innocence, victimes et coupables parfaits, victimisation) ; troisièmement, on ne doit pas fonder nos jugements moraux sur l'empathie, parce qu'elle conduit à la partialité, à l'injustice. D'où la question qui ouvre la deuxième partie du chapitre : sur quoi d'autre fonder nos jugements moraux ?"
+    },
+    {
+     "text": "Elle est trop universelle, trop rationnelle et trop froide.",
+     "correct": false,
+     "feedback": "Les trois raisons de se méfier de l'empathie : premièrement, c'est une illusion, un biais cognitif (sélectif, relatif, inconscient), comme la première partie du chapitre l'a montré ; deuxièmement, ce biais cognitif est facilement manipulable (capital d'innocence, victimes et coupables parfaits, victimisation) ; troisièmement, on ne doit pas fonder nos jugements moraux sur l'empathie, parce qu'elle conduit à la partialité, à l'injustice. D'où la question qui ouvre la deuxième partie du chapitre : sur quoi d'autre fonder nos jugements moraux ?"
+    },
+    {
+     "text": "Elle est interdite par la morale, inutile en politique et absente du cerveau.",
+     "correct": false,
+     "feedback": "Les trois raisons de se méfier de l'empathie : premièrement, c'est une illusion, un biais cognitif (sélectif, relatif, inconscient), comme la première partie du chapitre l'a montré ; deuxièmement, ce biais cognitif est facilement manipulable (capital d'innocence, victimes et coupables parfaits, victimisation) ; troisièmement, on ne doit pas fonder nos jugements moraux sur l'empathie, parce qu'elle conduit à la partialité, à l'injustice. D'où la question qui ouvre la deuxième partie du chapitre : sur quoi d'autre fonder nos jugements moraux ?"
+    },
+    {
+     "text": "Elle est une vertu parfaite dont il faut seulement se montrer digne.",
+     "correct": false,
+     "feedback": "Les trois raisons de se méfier de l'empathie : premièrement, c'est une illusion, un biais cognitif (sélectif, relatif, inconscient), comme la première partie du chapitre l'a montré ; deuxièmement, ce biais cognitif est facilement manipulable (capital d'innocence, victimes et coupables parfaits, victimisation) ; troisièmement, on ne doit pas fonder nos jugements moraux sur l'empathie, parce qu'elle conduit à la partialité, à l'injustice. D'où la question qui ouvre la deuxième partie du chapitre : sur quoi d'autre fonder nos jugements moraux ?"
+    }
+   ],
+   "tags": [
+    "la justice",
+    "la conscience"
+   ]
+  },
+  {
+   "type": "cloze",
+   "name": "Complétez la conclusion de la première partie.",
+   "segs": [
+    {
+     "t": "Il faut se méfier de l'empathie : c'est une illusion, un biais "
+    },
+    {
+     "blank": [
+      "cognitif"
+     ]
+    },
+    {
+     "t": " ; ce biais est facilement "
+    },
+    {
+     "blank": [
+      "manipulable"
+     ]
+    },
+    {
+     "t": " ; et l'on ne doit pas fonder nos jugements "
+    },
+    {
+     "blank": [
+      "moraux"
+     ]
+    },
+    {
+     "t": " sur l'empathie. Question pour la suite du chapitre : sur quoi d'autre les fonder ?"
+    }
+   ],
+   "feedback": "La conclusion à retenir : il faut se méfier de l'empathie, d'abord parce que c'est une illusion, un biais cognitif ; ensuite parce que ce biais est facilement manipulable ; enfin parce qu'on ne doit pas fonder nos jugements moraux sur l'empathie. Reste la question de la deuxième partie : sur quoi d'autre faut-il fonder nos jugements moraux ? Réponse la semaine prochaine."
+  }
+ ]
+};
 ;
 ;
 (function(o){for(var k in o){var v=o[k];if(typeof v==='string'){o[k]=nbsp(v);}else if(v&&typeof v==='object'){(function w(x){for(var j in x){var y=x[j];if(typeof y==='string'){x[j]=nbsp(y);}else if(y&&typeof y==='object'){w(y);}}})(v);}}})(QUIZ);
@@ -361,3 +733,567 @@ function review(){
       });
       h+='</p>';
     }
+    h+=(loadChat(k).length?aiChatHtml(k)+aiInput(k):aiBox(k));
+    h+='</div>';
+  });
+  h+='<div style="text-align:center"><button onclick="saveResult()">Enregistrer mon résultat</button> <button onclick="restart()">Refaire le QCM</button> <button class="ghost" onclick="renderScore()">Retour au score</button></div>';
+  card.innerHTML=h;
+  if(window.scrollTo)window.scrollTo(0,0);
+}
+function restart(){st.i=0;st.score=0;st.clicks=[];st.ans={};st.ai=0;st.bilan=null;render();}
+
+/* ---- Couche IA minimaliste (Ministral 3B, repli Mistral Small) ---- */
+var MISTRAL_KEY='mstrl_rWaAuPNbjAcCqKNJDj7XjTiFhS3AdBds_2jbUGh';
+var AI_MAX=10;
+var AI_MODELS=['ministral-3b-latest','mistral-small-latest'];
+/* ---- Markdown minimal pour les réponses de l'IA ---- */
+function md(t){
+  t=String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  t=t.replace(/```[a-z]*\n?/g,'');
+  t=t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  t=t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  t=t.replace(/(^|[^*\w])\*([^*\n]+)\*/g,'$1<em>$2</em>');
+  t=t.replace(/^#{1,4}\s*(.+)$/gm,'<strong>$1</strong>');
+  t=t.replace(/^\s*[-•]\s+/gm,'• ');
+  t=t.replace(/\n/g,'<br>');
+  return nbsp(t);
+}
+/* ---- Quota IA quotidien, par élève et par QCM (sans connexion) ---- */
+function lsGet(k,d){try{return localStorage.getItem(k)||d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}return 'h'+(h>>>0).toString(36);}
+function devId(){var d=lsGet('ai_dev','');if(!d){d=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));lsSet('ai_dev',d);}return d;}
+var AI_IP='na';
+try{fetch('https://api.ipify.org?format=json').then(function(r){return r.json();}).then(function(j){if(j&&j.ip)AI_IP=String(j.ip);}).catch(function(){});}catch(e){}
+function qid(){return hash(QUIZ.title);}
+function dayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function quotaKey(){return 'aiq_'+qid()+'_'+hash(AI_IP)+'_'+devId()+'_'+dayKey();}
+var AI_DAILY_MAX=25;
+function quotaLeft(){return AI_DAILY_MAX-(+lsGet(quotaKey(),'0')||0);}
+function quotaUse(){lsSet(quotaKey(),String((+lsGet(quotaKey(),'0')||0)+1));}
+/* ---- Appel générique à l'IA (Ministral 3B, repli Mistral Small) ---- */
+function aiCall(sys,usr,maxtok,temp,cb){
+  if(quotaLeft()<=0){cb(null);return;}
+  quotaUse();
+  function call(model){
+    return fetch('https://api.mistral.ai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+MISTRAL_KEY},body:JSON.stringify({model:model,messages:[{role:'system',content:sys},{role:'user',content:usr}],max_tokens:maxtok,temperature:temp})});
+  }
+  call(AI_MODELS[0])
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+    .then(function(res){
+      if(res.ok)return cb((res.j&&res.j.choices&&res.j.choices[0]&&res.j.choices[0].message&&res.j.choices[0].message.content)||null);
+      var m=String((res.j&&res.j.message)||'');
+      if(m.indexOf('model')>=0||m.indexOf('not found')>=0){
+        return call(AI_MODELS[1]).then(function(r){return r.json();}).then(function(j){return cb((j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||null);}).catch(function(){cb(null);});
+      }
+      cb(null);
+    })
+    .catch(function(){cb(null);});
+}
+/* ---- Analyse robuste du verdict JSON renvoyé pour une vérification ---- */
+function aiVerdict(txt,n){
+  var t=String(txt).replace(/```[a-z]*\n?/g,'').trim();
+  var j=null; try{j=JSON.parse(t);}catch(e){}
+  var arr=null,comment=null;
+  if(j){
+    comment=j.comment||null;
+    if(comment&&typeof comment!=='string'){
+      comment=(comment.text!==undefined&&typeof comment.text==='string')?comment.text:(comment.raison!==undefined&&typeof comment.raison==='string')?comment.raison:(comment.message!==undefined&&typeof comment.message==='string')?comment.message:null;
+    }
+    if(Array.isArray(j.ok))arr=j.ok;
+    else if(typeof j.ok==='boolean')arr=[j.ok];
+  }
+  if(!arr){
+    var m=t.match(/\[[\s\S]*?\]/);
+    if(m){arr=m[0].slice(1,-1).split(',').map(function(x){return /true/i.test(x);});}
+    else if(/"ok"\s*:\s*"?true"?/i.test(t))arr=[true];
+    else if(/"ok"\s*:\s*"?false"?/i.test(t))arr=[false];
+    var cm=t.match(/"comment"\s*:\s*"([^"]*)"/); if(cm)comment=cm[1];
+  }
+  if(arr&&n){while(arr.length<n)arr.push(false);arr=arr.slice(0,n);}
+  return {ok:arr,comment:comment};
+}
+/* ---- Vérification IA des réponses courtes approximatives ---- */
+function aiCheckText(k,given,answers,done){
+  try{if(!navigator.onLine){done(false,null);return;}}catch(e){done(false,null);return;}
+  var q=QUIZ.questions[k];
+  var usr='Question du QCM : « '+q.name+' »\nRéponses attendues : '+answers.join(' ; ')+'\nRéponse de l\'élève : « '+given+' »\nCette réponse est-elle correcte ou une variante acceptable ? Accepte toute variante fidèle au sens : faute d\'orthographe, majuscules, ponctuation en début ou en fin de réponse (points, virgules, guillemets), pluriel, article ou casse, espaces, synonyme fidèle au sens (par exemple « emprunt » au lieu de « prêt »). Ne refuse que si le sens est réellement différent ou si la réponse est vide. Réponds STRICTEMENT en JSON sans autre texte ni bloc de code : {"ok":true,"comment":"une phrase très brève pour l\'élève"} ou {"ok":false,...}';
+  aiCall('Tu es un correcteur de philosophie. Réponds uniquement en JSON, sans texte autour.',usr,120,0,function(txt){
+    if(!txt){done(false,null);return;}
+    var v=aiVerdict(txt,1);
+    if(v.ok===null){
+      aiCall('Réponds uniquement OUI ou NON, un seul mot, sans ponctuation.',usr+'\n\nRéponds uniquement par OUI (si la réponse de l\'élève est acceptable) ou NON.',10,0,function(t2){
+        if(t2&&/oui|vrai|true/i.test(String(t2).toLowerCase()))done(true,null);
+        else done(false,null);
+      });
+      return;
+    }
+    /* Aucun message ajouté après l'explication (pas de « Réponse acceptée : null ») */
+    done(!!(v.ok&&v.ok[0]),null);
+  });
+}
+/* ---- Vérification IA des textes à trous approximatifs ---- */
+function aiCheckCloze(k,wrongs,done){
+  try{if(!navigator.onLine){done(false,null);return;}}catch(e){done(false,null);return;}
+  var q=QUIZ.questions[k];
+  var list=wrongs.map(function(w,x){return 'Trou '+(x+1)+' — réponse de l\'élève : « '+w.gv+' » ; réponses attendues : '+w.blank.join(' ; ');}).join('\n');
+  var usr='Texte à trous du QCM : « '+q.name+' »\n'+list+'\nPour chaque trou, la réponse de l\'élève est-elle correcte ou une variante acceptable ? Accepte toute variante fidèle au sens : faute d\'orthographe, majuscules, ponctuation en début ou en fin de réponse (points, virgules, guillemets), pluriel, espaces, synonyme fidèle au sens (par exemple « emprunt » au lieu de « prêt »). Un trou laissé vide est toujours faux. Ne refuse que si le sens est réellement différent. Réponds STRICTEMENT en JSON sans autre texte ni bloc de code : {"ok":[true ou false pour chaque trou dans l\'ordre], "comment": "une phrase très brève"}';
+  aiCall('Tu es un correcteur de philosophie. Réponds uniquement en JSON, sans texte autour.',usr,150,0,function(txt){
+    if(!txt){done(false,null);return;}
+    var v=aiVerdict(txt,wrongs.length);
+    if(!v.ok){
+      aiCall('Réponds uniquement par une liste de mots OUI ou NON séparés par des virgules, un par trou, dans l\'ordre, sans autre texte.',usr+'\n\nRéponds uniquement par une liste de OUI ou NON séparés par des virgules, dans l\'ordre des trous.',20,0,function(t2){
+        if(!t2){done(false,null);return;}
+        var parts=String(t2).split(/[,;\n]/).map(function(x){return /oui|vrai|true/i.test(x.trim());});
+        while(parts.length<wrongs.length)parts.push(false);
+        var all=wrongs.every(function(w,x){return parts[x]===true;});
+        done(all,null);
+      });
+      return;
+    }
+    var all=wrongs.length>0&&wrongs.every(function(w,x){return v.ok[x]===true;});
+    done(all,null);
+  });
+}
+/* ---- Bilan IA de fin de QCM ---- */
+function aiBilan(){
+  try{if(!navigator.onLine){bilanFallback();return;}}catch(e){}
+  if(quotaLeft()<=0){bilanFallback();return;}
+  var n=QUIZ.questions.length;
+  var pct=Math.round(100*st.score/n);
+  var det=QUIZ.questions.map(function(q,k){
+    var a=st.ans[k]||{ok:false,given:null};
+    var g=Array.isArray(a.given)?a.given.filter(Boolean).join(' ; '):(a.given||'—');
+    return 'Q'+(k+1)+' : '+(a.ok?'réussie':'manquée (réponse donnée : '+g+')');
+  }).join('\n');
+  var fact='FAITS IMPOSÉS, à ne contredire sous aucun prétexte : score réel = '+st.score+' bonnes réponses sur '+n+' questions ('+pct+'%), '+(n-st.score)+' question(s) manquée(s). Tout bilan annonçant un autre score, un autre total ou un autre nombre de questions réussies ou manquées est invalide : recompter avant d\'écrire et vérifier la cohérence de chaque chiffre employé.';
+  var sys='Tu es un professeur de philosophie au lycée. Rédige UN SEUL PARAGRAPHE d\'analyse de la performance d\'un élève de terminale, en français : un mot d\'ensemble sur la performance obtenue (score, degré de maîtrise du cours) et le ou les types d\'erreurs observés. '+fact+' NE DONNE AUCUN CONSEIL NI RECOMMANDATION : les tournures « il convient de… », « il faut… », « il serait utile de… », « pour progresser… » sont strictement interdites. 60 mots maximum. STYLE IMPERSONNEL OBLIGATOIRE : ne jamais t\'adresser à l\'élève, ni « tu » ni « vous » ni impératifs ; employer des tournures neutres du type « Le score obtenu montre… », « Les erreurs portent sur… ». Markdown simple autorisé (**gras**).';
+  var usr='Score : '+st.score+'/'+n+' ('+pct+'%)\nQuestions réussies : '+st.score+'. Questions manquées : '+(n-st.score)+'.\nDétail question par question :\n'+det;
+  aiCall(sys,usr,400,0.3,function(txt){bilanApply(txt,0,fact);});
+}
+function bilanValid(txt){
+  if(!txt)return false;
+  var n=QUIZ.questions.length;
+  var re=/(\d+)\s*(?:\/|sur)\s*(\d+)/g,m;
+  while((m=re.exec(txt))){
+    var a=parseInt(m[1],10),b=parseInt(m[2],10);
+    if(b===n&&a!==st.score&&a!==n-st.score&&a!==Math.round(100*st.score/n))return false;
+  }
+  if(/il convient|il faut\b|il serait utile|il serait nécessaire|il serait bon|pour progresser|recommand/i.test(txt))return false;
+  return true;
+}
+function bilanApply(txt,attempt,fact){
+  var el=document.getElementById('bilan');
+  if(!el)return;
+  if(txt&&bilanValid(txt)){st.bilan=txt;lsSet('bilan_'+qid(),txt);el.innerHTML='<strong>Bilan de votre performance</strong><br>'+md(txt);return;}
+  if(attempt<1&&txt){
+    var sys2='Rédige en français UN SEUL PARAGRAPHE de 60 mots maximum, style impersonnel (ni « tu » ni « vous », aucun impératif), SANS aucun conseil. Contrainte absolue : '+fact+' Commencer par : « Le score obtenu est de '+st.score+'/'+QUIZ.questions.length+'. » N\'employer aucun autre chiffre que ceux-là.';
+    aiCall(sys2,'Score : '+st.score+'/'+QUIZ.questions.length,400,0,function(t2){bilanApply(t2,1,fact);});
+    return;
+  }
+  bilanFallback();
+}
+function bilanFallback(){
+  var el=document.getElementById('bilan'); if(!el)return;
+  var missed=QUIZ.questions.map(function(q,k){return st.ans[k]&&st.ans[k].ok?-1:k;}).filter(function(x){return x>=0;});
+  var t='<strong>Bilan</strong><br>';
+  if(!missed.length)t+='Sans faute : le cours est maîtrisé. La simple relecture des explications suffit à consolider l\'ensemble.';
+  else t+='À réviser en priorité : '+missed.map(function(x){return 'question '+(x+1);}).join(', ')+'. Ces questions constituent l\'essentiel des erreurs de la performance.';
+  if(quotaLeft()<=0)t+='<br><em>Bilan détaillé indisponible : limite quotidienne atteinte pour ce QCM.</em>';
+  else t+='<br><em>Bilan détaillé indisponible (pas de connexion).</em>';
+  el.innerHTML=t;
+}
+function scrollPage(bottom){
+  var ed=document.getElementById('editor');
+  if(ed&&!ed.classList.contains('hidden')){
+    var ey=bottom?Math.max(0,ed.scrollHeight-ed.clientHeight):0;
+    try{ed.scrollTo({top:ey,behavior:'smooth'});}catch(e){ed.scrollTop=ey;}
+    return;
+  }
+  var y=bottom?Math.max(0,document.documentElement.scrollHeight-window.innerHeight):0;
+  try{window.scrollTo({top:y,behavior:'smooth'});}catch(e){window.scrollTo(0,y);}
+}
+function aiBox(k){
+  return '<div class="aibox" id="aibox'+k+'"><button class="ghost" onclick="aiOpen('+k+')">Poser une question</button></div>';
+}
+/* ---- Conversation : questions successives par question du QCM ---- */
+function loadChat(k){
+  if(!st.chat)st.chat={};
+  if(st.chat[k]===undefined){
+    var s=lsGet('chat_'+qid()+'_'+k,'');
+    st.chat[k]=[];
+    if(s){try{st.chat[k]=JSON.parse(s)||[];}catch(e){st.chat[k]=[];}}
+  }
+  return st.chat[k];
+}
+function chatLinksHtml(urls){
+  return (urls||[]).slice(0,7).map(function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>';}).join('<br>');
+}
+function aiChatHtml(k){
+  var a=loadChat(k),h='';
+  a.forEach(function(x,xi){
+    h+='<div class="fb ok" style="margin-top:8px"><strong>Question '+(xi+1)+' :</strong> '+esc(x.q)+'</div>';
+    h+='<div class="fb ok" style="margin-top:6px"><strong>Explication</strong><br>'+md(x.a);
+    var lk=chatLinksHtml(x.urls);
+    if(lk)h+='<br><span class="lbl">Pages consultées :</span><br>'+lk;
+    h+='</div>';
+  });
+  return h;
+}
+function aiInput(k){
+  return '<div style="margin-top:10px"><input type="text" id="aiq'+k+'" placeholder="Poser une autre question sur ce point du cours…" onkeydown="aiGo(event,'+k+')" style="margin-bottom:8px"><button onclick="aiAsk('+k+')">Envoyer</button> <button class="ghost" onclick="document.getElementById(\'aibox'+k+'\').innerHTML=aiBox('+k+')">Réduire</button></div>';
+}
+function aiOpen(k){
+  document.getElementById('aibox'+k).innerHTML=aiChatHtml(k)+aiInput(k);
+  var inp=document.getElementById('aiq'+k);
+  if(inp&&inp.focus){try{inp.focus();}catch(e){}}
+}
+/* Enregistre toutes les questions-réponses de l'écran de révision en fichier texte */
+function saveChat(){
+  var lines=[QUIZ.title+(QUIZ.sub?' — '+QUIZ.sub:''),'Questions posées et réponses obtenues',''];
+  var n=0;
+  QUIZ.questions.forEach(function(q,k){
+    var c=loadChat(k);
+    if(!c.length)return;
+    n++;
+    lines.push('——— Question '+(k+1)+' du QCM : '+q.name+' ———');
+    c.forEach(function(x){
+      lines.push('Question posée : '+x.q);
+      lines.push('Réponse :');
+      var t=String(x.a).replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1 ($2)').replace(/\*\*/g,'').replace(/^\s*#+\s*/gm,'').replace(/^\s*[-*]\s+/gm,'- ');
+      lines.push(t);
+      if(x.urls&&x.urls.length)lines.push('Pages consultées : '+x.urls.join(' , '));
+      lines.push('');
+    });
+  });
+  if(!n){alert('Aucune question posée pour le moment.');return;}
+  var blob=new Blob([lines.join('\n')],{type:'text/plain'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=dlBase()+'-QuestionsReponses.txt';
+  document.body.appendChild(a);a.click();a.remove();
+}
+/* Convertit le markdown des réponses en texte brut pour les exports texte */
+function mdPlain(t){
+  return String(t).replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1 ($2)').replace(/\*\*/g,'').replace(/^\s*#+\s*/gm,'').replace(/^\s*[-*]\s+/gm,'- ').replace(/^\s*•\s+/gm,'- ');
+}
+/* Enregistre tout le résultat du QCM (réponses, explications) + toutes les questions posées et leurs réponses */
+function saveResult(){
+  var n=QUIZ.questions.length;
+  var lines=[QUIZ.title+(QUIZ.sub?' — '+QUIZ.sub:''),'Résultat du QCM : '+st.score+' / '+n+' ('+Math.round(100*st.score/Math.max(1,n))+'%)',''];
+  QUIZ.questions.forEach(function(q,k){
+    var a=st.ans[k]||{ok:false,given:null};
+    var g=Array.isArray(a.given)?a.given.filter(Boolean).join(' ; '):(a.given||'—');
+    lines.push('——— Question '+(k+1)+' : '+q.name+' ———');
+    lines.push('Réponse donnée : '+g);
+    lines.push(a.ok?'Résultat : réussie ✔':'Résultat : manquée ✖');
+    var exp='',corr='';
+    if(q.type==='single'||q.type==='multi'){
+      corr=q.options.filter(function(o){return o.correct;}).map(function(o){return o.text;}).join(' ; ');
+      exp=q.options.filter(function(o){return o.correct&&o.feedback;}).map(function(o){return o.feedback;}).join('\n\n');
+    }else if(q.type==='short'){
+      corr=q.answers.join(' ; ');
+      exp=q.feedback||'';
+    }else if(q.type==='matching'){
+      corr=q.pairs.map(function(p){return p.q+' → '+p.a;}).join(' ; ');
+    }else{
+      corr=q.segs.map(function(s){return s.t!==undefined?s.t:(s.blank?s.blank[0]:'');}).join('');
+    }
+    lines.push('Réponse attendue : '+corr);
+    if(exp)lines.push('Explication : '+mdPlain(exp));
+    lines.push('');
+  });
+  if(QUIZ.questions.some(function(qq,k){return loadChat(k).length;})){
+    lines.push('====================','Questions posées et réponses obtenues','');
+    QUIZ.questions.forEach(function(q,k){
+      var c=loadChat(k);
+      if(!c.length)return;
+      lines.push('——— Question '+(k+1)+' du QCM : '+q.name+' ———');
+      c.forEach(function(x){
+        lines.push('Question posée : '+x.q);
+        lines.push('Réponse :');
+        lines.push(mdPlain(x.a));
+        if(x.urls&&x.urls.length)lines.push('Pages consultées : '+x.urls.join(' , '));
+        lines.push('');
+      });
+    });
+  }
+  var blob=new Blob([lines.join('\n')],{type:'text/plain'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=dlBase()+'-Resultat.txt';
+  document.body.appendChild(a);a.click();a.remove();
+}
+function aiGo(e,k){
+  if(!e||e.key!=='Enter')return;
+  if(e.preventDefault)e.preventDefault();
+  aiAsk(k);
+}
+function aiContext(k){
+  var q=QUIZ.questions[k];
+  var ctx='Question du QCM : '+q.name+'\n';
+  if(q.options)ctx+='Explication du cours : '+q.options.filter(function(o){return o.correct;}).map(function(o){return o.feedback||o.text;}).join('\n');
+  if(q.answers)ctx+='Réponses acceptées : '+q.answers.join(' ; ')+'\nExplication du cours : '+(q.feedback||'');
+  if(q.pairs)ctx+='Associations correctes : '+q.pairs.map(function(p){return p.q+' → '+p.a;}).join(' ; ');
+  if(q.segs)ctx+='Texte à trous corrigé : '+q.segs.map(function(s){return s.t!==undefined?s.t:'['+s.blank[0]+']';}).join('');
+  return ctx;
+}
+/* ---- Recherche internet de sources académiques pour les questions des élèves ---- */
+/* Sites et sources exclusivement français */
+function isFrUrl(u){
+  u=String(u||'');
+  return /^https?:\/\/[^\/]*\.fr(\/|$)/i.test(u)||/fr\.wikipedia\.org|cairn\.info|cairn\.fr|openedition\.org|revues\.org|philomag\.com|hal\.science|erudit\.org|classiques\.uqac\.ca|le-philosophe\.|la-philosophie\.fr|noes\.|persee\.fr|universalis\.fr|lemonde\.fr|lemonde\.com/i.test(u);
+}
+function aiSearch(q){
+  var terms=(q+' '+QUIZ.title).replace(/[«»"]/g,'').slice(0,200);
+  function wiki(){
+    return fetch('https://fr.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(terms)+'&srlimit=2&format=json&origin=*')
+      .then(function(r){return r.json();})
+      .then(function(j){
+        var hits=(j&&j.query&&j.query.search)||[];
+        return hits.map(function(h){return '« '+h.title+' » (Wikipedia : https://fr.wikipedia.org/wiki/'+encodeURIComponent(h.title)+')';}).join('\n');
+      }).catch(function(){return '';});
+  }
+  function openalex(){
+    return fetch('https://api.openalex.org/works?search='+encodeURIComponent(terms)+'&per-page=5&language=fre&mailto=prof.c2phi.fr@gmail.com')
+      .then(function(r){return r.json();})
+      .then(function(j){
+        var hits=(j&&j.results)||[];
+        return hits.filter(function(w){return w.title;}).map(function(w){
+          var url=w.doi?w.doi:(w.id||'');
+          var auth=w.authorships&&w.authorships[0]&&w.authorships[0].author&&w.authorships[0].author.display_name;
+          return '« '+w.title+' »'+(w.publication_year?(' ('+w.publication_year+')'):'')+(auth?(' — '+auth):'')+' (source académique : '+url+')';
+        }).join('\n');
+      }).catch(function(){return '';});
+  }
+  function ddg(){
+    return fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(terms)+'&kl=fr-fr&format=json&no_html=1&skip_disambig=1')
+      .then(function(r){return r.json();})
+      .then(function(j){
+        var out=[];
+        var topics=(j&&(j.RelatedTopics||[]))||[];
+        topics.forEach(function(t){
+          var u=t.FirstURL||(t.topics&&t.topics[0]&&t.topics[0].FirstURL);
+          var x=t.Text||(t.topics&&t.topics[0]&&t.topics[0].Text);
+          if(u&&x&&/https?:/.test(u)&&isFrUrl(u))out.push('« '+String(x).split(' - ')[0].slice(0,90)+' » ('+u+')');
+        });
+        return out.slice(0,3).join('\n');
+      }).catch(function(){return '';});
+  }
+  return Promise.all([openalex(),wiki(),ddg()]).then(function(r){
+    var lines=(r[0]+'\n'+r[1]+'\n'+r[2]).split('\n');
+    /* OpenAlex : ne conserver que les œuvres en français dont le lien est un site français ou un DOI */
+    lines=lines.filter(function(l){return l&&(/doi\.org|source académique/.test(l)?(/doi\.org/.test(l)||isFrUrl(l)):isFrUrl(l)||/Wikipedia : https:\/\/fr\.wikipedia\.org/.test(l));});
+    return lines.slice(0,7).join('\n');
+  }).catch(function(){return '';});
+}
+function aiSourcesLinks(sources){
+  var urls=String(sources||'').match(/https?:\/\/[^\s)»]+/g)||[];
+  var seen={},out=[];
+  urls.forEach(function(u){if(!seen[u]){seen[u]=1;out.push(u);}});
+  return out.slice(0,7).map(function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>';}).join('<br>');
+}
+function chatUrls(sources){
+  var urls=String(sources||'').match(/https?:\/\/[^\s)»]+/g)||[];
+  var seen={},out=[];
+  urls.forEach(function(u){if(!seen[u]){seen[u]=1;out.push(u);}});
+  return out.slice(0,7);
+}
+function aiAsk(k){
+  if(st.ai>=AI_MAX){document.getElementById('aibox'+k).innerHTML=aiChatHtml(k)+'<div class="fb no">Limite de '+AI_MAX+' questions par session atteinte.</div>';return;}
+  var q=document.getElementById('aiq'+k).value.trim();
+  if(!q)return;
+  var b=document.getElementById('aibox'+k);
+  if(quotaLeft()<=0){b.innerHTML=aiChatHtml(k)+'<div class="fb no">Limite quotidienne d\'utilisation atteinte pour ce QCM.</div>';return;}
+  b.innerHTML=aiChatHtml(k)+'<div class="fb ok" id="aistat'+k+'">🔎 Recherche de sources…</div>';
+  st.ai++;
+  aiSearch(q).then(function(sources){
+    var el=document.getElementById('aistat'+k); if(el)el.innerHTML='⏳ Recherche d\'une réponse…';
+    var sys='Tu es un professeur de philosophie au lycée. Réponds en français, en 120 mots maximum, de façon claire et pédagogique. Fonde-toi d\'abord sur l\'explication de la séance fournie ; tu peux la compléter avec les sources trouvées sur internet ci-dessous : sources académiques (articles, DOI) et sites sérieux sur le sujet (encyclopédies, universités, ressources de référence). Si tu t\'appuies sur une source, cite-la explicitement entre parenthèses (auteur ou site, titre) et donne le lien exact de la page consultée. Markdown simple autorisé (**gras**, listes, [libellé](https://lien)).';
+    var usr=aiContext(k)+'\n\nSources trouvées sur internet :\n'+(sources||'(aucune source trouvée)')+'\n\nQuestion de l\'élève : '+q;
+    aiCall(sys,usr,300,0.3,function(txt){
+      if(txt){
+        var a=loadChat(k);
+        a.push({q:q,a:txt,urls:chatUrls(sources)});
+        lsSet('chat_'+qid()+'_'+k,JSON.stringify(a));
+        b.innerHTML=aiChatHtml(k)+aiInput(k);
+      }
+      else{b.innerHTML=aiChatHtml(k)+'<div class="fb no">Impossible de répondre pour le moment (connexion). Reformulez ou réessayez plus tard.</div>'+aiInput(k);}
+    });
+  });
+}
+
+/* ---- Cheat code : 3 clics rapides sur Valider -> mode édition ---- */
+function openEditor(){
+  var p=document.getElementById('editpanel');
+  var h='<h2>Mode édition du QCM</h2>';
+  h+=quotaPanelHtml();
+  h+='<span class="lbl">Titre</span><input type="text" id="etitle" value="'+esc(QUIZ.title)+'">';
+  h+='<span class="lbl">Sous-titre (classe et date)</span><input type="text" id="esub" value="'+esc(QUIZ.sub||document.getElementById('qsub').textContent)+'">';
+  QUIZ.questions.forEach(function(q,k){
+    h+='<div class="eq"><button class="mini danger" onclick="delQ('+k+')">Supprimer cette question</button>';
+    h+='<span class="lbl">Intitulé / texte de la question</span><textarea rows="3" id="eq'+k+'">'+esc(q.type==='cloze'?q.segs.map(clozeRaw).join(''):q.name)+'</textarea>';
+    h+='<span class="lbl">Type : '+(q.type==='single'?'choix unique':q.type==='multi'?'choix multiple':q.type==='short'?'réponse courte':q.type==='matching'?'association':'texte à trous')+'</span>';
+    if(q.type==='single'||q.type==='multi'){
+      q.options.forEach(function(o,j){
+        h+='<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px">';
+        h+='<span class="lbl">Option '+(j+1)+'</span>';
+        h+='<input type="text" id="eo'+k+'_'+j+'" value="'+esc(o.text)+'">';
+        h+='<label><input type="'+(q.type==='single'?'radio':'checkbox')+'" id="ec'+k+'_'+j+'" '+(o.correct?'checked':'')+' onchange="singleFix('+k+','+j+')"> Bonne réponse</label> ';
+        h+='<span class="lbl">Explication (feedback)</span><textarea rows="2" id="ef'+k+'_'+j+'">'+esc(o.feedback)+'</textarea>';
+        h+='<button class="mini" onclick="delOpt('+k+','+j+')">Retirer cette option</button></div>';
+      });
+      h+='<button class="mini" onclick="addOpt('+k+')">Ajouter une option</button>';
+    }else if(q.type==='short'){
+      h+='<span class="lbl">Réponses acceptées (séparées par des points-virgules)</span><input type="text" id="ea'+k+'" value="'+esc(q.answers.join(' ; '))+'">';
+      h+='<span class="lbl">Explication</span><textarea rows="3" id="ef'+k+'">'+esc(q.feedback)+'</textarea>';
+    }else if(q.type==='matching'){
+      q.pairs.forEach(function(pr,j){
+        h+='<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px"><input type="text" id="epq'+k+'_'+j+'" value="'+esc(pr.q)+'"> <input type="text" id="epa'+k+'_'+j+'" value="'+esc(pr.a)+'"> <button class="mini" onclick="delPair('+k+','+j+')">Retirer</button></div>';
+      });
+      h+='<button class="mini" onclick="addPair('+k+')">Ajouter une paire</button>';
+    }else{
+      h+='<span class="lbl">Texte à trous (syntaxe {1:SHORTANSWER:=réponse~~variante})</span><textarea rows="4" id="eq'+k+'">'+esc(q.segs.map(clozeRaw).join(''))+'</textarea>';
+    }
+    h+='</div>';
+  });
+  h+='<button class="ghost" onclick="addQ()">Ajouter une question (choix unique)</button><br>';
+  h+='<div class="eq"><span class="lbl">Page d\'aide (affichée par le bouton « ? »)</span><textarea rows="8" id="ehelp">'+esc(HELP)+'</textarea></div>';
+  h+='<button onclick="applyEdit()">Appliquer les modifications</button> ';
+  h+='<button class="ghost" onclick="downloadJson()">Télécharger le QCM (JSON)</button> ';
+  h+='<button class="ghost" onclick="downloadHtml()">Télécharger le QCM (HTML)</button> ';
+  h+='<button class="danger" onclick="document.getElementById(\'editor\').classList.add(\'hidden\')">Fermer sans appliquer</button>';
+  h+=quotaPanelHtml();
+  p.innerHTML=h;
+  document.getElementById('editor').classList.remove('hidden');
+}
+/* Panneau d'information sur la limite d'utilisation (affiché en tête et en pied du mode édition) */
+function quotaPanelHtml(){
+  var used=AI_DAILY_MAX-quotaLeft();
+  var left=Math.max(0,AI_DAILY_MAX-used);
+  var pct=Math.min(100,Math.round(100*used/AI_DAILY_MAX));
+  var h='<div class="eq" style="border:1px solid var(--line);padding:10px;margin:10px 0">';
+  h+='<strong>Limite d\'utilisation — données prises en compte</strong>';
+  h+='<p style="margin:6px 0">QCM : '+esc(QUIZ.title)+' (identifiant : '+qid()+')<br>';
+  h+='Jour : '+dayKey()+' — Identifiant de l\'appareil : '+esc(devId())+' — Adresse IP : '+esc(AI_IP)+'<br>';
+  h+='Clé de comptage : '+esc(quotaKey())+'</p>';
+  h+='<p style="margin:6px 0">Plafond : '+AI_DAILY_MAX+' utilisations par jour / appareil / IP / QCM — ';
+  h+='<strong>Niveau atteint : '+used+' / '+AI_DAILY_MAX+' ('+pct+'%)</strong> — Restant au total : <strong>'+left+'</strong></p>';
+  h+='<div style="background:var(--line);height:8px;border-radius:4px;overflow:hidden"><div style="background:var(--accent,#4a7);height:8px;width:'+pct+'%"></div></div>';
+  h+='<p style="margin:6px 0">Limite de session : '+AI_MAX+' questions — posées dans cette session : '+st.ai+'</p>';
+  h+='</div>';
+  return h;
+}
+function clozeRaw(seg){
+  return seg.t!==undefined?seg.t:'{1:SHORTANSWER:='+seg.blank.join('~~')+'}';
+}
+function singleFix(k,j){
+  if(QUIZ.questions[k].type!=='single')return;
+  QUIZ.questions[k].options.forEach(function(o,x){if(x!==j)document.getElementById('ec'+k+'_'+x).checked=false;});
+}
+function delQ(k){if(confirm('Supprimer cette question ?')){QUIZ.questions.splice(k,1);openEditor();}}
+function delOpt(k,j){QUIZ.questions[k].options.splice(j,1);openEditor();}
+function addOpt(k){QUIZ.questions[k].options.push({text:'Nouvelle option',correct:false,feedback:''});openEditor();}
+function delPair(k,j){QUIZ.questions[k].pairs.splice(j,1);openEditor();}
+function addPair(k){QUIZ.questions[k].pairs.push({q:'Élément',a:'Associé'});openEditor();}
+function addQ(){QUIZ.questions.push({type:'single',name:'Nouvelle question',options:[{text:'Bonne réponse',correct:true,feedback:''},{text:'Mauvaise réponse 1',correct:false,feedback:''},{text:'Mauvaise réponse 2',correct:false,feedback:''},{text:'Mauvaise réponse 3',correct:false,feedback:''}]});openEditor();}
+
+function applyEdit(){
+  QUIZ.title=document.getElementById('etitle').value||QUIZ.title;
+  var nh=document.getElementById('ehelp');
+  if(nh){HELP=nh.value;lsSet('qcm_help_'+qid(),HELP);}
+  document.getElementById('qtitle').textContent=QUIZ.title;
+  document.title=QUIZ.title;
+  QUIZ.sub=document.getElementById('esub').value||'';
+  document.getElementById('qsub').textContent=QUIZ.sub;
+  QUIZ.questions.forEach(function(q,k){
+    if(q.type==='single'||q.type==='multi'){
+      q.name=document.getElementById('eq'+k).value;
+      q.options.forEach(function(o,j){
+        o.text=document.getElementById('eo'+k+'_'+j).value;
+        o.correct=!!document.getElementById('ec'+k+'_'+j).checked;
+        o.feedback=document.getElementById('ef'+k+'_'+j).value;
+      });
+    }else if(q.type==='short'){
+      q.name=document.getElementById('eq'+k).value;
+      q.answers=document.getElementById('ea'+k).value.split(';').map(function(s){return s.trim();}).filter(Boolean);
+      q.feedback=document.getElementById('ef'+k).value;
+    }else if(q.type==='matching'){
+      q.name=document.getElementById('eq'+k).value;
+      q.pairs.forEach(function(p,j){
+        p.q=document.getElementById('epq'+k+'_'+j).value;
+        p.a=document.getElementById('epa'+k+'_'+j).value;
+      });
+    }else{
+      var raw=document.getElementById('eq'+k).value;
+      var segs=[],i=0,re=/\{1:(?:SHORTANSWER|MULTICHOICE|NUMERICAL):([^}]*)\}/g,m;
+      while((m=re.exec(raw))!==null){
+        if(m.index>i)segs.push({t:raw.slice(i,m.index)});
+        segs.push({blank:m[1].split(/~~|~/).map(function(a){return a.replace(/^=/,'').trim();})});
+        i=re.lastIndex;
+      }
+      if(i<raw.length)segs.push({t:raw.slice(i)});
+      q.segs=segs;
+    }
+  });
+  document.getElementById('editor').classList.add('hidden');
+  st.i=Math.min(st.i,QUIZ.questions.length-1);st.score=0;st.clicks=[];render();
+}
+/* Nom de fichier des téléchargements : ClasseMoisJour-Notion (ex. TG51116-ImperatifCategorique.html).
+   Classe extraite du sous-titre ou du titre ; mois et jour extraits de la date de la séance
+   dans le sous-titre (sinon date du jour) ; notion = dernière partie du titre, sans accents,
+   sans petits mots (l', le, de, …), chaque mot commençant par une majuscule. */
+function dlBase(){
+  var t=QUIZ.title||'qcm',sub=QUIZ.sub||'';
+  var m=sub.match(/([A-Z]{2,4}\d(?:\/[A-Z]{2,4}\d)*)/)||t.match(/([A-Z]{2,4}\d)/);
+  var cls=m?m[1].replace(/[^A-Za-z0-9]/g,''):'';
+  var mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var dm=sub.toLowerCase().match(/(\d{1,2})(?:er)?\s+([a-zéû]+)/);
+  var mo=dm?mois.indexOf(dm[2]):-1,mmdd;
+  if(dm&&mo>=0){mmdd=('0'+(mo+1)).slice(-2)+('0'+parseInt(dm[1],10)).slice(-2);}
+  else{var d=new Date();mmdd=('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);}
+  var notion=t.split(/ : | - | — /).pop().trim();
+  var stop={l:1,d:1,n:1,s:1,j:1,le:1,la:1,les:1,de:1,du:1,des:1,un:1,une:1,a:1,au:1,aux:1,et:1,en:1,y:1,ce:1,cet:1,cette:1,que:1,qui:1,est:1,il:1,elle:1,on:1,comme:1,autre:1,autres:1};
+  var slug=notion.replace(/[\u0027\u2019]/g,' ');
+  try{slug=slug.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){}
+  slug=slug.split(/[^A-Za-z0-9]+/).filter(function(w){return w&&!stop[w.toLowerCase()];}).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join('');
+  if(!slug)slug=t.replace(/[^A-Za-z0-9]/g,'')||'qcm';
+  return (cls?cls:'')+mmdd+'-'+slug;
+}
+function downloadJson(){
+  var blob=new Blob([JSON.stringify(QUIZ,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=dlBase()+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+}
+/* Enregistre la page HTML complète avec le QCM modifié :
+   exige que la déclaration « var QUIZ = {...}; » occupe une ligne unique. */
+function downloadHtml(){
+  applyEdit();
+  var sc=document.getElementsByTagName('script'),si=-1;
+  for(var i=0;i<sc.length;i++){if(sc[i].textContent.indexOf('var QUIZ = ')>=0){si=i;break;}}
+  if(si<0){alert('Enregistrement impossible : script du QCM introuvable.');return;}
+  var lines=sc[si].textContent.split('\n'),done=false;
+  for(var L=0;L<lines.length;L++){
+    if(lines[L].indexOf('var QUIZ = ')===0){lines[L]='var QUIZ = '+JSON.stringify(QUIZ)+';';done=true;break;}
+  }
+  if(!done){alert('Enregistrement impossible : la déclaration du QCM doit rester sur une ligne unique.');return;}
+  for(var L2=0;L2<lines.length;L2++){
+    if(lines[L2].indexOf('var HELP_DEF = ')===0){lines[L2]='var HELP_DEF = '+JSON.stringify(HELP)+';';break;}
+  }
+  var clone=document.documentElement.cloneNode(true);
+  clone.getElementsByTagName('script')[si].textContent=lines.join('\n');
+  var c=clone.querySelector('#quizcard'); if(c)c.innerHTML='';
+  var ed=clone.querySelector('#editor'); if(ed){ed.classList.add('hidden');var ep=clone.querySelector('#editpanel');if(ep)ep.innerHTML='';}
+  var blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=dlBase()+'.html';
+  document.body.appendChild(a);a.click();a.remove();
+}
+(function(){try{
+  document.getElementById('qtitle').textContent=QUIZ.title;
+  document.title=QUIZ.title;
+  document.getElementById('qsub').textContent=QUIZ.sub||'';
+}catch(e){}})();
+render();
+</script>
+</body>
+</html>
