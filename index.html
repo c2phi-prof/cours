@@ -328,10 +328,6 @@ body.wall .pin .cdesc{color:var(--wmute,var(--mute))}
 .logo{flex:none}
 body.wall .cover.calcv{background:var(--cbg)!important;color:#1f2937}
 .r2s .tagbar+.chips:not([hidden]){border-left:1px solid var(--line);padding-left:8px}
-.plinks{display:flex;flex-wrap:wrap;gap:4px;padding:0 4px 4px}
-.plink{border:0;background:var(--chip);color:var(--ink);border-radius:10px;padding:3px 9px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;gap:5px;align-items:center;max-width:100%;text-align:left}
-.plink:hover{background:var(--chipon);color:var(--chiponink)}
-.plinks.big{padding:0}.plinks.big .plink{font-size:13px;padding:5px 11px}
 </style>
 </head>
 <body>
@@ -481,7 +477,7 @@ async function sync(id) {
     else await w(PRIV + "pins/" + id, p);
     if (!empty && effPublic(id)) {
       const pb = (p.boards || []).filter(b => B[b]?.vis === "public");
-      await w(PUB + "pins/" + id, {meta: p.meta, cover: p.cover || null, boards: pb, desc: p.desc || "", tags: p.tags || [], links: p.links || [], saved: p.saved || Date.now(), rank: p.rank ?? -1});
+      await w(PUB + "pins/" + id, {meta: p.meta, cover: p.cover || null, boards: pb, desc: p.desc || "", tags: p.tags || [], saved: p.saved || Date.now(), rank: p.rank ?? -1});
       let pg = covers.get(id)?.page || pages.get(id);
       if (!pg && p.meta?.source) { try { pg = await readPage(PRIV, id); if (pg) pages.set(id, pg); } catch {} }
       if (pg) writePage(PUB, id, pg).catch(() => toast("La page « " + (p.meta?.title || "") + " » est trop lourde pour la version publique : elle y aura une vignette simple."));
@@ -612,7 +608,7 @@ function cardHTML(id) {
   const bot = (E ? '<button class="ico" data-act="archive" aria-label="Archiver" title="Archiver">🗄</button>' : "") + '<button class="ico" data-act="copy" aria-label="Copier le lien" title="Copier le lien">⧉</button><a class="ico" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener" aria-label="Ouvrir dans un nouvel onglet" title="Ouvrir dans un nouvel onglet">↗</a>';
   const bnames = (E ? p?.boards || [] : PP[id]?.boards || []).map(b => boardsMap()[b]?.name).filter(Boolean);
   return '<div class="cover' + (cv.cls || "") + '" style="' + cv.style + '" data-act="zoom">' + cv.html + '<div class="over"><div class="top">' + top + '</div><div class="bot">' + bot + "</div></div></div>" +
-    '<h3 data-act="zoom" style="cursor:pointer">' + esc(f.title) + "</h3>" + ((P[id]?.desc || (!E && PP[id]?.desc)) ? '<p class="desc cdesc" data-act="zoom" style="cursor:pointer">' + esc(String(P[id]?.desc || PP[id]?.desc).slice(0, 600)) + "</p>" : "") + tagChips(id) + linkChips(id) +
+    '<h3 data-act="zoom" style="cursor:pointer">' + esc(f.title) + "</h3>" + ((P[id]?.desc || (!E && PP[id]?.desc)) ? '<p class="desc cdesc" data-act="zoom" style="cursor:pointer">' + esc(String(P[id]?.desc || PP[id]?.desc).slice(0, 600)) + "</p>" : "") + tagChips(id) +
     (E && (p || bnames.length) ? '<div class="tags"><span class="vis ' + v + '">' + VLAB[v] + "</span>" + bnames.map(n => '<span class="badge" style="background:var(--chip);color:var(--ink)">' + esc(n) + "</span>").join("") + "</div>" : "") +
     '<div class="meta"><span class="av" style="background:hsl(' + hash(f.ownerName || own || f.ownerInitial || "") % 360 + ' 55% 45%)">' + esc(((f.ownerName || own || f.ownerInitial || "?")[0]).toUpperCase()) + "</span>" + esc(f.ownerName ? f.ownerName.split(" ")[0] : own.split("@")[0]) + (own || f.ownerName ? " · " : "") + esc(S.by === "created" ? "créé le " + fmtDate(f.createdTime || f.modifiedTime) : fmtDate(f.modifiedTime)) + "</div>";
 }
@@ -1309,23 +1305,6 @@ $("#tGroups").onclick = () => {
   renderTagGroups(); scrollTo(0, 0);
 };
 
-
-// ===== Liens explicites entre vignettes (ex. une vidéo et le cours qui l'utilise) =====
-function linksOf(id) {
-  const src = E ? P : PP; if (!src[id]) return [];
-  const out = new Set((src[id].links || []).filter(x => src[x]));
-  for (const [x, p] of Object.entries(src)) if (x !== id && (p.links || []).includes(id)) out.add(x);
-  return [...out];
-}
-function linkChips(id, big) {
-  const ls = linksOf(id); if (!ls.length) return "";
-  return '<div class="plinks' + (big ? " big" : "") + '">' + ls.map(x => { const f = meta(x); const k = kind(f.mimeType); const ico = k === "video" ? "▶" : k === "doc" ? "📄" : k === "cours" ? "🗓" : "🔗";
-    return '<button class="plink" data-zoomid="' + esc(x) + '" title="Ouvrir « ' + esc(f.title || "") + ' »"><span aria-hidden="true">' + ico + "</span>" + esc((f.title || "").replace(/\s*\|.*$/, "").slice(0, big ? 120 : 48)) + "</button>"; }).join("") + "</div>";
-}
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-zoomid]"); if (!b || (SELON && b.closest(".pin"))) return;
-  e.preventDefault(); e.stopPropagation(); openZoom(b.dataset.zoomid);
-}, true);
 // Fiche « dos de l'étiquette » : titre, introduction, informations utiles, un bouton pour ouvrir
 const PHILOS = ["Platon","Socrate","Aristote","Épicure","Lucrèce","Sénèque","Épictète","Marc Aurèle","Cicéron","Augustin","Thomas d'Aquin","Montaigne","Machiavel","Descartes","Pascal","Spinoza","Hobbes","Locke","Leibniz","Hume","Rousseau","Voltaire","Diderot","Montesquieu","Kant","Hegel","Fichte","Schopenhauer","Kierkegaard","Feuerbach","Marx","Engels","Nietzsche","Freud","Bergson","Husserl","Heidegger","Sartre","Beauvoir","Camus","Merleau-Ponty","Levinas","Arendt","Simone Weil","Alain","Bachelard","Canguilhem","Foucault","Deleuze","Derrida","Ricœur","Lévi-Strauss","Durkheim","Weber","Tocqueville","Comte","Mill","Bentham","Adam Smith","Rawls","Popper","Wittgenstein","Russell","Jonas","Habermas","Bourdieu","Darwin","Pic de la Mirandole","Érasme","Hannah Arendt","La Boétie","Lacan","Mauss","Rancière"];
 const normT = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "");
@@ -1364,7 +1343,7 @@ function openZoom(id, keep) {
     (intro || E ? '<p class="desc intro' + (own ? "" : " empty") + '"' + (E ? ' data-act="edit" title="Cliquer pour écrire ou modifier la description"' : "") + ">" + (intro ? esc(intro) : '<span class="lab">Pas encore de description · cliquer pour en écrire une</span>') + (pend ? '<span class="pend">Modifié dans l\'app, pas encore dans Drive</span>' : "") + "</p>" : "") +
     '<dl class="infos" id="zinf">' + row("Auteur", who ? '<span class="av" style="background:hsl(' + hash(who) % 360 + ' 55% 45%)">' + esc(who[0].toUpperCase()) + "</span>" + esc(who.length > 1 ? who : "") : "") +
       row("Créé", f.createdTime ? esc(fmtDate(f.createdTime)) : "") + row("Modifié", esc(fmtDate(f.modifiedTime))) +
-      row("Collections", bnames.map(esc).join(", ")) + row("En lien avec", linkChips(id, true)) +
+      row("Collections", bnames.map(esc).join(", ")) +
       (E ? row("Tags", tagEditHTML(id)) : row("Tags", tagsOf(id).map(t => '<button class="ptag" data-tagf="' + esc(t) + '" style="background:' + esc(tagColor(t)) + ';color:' + inkOn(tagColor(t)) + '">#' + esc(t) + "</button>").join(" "))) +
       row("Auteurs cités", cited.map(n => '<span class="tag">' + esc(n) + "</span>").join("")) + "</dl>" +
     '<a class="btn pri open" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener">Ouvrir</a>' +
@@ -1387,11 +1366,8 @@ function openZoom(id, keep) {
 async function related(id) {
   openZoom.relId = id; const g = $("#rel"); let list = [];
   if (isLocal()) {
-    const src = E ? P : PP; const mine = new Set(src[id]?.boards || []); const tg = new Set(src[id]?.tags || []);
-    const lk = linksOf(id); const score = x => (src[x].tags || []).filter(t => tg.has(t)).length;
-    const byTag = Object.keys(src).filter(x => x !== id && !lk.includes(x) && score(x) > 0).sort((a, b) => score(b) - score(a));
-    const byBoard = Object.keys(src).filter(x => x !== id && !lk.includes(x) && !byTag.includes(x) && (src[x].boards || []).some(b => mine.has(b)));
-    list = [...lk, ...byTag, ...byBoard].slice(0, 12);
+    const src = E ? P : PP; const mine = new Set(src[id]?.boards || []);
+    list = Object.keys(src).filter(x => x !== id && (src[x].boards || []).some(b => mine.has(b))).slice(0, 12);
     if (!list.length) list = Object.keys(src).filter(x => x !== id && typeOf(src[x].meta) === typeOf(meta(id))).slice(0, 12);
   } else if (mcp) {
     const f = meta(id); const ts = Object.values(M).map(m => "mimeType = '" + m + "'").join(" or ");
