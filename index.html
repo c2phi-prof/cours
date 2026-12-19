@@ -261,6 +261,7 @@ body.sel #toast{bottom:150px}
     <button class="plainico" id="selBtn" hidden aria-label="Sélection multiple" title="Sélectionner plusieurs vignettes" aria-pressed="false">☑</button>
     <button class="plainico" id="rescanBtn" hidden aria-label="Rescanner le répertoire actif" title="Rescanner le répertoire actif">🔄</button>
     <button class="plainico" id="jsonBtn" hidden aria-label="Sauvegarde et synchronisation JSON" title="Sauvegarde JSON / site c2phi.fr">💾</button>
+    <button class="plainico" id="addBtn" hidden aria-label="Ajouter un lien" title="Ajouter une vignette-lien (site, vidéo YouTube…)">＋</button>
     <button class="plainico" id="wallBtn" hidden aria-label="Changer le fond d'écran" title="Fond d'écran">🖼</button>
     <button class="btn dark" id="login">Connexion</button>
     <span class="brk" aria-hidden="true"></span>
@@ -285,13 +286,13 @@ body.sel #toast{bottom:150px}
 <script>
 {
 const SRV = "Google Drive";
-const M = {doc:"application/vnd.google-apps.document",sheet:"application/vnd.google-apps.spreadsheet",slide:"application/vnd.google-apps.presentation",html:"text/html",form:"application/vnd.google-apps.form",video:"video/youtube"};
-const TLAB = {doc:"Docs",sheet:"Tableurs",slide:"Diaporama",html:"Apps",form:"Questionnaires",video:"Vidéos"};
-const TCOL = {doc:"#dbe7fd",sheet:"#d7f0dd",slide:"#fdeccc",html:"#ece0fb",form:"#e6dcf7",video:"#fde2e0"};
+const M = {doc:"application/vnd.google-apps.document",sheet:"application/vnd.google-apps.spreadsheet",slide:"application/vnd.google-apps.presentation",html:"text/html",form:"application/vnd.google-apps.form",video:"video/youtube",link:"text/x-link"};
+const TLAB = {doc:"Docs",sheet:"Tableurs",slide:"Diaporama",html:"Apps",form:"Questionnaires",video:"Vidéos",link:"Liens"};
+const TCOL = {doc:"#dbe7fd",sheet:"#d7f0dd",slide:"#fdeccc",html:"#ece0fb",form:"#e6dcf7",video:"#fde2e0",link:"#dff3f1"};
 const VLAB = {public:"🌐 Public",private:"🔒 Privé",archived:"🗄 Archivé"};
 const SOURCES = [["pinned","Mes épingles"],["github","GitHub"],["all","Tout Drive"],["mine","Mon Drive"],["shared","Partagés avec moi"],["f:1E0ynU5yTGcSG8KLSWFYth0US-uNp7D8d","C2phi > Docs"],["f:1mby8KTdvfea0g8bZYYnL74yQbLlQG9MI","QCM"],["f:1ky9XPmYAvkPB_EHrp5Eo_hq0Xqk9cKs4","_PLAY 🎮"],["starred","Suivis ★"]];
 const VISF = [["any","Toutes visibilités"],["public","Publiques"],["private","Privées"],["archived","Archivées"]];
-const TYPES = [["all","Tout"],["doc","Docs"],["sheet","Tableurs"],["slide","Diaporama"],["form","Questionnaires"],["html","Apps"],["video","Vidéos"]];
+const TYPES = [["all","Tout"],["doc","Docs"],["sheet","Tableurs"],["slide","Diaporama"],["form","Questionnaires"],["html","Apps"],["video","Vidéos"],["link","Liens"]];
 const WALLS = ["", "#f4efe6", "#e8f0ff", "#1d2b3a", "#2a1a2e", "linear-gradient(135deg,#ffecd2,#fcb69f)", "linear-gradient(135deg,#a1c4fd,#c2e9fb)", "linear-gradient(135deg,#d4fc79,#96e6a1)", "linear-gradient(135deg,#232526,#414345)", "linear-gradient(135deg,#c2185b,#512da8)"];
 const PUB = "pub/root/", PRIV = "priv/root/";
 const BY = [["modified", "Dernière modification"], ["created", "Date de création"], ["name", "Nom"]];
@@ -307,7 +308,7 @@ function ghFix(o) { for (const [id, p] of Object.entries(o)) { const m = p?.meta
 // Dossier Drive « QCM » (C2phi > Docs > QCM) : ses pages HTML comptent comme Questionnaires
 const QCM_DIRS = new Set(["1mby8KTdvfea0g8bZYYnL74yQbLlQG9MI"]);
 const typeOf = m => m && m.mimeType === M.html && QCM_DIRS.has(m.parentId) ? "form" : kind(m?.mimeType);
-const badgeOf = id => isGh(id) ? "GitHub" : meta(id).source === "youtube" ? "Vidéo" : TLAB[typeOf(meta(id))];
+const badgeOf = id => isGh(id) ? "GitHub" : meta(id).source === "youtube" ? "Vidéo" : meta(id).source === "link" ? "Lien" : TLAB[typeOf(meta(id))];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => typeof u === "string" && u.startsWith("https://") ? u : "#";
@@ -408,7 +409,7 @@ async function setBoardVis(bid, v) { B[bid].vis = v; await saveBoard(bid); for (
 async function setVis(id, v) { const p = pinOf(id); p.vis = v; await sync(id); rerender(id); if ($("#dlg").open) openZoom(id, true); toast(VLAB[v] + " : « " + (p.meta.title || "") + " »."); if (S.src === "pinned") renderSoon(); }
 
 function buildQuery() {
-  const ts = S.type === "all" ? Object.values(M).filter(m => m !== M.video) : [M[S.type]];
+  const ts = S.type === "all" ? Object.values(M).filter(m => m !== M.video && m !== M.link) : [M[S.type]];
   const qd = [...QCM_DIRS].map(d => "parentId = '" + d + "'");
   let tq = ts.map(m => "mimeType = '" + m + "'").join(" or ");
   if (S.type === "form") tq += " or (mimeType = '" + M.html + "' and (" + qd.join(" or ") + "))";
@@ -492,6 +493,7 @@ const DEF_ART = {
   sheet: ['#0f9d58', '#81c995', '<rect x="80" y="42" width="140" height="136" rx="8" fill="#fff"/><g fill="#0f9d58"><rect x="96" y="60" width="108" height="16" rx="2"/></g><g fill="none" stroke="#0f9d58" stroke-width="3" opacity=".7"><rect x="96" y="76" width="108" height="86"/><path d="M132 76v86M168 76v86M96 105h108M96 133h108"/></g>'],
   slide: ['#f4b400', '#fdd663', '<rect x="62" y="50" width="176" height="112" rx="8" fill="#fff"/><rect x="80" y="68" width="88" height="10" rx="4" fill="#f4b400"/><rect x="80" y="88" width="60" height="7" rx="3" fill="#f4b400" opacity=".6"/><circle cx="196" cy="122" r="22" fill="#f4b400" opacity=".8"/><path d="M80 146l26-30 18 20 12-12 22 22z" fill="#f4b400" opacity=".55"/><rect x="140" y="166" width="20" height="16" fill="#fff" opacity=".8"/>'],
   form: ['#7e57c2', '#b39ddb', '<rect x="90" y="38" width="120" height="144" rx="8" fill="#fff"/><g fill="none" stroke="#7e57c2" stroke-width="4"><circle cx="114" cy="78" r="8"/><circle cx="114" cy="110" r="8"/><circle cx="114" cy="142" r="8"/></g><circle cx="114" cy="110" r="4" fill="#7e57c2"/><g fill="#7e57c2" opacity=".7"><rect x="132" y="74" width="58" height="8" rx="3"/><rect x="132" y="106" width="48" height="8" rx="3"/><rect x="132" y="138" width="54" height="8" rx="3"/></g>'],
+  link: ['#00897b', '#80cbc4', '<rect x="60" y="50" width="180" height="120" rx="14" fill="#fff"/><g fill="none" stroke="#00897b" stroke-width="10" stroke-linecap="round"><path d="M138 128l-12 12a20 20 0 01-28-28l20-20a20 20 0 0128 0"/><path d="M162 92l12-12a20 20 0 0128 28l-20 20a20 20 0 01-28 0"/></g>'],
   video: ['#ff0033', '#ff8a80', '<rect x="70" y="52" width="160" height="112" rx="26" fill="#fff"/><path d="M134 86l42 22-42 22z" fill="#ff0033"/>'],
   html: ['#c2185b', '#f48fb1', '<rect x="58" y="46" width="184" height="128" rx="10" fill="#fff"/><rect x="58" y="46" width="184" height="22" rx="10" fill="#fce4ec"/><g fill="#c2185b"><circle cx="74" cy="57" r="4"/><circle cx="88" cy="57" r="4" opacity=".6"/><circle cx="102" cy="57" r="4" opacity=".35"/></g><g fill="none" stroke="#c2185b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M122 98l-22 22 22 22M178 98l22 22-22 22"/><path d="M160 92l-20 56" opacity=".7"/></g>']
 };
@@ -508,7 +510,7 @@ function coverHTML(id, big) {
   if (cv?.img) return {style: "background:" + esc(bg), cls: k === "video" ? " vid" : "", html: '<img alt="" src="' + esc(cv.img) + '">'};
   const shim = E && !cv && !big ? " shim" : "";
   const snip = (descText(id) || noTab(f.snip || f.snippet)).slice(0, big ? 600 : 140);
-  if (E && !cv && !big && k !== "video") return {style: "background:" + esc(bg) + ";color:" + ink + ";--h:" + (150 + hash(id) % 140) + "px", cls: shim, html: '<div class="txt">' + esc(f.title) + "</div>"};
+  if (E && !cv && !big && k !== "video" && k !== "link") return {style: "background:" + esc(bg) + ";color:" + ink + ";--h:" + (150 + hash(id) % 140) + "px", cls: shim, html: '<div class="txt">' + esc(f.title) + "</div>"};
   return {style: "background:" + esc(bg), html: '<img class="defimg" alt="" src="' + defaultCover(isGh(id) ? "html" : k, id) + '">'};
 }
 function cardHTML(id) {
@@ -770,6 +772,38 @@ function selRemove() {
     selMode(false); if (S.view === "feed") { if (S.src === "pinned") renderSoon(); else refreshMarks(); } else renderBoards();
   };
 }
+
+/* Vignettes-liens : un site, une page, une vidéo YouTube… (mode édition). */
+const ytId = u => { const m = String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : null; };
+const linkId = u => "ln-" + hash(u).toString(36) + hash(u.split("").reverse().join("")).toString(36);
+function smallImg(file) {
+  return new Promise(res => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const w = Math.min(640, im.naturalWidth), h = Math.round(im.naturalHeight * w / im.naturalWidth); const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.drawImage(im, 0, 0, w, h); const px = x.getImageData(2, 2, 1, 1).data; res({img: c.toDataURL("image/jpeg", .8), color: "rgb(" + px[0] + "," + px[1] + "," + px[2] + ")"}); }; im.onerror = () => res(null); im.src = r.result; }; r.onerror = () => res(null); r.readAsDataURL(file); });
+}
+function linkDialog(editId) {
+  const d = $("#cdlg"); const old = editId ? P[editId] : null; const om = old?.meta || {};
+  d.innerHTML = '<form class="dl" style="min-width:min(520px,92vw)"><h2>' + (old ? "Modifier la vignette-lien" : "Nouvelle vignette-lien") + '</h2>' +
+    '<label>Adresse<input id="lu" class="fld" type="url" required placeholder="https://…" style="width:100%"></label>' +
+    '<label>Titre<input id="lt" class="fld" maxlength="160" placeholder="Titre affiché sur la vignette" style="width:100%"></label>' +
+    '<label>Description<textarea id="ld" class="fld" rows="3" placeholder="Quelques mots (facultatif)" style="width:100%"></textarea></label>' +
+    '<label>Image (facultatif)<input id="li" type="file" accept="image/*"></label>' +
+    '<p style="margin:0;font-size:13px;color:var(--mute)">Une adresse YouTube devient une vignette Vidéo. Sans image, la vignette a une image par défaut.</p>' +
+    '<div class="row"><button type="button" class="btn" id="lno">Annuler</button><button class="btn pri">' + (old ? "Enregistrer" : "Ajouter") + '</button></div></form>';
+  d.showModal(); d.querySelectorAll("label").forEach(l => l.style.cssText = "display:grid;gap:4px;font-weight:600;font-size:14px");
+  $("#lu").value = om.viewUrl || ""; $("#lt").value = om.title || ""; $("#ld").value = old?.desc || om.description || ""; $("#lu").focus();
+  $("#lno").onclick = () => d.close();
+  d.querySelector("form").onsubmit = async e => {
+    e.preventDefault(); const url = $("#lu").value.trim(); if (!/^https:\/\//i.test(url)) { toast("L'adresse doit commencer par https://"); return; }
+    const yt = ytId(url); const id = editId || (yt ? "yt-" + yt : linkId(url));
+    let host = ""; try { host = new URL(url).hostname.replace(/^www\./, ""); } catch {}
+    const title = $("#lt").value.trim() || P[id]?.meta?.title || host || url; const desc = $("#ld").value.trim();
+    const file = $("#li").files[0]; const cv = file ? await smallImg(file) : null;
+    const now = new Date().toISOString(); const p = P[id] || (P[id] = {boards: [], vis: "private", saved: Date.now()});
+    p.meta = Object.assign({}, p.meta || {}, {title, mimeType: yt ? M.video : M.link, viewUrl: url, owner: "", ownerName: p.meta?.ownerName || (yt ? "YouTube" : host), createdTime: p.meta?.createdTime || now, modifiedTime: now, description: desc || (old ? "" : p.meta?.description || ""), snippet: "", parentId: "", source: yt ? "youtube" : "link", repo: "", path: ""});
+    if (desc || old) p.desc = desc; if (cv) p.cover = {color: cv.color, img: cv.img, page: false};
+    d.close(); await sync(id); renderSoon(); toast((old ? "Vignette modifiée : « " : "Vignette ajoutée (privée) : « ") + title + " ».");
+  };
+}
+$("#addBtn").onclick = () => linkDialog();
 
 function boardPicker(anchor, id) {
   const mine = new Set(P[id]?.boards || []);
@@ -1152,7 +1186,7 @@ function openZoom(id, keep) {
   const cited = citedIn(intro);
   d.innerHTML = '<div class="zoom back' + (E ? " editing" : "") + '"><div class="big' + (cv.cls || "") + '" style="' + cv.style + '">' + cv.html + '</div><div class="side">' +
     '<div class="acts"><span class="badge tk">' + badgeOf(id) + "</span>" + (E ? '<button class="vis ' + v + '" data-act="vis">' + VLAB[v] + "</button>" : "") + '<span class="grow"></span>' +
-    (E ? '<button class="save' + (saved ? " on" : "") + '" data-act="save">' + (saved ? "Enregistré" : "Enregistrer") + "</button>" : "") + '<button class="plainico" id="zx" aria-label="Fermer">✕</button></div>' +
+    (E ? '<button class="save' + (saved ? " on" : "") + '" data-act="save">' + (saved ? "Enregistré" : "Enregistrer") + "</button>" : "") + (E && (f.source === "link" || f.source === "youtube") ? '<button class="plainico" id="zedit" aria-label="Modifier la vignette-lien" title="Modifier">✎</button>' : "") + '<button class="plainico" id="zx" aria-label="Fermer">✕</button></div>' +
     "<h2>" + esc(f.title) + "</h2>" +
     (intro || E ? '<p class="desc intro' + (own ? "" : " empty") + '"' + (E ? ' data-act="edit" title="Cliquer pour écrire ou modifier la description"' : "") + ">" + (intro ? esc(intro.length > 600 ? intro.slice(0, 600).replace(/\s+\S*$/, "") + "…" : intro) : '<span class="lab">Pas encore de description · cliquer pour en écrire une</span>') + (pend ? '<span class="pend">Modifié dans l\'app, pas encore dans Drive</span>' : "") + "</p>" : "") +
     '<dl class="infos" id="zinf">' + row("Auteur", who ? '<span class="av" style="background:hsl(' + hash(who) % 360 + ' 55% 45%)">' + esc(who[0].toUpperCase()) + "</span>" + esc(who.length > 1 ? who : "") : "") +
@@ -1165,6 +1199,7 @@ function openZoom(id, keep) {
   d.querySelector(".zoom").dataset.id = id; if (E) bindTagEdit(d, id); hydrate(d.querySelector(".big"), id);
   if (!d.open) d.showModal();
   $("#zx").onclick = () => d.close();
+  if ($("#zedit")) $("#zedit").onclick = () => { d.close(); linkDialog(id); };
   if (k === "html" || isGh(id)) loadHtml(id).then(h => { if (!h || !d.open || d.querySelector(".zoom")?.dataset.id !== id) return; const inf = htmlInfo(h, f.title);
     const box = d.querySelector(".intro"); if (box && !own && inf.intro) { box.classList.remove("empty"); box.innerHTML = esc(stripTitle(inf.intro, f.title)); }
     else if (!box && inf.intro) d.querySelector("h2").insertAdjacentHTML("afterend", '<p class="desc intro">' + esc(stripTitle(inf.intro, f.title)) + "</p>");
@@ -1426,7 +1461,7 @@ $("#login").onclick = async () => {
 };
 function setMode(on) {
   E = on; document.body.classList.toggle("editing", on);
-  $("#mode").hidden = !on; $("#wallBtn").hidden = !on; $("#jsonBtn").hidden = !on; $("#rescanBtn").hidden = !on; $("#selBtn").hidden = !on; if (!on) selMode(false); $("#login").textContent = on ? "Quitter l'édition" : "Connexion";
+  $("#mode").hidden = !on; $("#wallBtn").hidden = !on; $("#jsonBtn").hidden = !on; $("#rescanBtn").hidden = !on; $("#selBtn").hidden = !on; $("#addBtn").hidden = !on; if (!on) selMode(false); $("#login").textContent = on ? "Quitter l'édition" : "Connexion";
   $("#q").placeholder = on ? "Rechercher dans tes docs" : "Rechercher";
   S.src = "pinned"; S.vis = "any"; S.board = null; chips();
   if (S.view === "feed") reset(); else renderBoards();
