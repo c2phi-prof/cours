@@ -3100,6 +3100,9 @@
     .mm-nav .mm-prev { background: #fff; color: #a21caf; border-color: #f5d0fe; box-shadow: 0 4px 0 #f5d0fe; }
     .mm-x { position: absolute; top: .7rem; right: .8rem; border: 0; background: #fff; color: #db2777; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #fbcfe8; }
     @media (prefers-reduced-motion: reduce) { .mm-fab, .mm-ico { animation: none; } }
+    html.lesson-pager .lesson-track { overflow-x: hidden !important; scroll-snap-type: none !important; touch-action: pan-y pinch-zoom; overscroll-behavior-x: contain; }
+    html.lesson-pager .lesson-slide { will-change: transform; }
+    #lesson-track .kw-discovery-bar, #lesson-track .kw-demo-play { display: none !important; }
 </style>
 </head>
 <body class="preview-only-mode">
@@ -3407,7 +3410,7 @@
 
   <div class="wix-canvas-stage" id="wix-canvas-stage" data-viewport="desktop">
 
-  <script type="application/json" id="exported-seed">{"student": true, "stamp": "prestidigitation_1797682332271", "lesson": {"id": "prestidigitation", "base": "prestidigitation", "name": "Prestidigitation et attention"}, "state": {"_editedTexts": {}, "_keywords": {"discovered": [], "edits": {}, "deleted": []}, "_extraSlides": [], "_customBlocks": [], "_deletedBlocks": [], "_layoutOrder": {}, "_layoutProps": {}, "_wixTheme": {"accent": "#1d4ed8", "bg": "#f8f9fa", "font": "sans"}, "_videoSizes": {}, "_spacing": {}, "_debateCustomNodes": [], "_editCommands": {}}}</script><div id="lesson-root"></div>
+  <script type="application/json" id="exported-seed">{"student": true, "stamp": "prestidigitation_1797689699235", "lesson": {"id": "prestidigitation", "base": "prestidigitation", "name": "Prestidigitation et attention"}, "state": {"_editedTexts": {}, "_keywords": {"discovered": [], "edits": {}, "deleted": []}, "_extraSlides": [], "_customBlocks": [], "_deletedBlocks": [], "_layoutOrder": {}, "_layoutProps": {}, "_wixTheme": {"accent": "#1d4ed8", "bg": "#f8f9fa", "font": "sans"}, "_videoSizes": {}, "_spacing": {}, "_debateCustomNodes": [], "_editCommands": {}}}</script><div id="lesson-root"></div>
   
   <template id="tpl-prestidigitation">
 <header class="hero">
@@ -9158,33 +9161,75 @@ if (window.LM.lesson.base !== 'billets') {
 </script>
 <script>
 (function () {
-  // Passage manuel moins sensible sur les diapositives de QCM : glissement long et franc, ou défilement horizontal marqué.
-  const INTERACTIVE = 'input, textarea, select, button, label, a, [draggable="true"], .qz-opt, .qz-item, .qz-drag, .qz-chip, .qz-match, .qz-order, [contenteditable="true"]';
+  // Défilement latéral du diaporama : plus de glissement libre de la piste.
+  // On change de diapositive par un geste franc (la diapositive suit le doigt puis bascule),
+  // par les flèches, les points, le clavier, ou un défilement horizontal marqué du pavé tactile.
+  const INTERACTIVE = 'input, textarea, select, button, label, a, iframe, video, [draggable="true"], [contenteditable="true"], .qz-opt, .qz-item, .qz-drag, .qz-chip, .qz-match, .qz-order, .kw-popover-bubble';
   function setup() {
     const track = document.getElementById('lesson-track');
-    if (!track || track.dataset.swipeReady || typeof window.__lessonGoTo !== 'function') return;
-    track.dataset.swipeReady = '1';
+    if (!track || track.dataset.sliderReady || typeof window.__lessonGoTo !== 'function') return;
+    track.dataset.sliderReady = '1';
+    document.documentElement.classList.add('lesson-pager');
     const slides = () => Array.from(track.querySelectorAll('.lesson-slide'));
     const current = () => { const s = slides(); let best = 0, d = Infinity; s.forEach((x, i) => { const dd = Math.abs(x.offsetLeft - track.offsetLeft - track.scrollLeft); if (dd < d) { d = dd; best = i; } }); return best; };
-    const isQcm = (el) => !!(el && el.closest('.lesson-slide') && el.closest('.lesson-slide').querySelector('.qz'));
-    let sx = 0, sy = 0, st = 0, ok = false;
-    track.addEventListener('touchstart', (e) => {
-      const t = e.touches[0]; ok = isQcm(e.target) && !e.target.closest(INTERACTIVE) && e.touches.length === 1;
-      sx = t.clientX; sy = t.clientY; st = Date.now();
-    }, { passive: true });
-    track.addEventListener('touchend', (e) => {
-      if (!ok || document.body.classList.contains('edit-mode-active')) return; ok = false;
-      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-      const need = Math.max(110, track.clientWidth * 0.33);
-      if (Math.abs(dx) >= need && Math.abs(dx) > 2.2 * Math.abs(dy) && Date.now() - st < 1200) window.__lessonGoTo(current() + (dx < 0 ? 1 : -1));
-    }, { passive: true });
-    let acc = 0, lock = 0, reset = null;
+    const editing = () => document.body.classList.contains('edit-mode-active');
+    // Ramène le haut du diaporama à l'écran quand on change de diapositive depuis le bas d'une longue diapositive
+    const reveal = () => setTimeout(() => {
+      const top = track.getBoundingClientRect().top;
+      if (top < 0) window.scrollBy({ top: top - 80, behavior: 'smooth' });
+    }, 60);
+    const go = (i) => { const n = slides().length; const t = Math.max(0, Math.min(n - 1, i)); if (t === current()) return false; window.__lessonGoTo(t); reveal(); return true; };
+    document.addEventListener('click', (e) => { if (e.target.closest('.slide-next-btn, .slide-prev-btn, .lesson-dot, .chapter-pill-btn')) reveal(); }, true);
+
+    // Geste au doigt (et glisser à la souris) avec retour visuel
+    let st = null;
+    const slideAt = () => slides()[current()];
+    const reset = (el) => { if (!el) return; el.style.transition = 'transform .28s ease, opacity .28s ease'; el.style.transform = ''; el.style.opacity = ''; setTimeout(() => { el.style.transition = ''; }, 300); };
+    track.addEventListener('pointerdown', (e) => {
+      if (editing() || (e.pointerType === 'mouse' && e.button !== 0) || e.target.closest(INTERACTIVE) || e.target.closest('.hidden-kw')) { st = null; return; }
+      st = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId, el: slideAt(), dir: null, mouse: e.pointerType === 'mouse' };
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!st || e.pointerId !== st.id) return;
+      const dx = e.clientX - st.x, dy = e.clientY - st.y;
+      if (!st.dir) {
+        if (Math.hypot(dx, dy) < 10) return;
+        st.dir = Math.abs(dx) > 1.4 * Math.abs(dy) ? 'h' : 'v';
+        if (st.dir === 'v') { st = null; return; }
+        if (st.mouse && window.getSelection && String(window.getSelection())) { st = null; return; }
+        try { track.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      const n = slides().length, i = current();
+      const edge = (dx > 0 && i === 0) || (dx < 0 && i === n - 1);
+      const k = edge ? 0.15 : 0.45;
+      st.el.style.transition = 'none';
+      st.el.style.transform = `translateX(${dx * k}px) rotate(${dx * k * 0.004}deg)`;
+      st.el.style.opacity = String(1 - Math.min(0.35, Math.abs(dx) / track.clientWidth * 0.6));
+    });
+    const end = (e) => {
+      if (!st || e.pointerId !== st.id) return;
+      const s = st; st = null;
+      try { track.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (s.dir !== 'h') return;
+      const dx = e.clientX - s.x, dt = Date.now() - s.t, v = Math.abs(dx) / Math.max(dt, 1);
+      const need = Math.max(70, track.clientWidth * 0.22);
+      const moved = (Math.abs(dx) >= need || (v > 0.6 && Math.abs(dx) > 45)) && go(current() + (dx < 0 ? 1 : -1));
+      if (moved) { s.el.style.transition = ''; s.el.style.transform = ''; s.el.style.opacity = ''; }
+      else reset(s.el);
+      if (s.mouse) { const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; track.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => track.removeEventListener('click', stop, true), 50); }
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', (e) => { if (st && e.pointerId === st.id) { reset(st.el); st = null; } });
+
+    // Pavé tactile : un défilement horizontal net change de diapositive, une fois par geste
+    let acc = 0, lock = 0, idle = null;
     track.addEventListener('wheel', (e) => {
-      if (!isQcm(e.target) || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      if (editing() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
-      if (Date.now() < lock) return;
-      acc += e.deltaX; clearTimeout(reset); reset = setTimeout(() => { acc = 0; }, 260);
-      if (Math.abs(acc) > 260) { window.__lessonGoTo(current() + (acc > 0 ? 1 : -1)); acc = 0; lock = Date.now() + 900; }
+      clearTimeout(idle); idle = setTimeout(() => { acc = 0; lock = 0; }, 220);
+      if (lock) return;
+      acc += e.deltaX;
+      if (Math.abs(acc) > 120) { go(current() + (acc > 0 ? 1 : -1)); acc = 0; lock = 1; }
     }, { passive: false });
   }
   const run = () => { setup(); setTimeout(setup, 800); setTimeout(setup, 2000); };
