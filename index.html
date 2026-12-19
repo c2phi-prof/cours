@@ -208,7 +208,7 @@ body.sel #toast{bottom:150px}
 .cover.vid::before,.big.vid::before{content:"";position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;border-radius:12px;background:#ff0033 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 44%27%3E%3Cpath d=%27M26 13l17 9-17 9z%27 fill=%27%23fff%27/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.35);z-index:2;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:60;max-width:92vw;display:none}
 .note{background:var(--acc2);border-radius:14px;padding:12px 14px;font-size:14px}
-@media(max-width:760px){header{padding:6px 10px}.bar{gap:6px}#types{order:2;flex-basis:100%}.brk{order:3}#by,#sform{order:4}.tab{padding:8px 9px;font-size:15px;min-height:40px}.ftitle{font-size:21px;padding:2px 4px}#login{padding:8px 12px;font-size:14px}.zoom{grid-template-columns:1fr}.zoom .big{border-radius:24px 24px 0 0}.mode{display:none}.zoom h2{font-size:26px}}
+@media(max-width:760px){header{padding:6px 10px}.bar{gap:6px}.tab{padding:8px 9px;font-size:15px;min-height:40px}.ftitle{font-size:21px;padding:2px 4px}#login{padding:8px 12px;font-size:14px}.zoom{grid-template-columns:1fr}.zoom .big{border-radius:24px 24px 0 0}.mode{display:none}.zoom h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.shim::after{animation:none}.over{transition:none}}
 
 .tagbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:1600px;margin:0 auto;padding:8px 0 0}
@@ -247,32 +247,118 @@ body.sel #toast{bottom:150px}
 .tgpins{max-height:50vh;overflow:auto;margin:8px 0;display:flex;flex-direction:column}
 .tgpin{display:flex;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--line);cursor:pointer}
 .tgpin span{flex:1}.tgpin small{color:var(--mute);font-size:11px}
+
+/* --- en-tête sur deux lignes --- */
+header{padding:6px 14px}
+.bar.row1,.bar.row2{flex-wrap:nowrap;gap:8px}
+.bar.row2{margin-top:6px}
+.r1s,.r2s{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);padding-right:18px}
+.r1s::-webkit-scrollbar,.r2s::-webkit-scrollbar{display:none}
+.r1s .types{overflow:visible;flex:none}
+.tools{display:flex;gap:6px;align-items:center;margin-left:auto;padding-left:6px}
+.tools .plainico{width:38px;height:38px;font-size:16px}
+.row1 .tab{padding:7px 12px;min-height:38px;flex:none}
+.row1 .types button{min-height:34px;padding:6px 11px}
+#login{flex:none;min-height:34px;padding:6px 12px;font-size:13px;gap:5px;display:inline-flex;align-items:center;border-radius:18px}
+#login span[aria-hidden]{font-size:14px}
+.row2 .search{flex:0 1 280px;min-height:38px;min-width:120px}
+.row2 .search input{padding:7px 4px;font-size:15px}
+.row2 .bysel{min-height:38px;max-width:150px}
+.r2s .chips{display:flex;flex:none;padding:0;margin:0;max-width:none;overflow:visible}
+.r2s .chips[hidden],.r2s .tagbar[hidden]{display:none}
+.r2s .chips button{min-height:34px;padding:6px 12px;font-size:13px}
+.r2s .tagbar{display:flex;flex:none;flex-wrap:nowrap;padding:0;margin:0;max-width:none;gap:4px}
+.r2s .tcloud{flex:none;flex-wrap:nowrap;gap:2px 6px;padding:0 2px}
+.r2s .tcl{white-space:nowrap;padding:3px 8px;border-radius:14px;background:var(--chip)}
+.r2s .tcl[aria-pressed=true]{background:var(--chipon);color:var(--chiponink)}
+.r2s .tagbar .tl{white-space:nowrap}
+.r2s .tagbar .tb,.r2s .tagbar .tsel{min-height:32px;padding:4px 10px;white-space:nowrap}
+.r2s .chips .sep{align-self:stretch}
+/* --- bandeau du groupe affiché --- */
+#ghead{max-width:1600px;margin:18px auto 4px;text-align:center}
+#ghead h2{font:700 clamp(26px,5vw,40px)/1.1 Outfit,sans-serif;margin:0;display:inline-flex;align-items:center;gap:12px}
+#ghead h2 i{width:.55em;height:.55em;border-radius:50%;display:inline-block}
+#ghead p{margin:6px 0 0;color:var(--mute);font-size:14px}
+#ghead button{margin-top:10px}
+body.wall #ghead{background:light-dark(rgba(255,255,255,.8),rgba(22,22,26,.74));backdrop-filter:blur(14px);border-radius:20px;padding:14px;max-width:640px}
+/* --- vignettes de groupes façon tableaux Pinterest --- */
+#groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:26px 20px}
+.gtile{border:0;background:none;text-align:start;padding:0;cursor:pointer;color:var(--ink)}
+.gtile .collage{aspect-ratio:auto;height:172px;transition:filter .2s,transform .2s}
+.gtile:hover .collage{filter:brightness(.9)}
+.gtile:active .collage{transform:scale(.98)}
+.gtile .collage>div{position:relative;overflow:hidden}
+.gtile .collage .web{aspect-ratio:auto;height:100%}
+.gtile .collage img{width:100%;height:100%;object-fit:cover;display:block}
+.gtile .collage .gt{position:absolute;inset:auto 0 0 0;padding:6px 8px;font:600 11px/1.2 system-ui,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gtile h3{font:700 19px/1.2 Outfit,sans-serif;margin:9px 4px 2px;display:flex;align-items:center;gap:8px}
+.gtile h3 i{width:11px;height:11px;border-radius:50%;flex:none}
+.gtile p{margin:0 4px;font-size:13px;color:var(--mute)}
+body.wall .gtile{background:light-dark(rgba(255,255,255,.8),rgba(22,22,26,.74));backdrop-filter:blur(14px);border-radius:20px;padding:10px}
+/* --- vignettes de cours (agenda) --- */
+.cal{padding:16px 16px 18px;display:grid;gap:4px;min-height:150px;align-content:start}
+.cal .d{font:800 44px/1 Outfit,sans-serif}
+.cal .m{font:600 14px/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.cal .c{font:700 13px/1.3 system-ui,sans-serif;margin-top:8px;display:inline-block;background:rgba(255,255,255,.55);padding:3px 9px;border-radius:12px;width:fit-content}
+.cal .t{font:600 15px/1.35 Outfit,sans-serif;margin-top:6px}
+.zoom .desc{white-space:pre-line}
+@media(max-width:760px){
+  header{padding:5px 8px}
+  .bar.row1,.bar.row2{gap:5px}
+  .logo{gap:4px}.logo i{width:32px;height:32px;font-size:13px}
+  .ftitle{font-size:19px;padding:2px 3px}
+  .row1 .tab{padding:6px 9px;font-size:14px;min-height:34px}
+  .row1 .types button{font-size:13px;padding:5px 9px;min-height:32px}
+  #login{padding:0;width:34px;height:34px;justify-content:center;border-radius:50%}
+  #login .lt{display:none}
+  .row2 .bysel{max-width:96px;font-size:13px;padding:6px 8px;min-height:36px}
+  .row2 .search{flex:0 0 118px;min-width:0;min-height:36px;padding:0 10px;transition:flex-basis .2s}
+  .row2 .search:focus-within{flex-basis:62vw}
+  .row2 .search input{font-size:16px}
+  #groups{grid-template-columns:repeat(2,1fr);gap:18px 10px}
+  .gtile .collage{height:118px;border-radius:14px}
+  .gtile h3{font-size:15px;margin-top:6px}
+  .gtile p{font-size:12px}
+  .cal .d{font-size:36px}
+}
+.zoom .desc.intro{max-height:52vh;overflow:auto;overscroll-behavior:contain}
+.pin .desc{white-space:pre-line}
+.pin .cdesc{-webkit-line-clamp:4;font-size:13.5px;color:var(--mute);margin-top:0}
+body.wall .pin .cdesc{color:var(--wmute,var(--mute))}
+.logo{flex:none}
+body.wall .cover.calcv{background:var(--cbg)!important;color:#1f2937}
+.r2s .tagbar+.chips:not([hidden]){border-left:1px solid var(--line);padding-left:8px}
 </style>
 </head>
 <body>
 <header>
-  <div class="bar">
+  <div class="bar row1">
     <div class="logo" title="C2phi · Classe 2 Philosophie : la classe en ligne">
-      <i id="badge" role="button" tabindex="0" title="Clic : nouveau style · double clic : style précédent" aria-label="Changer le style de la pastille">c2φ</i><button class="ftitle" id="tFeed" aria-pressed="true" title="Fil : toutes les épingles">Fil</button></div>
-    <button class="tab" id="tBoards" aria-pressed="false">Collections</button>
-    <button class="tab" id="tColl" aria-pressed="false">Collages</button>
-    <div class="types" id="types" role="group" aria-label="Types de fichiers"></div>
-    <span class="push" aria-hidden="true"></span><span class="mode" id="mode" hidden>Mode édition</span>
-    <button class="plainico" id="selBtn" hidden aria-label="Sélection multiple" title="Sélectionner plusieurs vignettes" aria-pressed="false">☑</button>
-    <button class="plainico" id="rescanBtn" hidden aria-label="Rescanner le répertoire actif" title="Rescanner le répertoire actif">🔄</button>
-    <button class="plainico" id="jsonBtn" hidden aria-label="Sauvegarde et synchronisation JSON" title="Sauvegarde JSON / site c2phi.fr">💾</button>
-    <button class="plainico" id="addBtn" hidden aria-label="Ajouter un lien" title="Ajouter une vignette-lien (site, vidéo YouTube…)">＋</button>
-    <button class="plainico" id="wallBtn" hidden aria-label="Changer le fond d'écran" title="Fond d'écran">🖼</button>
-    <button class="btn dark" id="login">Connexion</button>
-    <span class="brk" aria-hidden="true"></span>
+      <i id="badge" role="button" tabindex="0" title="Clic : nouveau style · double clic : style précédent" aria-label="Changer le style de la pastille">c2φ</i><button class="ftitle" id="tFeed" aria-pressed="true" title="Fil : toutes les épingles">Fil</button>
+    </div>
+    <div class="r1s">
+      <button class="tab" id="tGroups" aria-pressed="false" title="Groupes de vignettes par notion">Groupes</button>
+      <button class="tab" id="tBoards" aria-pressed="false">Collections</button>
+      <button class="tab" id="tColl" aria-pressed="false">Collages</button>
+      <div class="types" id="types" role="group" aria-label="Types de fichiers"></div>
+      <span class="tools"><span class="mode" id="mode" hidden>Mode édition</span>
+      <button class="plainico" id="selBtn" hidden aria-label="Sélection multiple" title="Sélectionner plusieurs vignettes" aria-pressed="false">☑</button>
+      <button class="plainico" id="rescanBtn" hidden aria-label="Rescanner le répertoire actif" title="Rescanner le répertoire actif">🔄</button>
+      <button class="plainico" id="jsonBtn" hidden aria-label="Sauvegarde et synchronisation JSON" title="Sauvegarde JSON / site c2phi.fr">💾</button>
+      <button class="plainico" id="addBtn" hidden aria-label="Ajouter un lien" title="Ajouter une vignette-lien (site, vidéo YouTube…)">＋</button>
+      <button class="plainico" id="wallBtn" hidden aria-label="Changer le fond d'écran" title="Fond d'écran">🖼</button></span>
+    </div>
+    <button class="btn dark" id="login" title="Connexion (mode édition)"><span aria-hidden="true">👤</span><span class="lt">Connexion</span></button>
+  </div>
+  <div class="bar row2">
     <select id="by" class="bysel" aria-label="Trier par" title="Trier par"></select>
     <form class="search" id="sform" role="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"></form>
+    <div class="r2s"><div class="tagbar" id="tagbar" hidden></div><div class="chips" id="chips"></div></div>
   </div>
-  <div class="chips" id="chips"></div>
-  <div class="tagbar" id="tagbar" hidden></div>
 </header>
 <main>
   <div id="status"><h2>C2phi</h2><p>Chargement des vignettes publiques…</p></div>
+  <div id="ghead" hidden></div>
   <div id="feed"></div>
   <div id="sentinel"></div>
   <section id="bview" hidden></section>
@@ -286,13 +372,13 @@ body.sel #toast{bottom:150px}
 <script>
 {
 const SRV = "Google Drive";
-const M = {doc:"application/vnd.google-apps.document",sheet:"application/vnd.google-apps.spreadsheet",slide:"application/vnd.google-apps.presentation",html:"text/html",form:"application/vnd.google-apps.form",video:"video/youtube",link:"text/x-link"};
-const TLAB = {doc:"Docs",sheet:"Tableurs",slide:"Diaporama",html:"Apps",form:"Questionnaires",video:"Vidéos",link:"Liens"};
-const TCOL = {doc:"#dbe7fd",sheet:"#d7f0dd",slide:"#fdeccc",html:"#ece0fb",form:"#e6dcf7",video:"#fde2e0",link:"#dff3f1"};
+const M = {doc:"application/vnd.google-apps.document",sheet:"application/vnd.google-apps.spreadsheet",slide:"application/vnd.google-apps.presentation",html:"text/html",form:"application/vnd.google-apps.form",video:"video/youtube",link:"text/x-link",cours:"text/x-cours"};
+const TLAB = {doc:"Docs",sheet:"Tableurs",slide:"Diaporama",html:"Apps",form:"Questionnaires",video:"Vidéos",link:"Liens",cours:"Cours"};
+const TCOL = {doc:"#dbe7fd",sheet:"#d7f0dd",slide:"#fdeccc",html:"#ece0fb",form:"#e6dcf7",video:"#fde2e0",link:"#dff3f1",cours:"#fff1c9"};
 const VLAB = {public:"🌐 Public",private:"🔒 Privé",archived:"🗄 Archivé"};
 const SOURCES = [["pinned","Mes épingles"],["github","GitHub"],["all","Tout Drive"],["mine","Mon Drive"],["shared","Partagés avec moi"],["f:1E0ynU5yTGcSG8KLSWFYth0US-uNp7D8d","C2phi > Docs"],["f:1mby8KTdvfea0g8bZYYnL74yQbLlQG9MI","QCM"],["f:1ky9XPmYAvkPB_EHrp5Eo_hq0Xqk9cKs4","_PLAY 🎮"],["starred","Suivis ★"]];
 const VISF = [["any","Toutes visibilités"],["public","Publiques"],["private","Privées"],["archived","Archivées"]];
-const TYPES = [["all","Tout"],["doc","Docs"],["sheet","Tableurs"],["slide","Diaporama"],["form","Questionnaires"],["html","Apps"],["video","Vidéos"],["link","Liens"]];
+const TYPES = [["all","Tout"],["doc","Docs"],["sheet","Tableurs"],["slide","Diaporama"],["form","Questionnaires"],["html","Apps"],["video","Vidéos"],["link","Liens"],["cours","Cours"]];
 const WALLS = ["", "#f4efe6", "#e8f0ff", "#1d2b3a", "#2a1a2e", "linear-gradient(135deg,#ffecd2,#fcb69f)", "linear-gradient(135deg,#a1c4fd,#c2e9fb)", "linear-gradient(135deg,#d4fc79,#96e6a1)", "linear-gradient(135deg,#232526,#414345)", "linear-gradient(135deg,#c2185b,#512da8)"];
 const PUB = "pub/root/", PRIV = "priv/root/";
 const BY = [["modified", "Dernière modification"], ["created", "Date de création"], ["name", "Nom"]];
@@ -308,7 +394,7 @@ function ghFix(o) { for (const [id, p] of Object.entries(o)) { const m = p?.meta
 // Dossier Drive « QCM » (C2phi > Docs > QCM) : ses pages HTML comptent comme Questionnaires
 const QCM_DIRS = new Set(["1mby8KTdvfea0g8bZYYnL74yQbLlQG9MI"]);
 const typeOf = m => m && m.mimeType === M.html && QCM_DIRS.has(m.parentId) ? "form" : kind(m?.mimeType);
-const badgeOf = id => isGh(id) ? "GitHub" : meta(id).source === "youtube" ? "Vidéo" : meta(id).source === "link" ? "Lien" : TLAB[typeOf(meta(id))];
+const badgeOf = id => isGh(id) ? "GitHub" : meta(id).source === "youtube" ? "Vidéo" : meta(id).source === "link" ? "Lien" : meta(id).source === "agenda" ? (meta(id).classe || "Cours") : TLAB[typeOf(meta(id))];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => typeof u === "string" && u.startsWith("https://") ? u : "#";
@@ -409,7 +495,7 @@ async function setBoardVis(bid, v) { B[bid].vis = v; await saveBoard(bid); for (
 async function setVis(id, v) { const p = pinOf(id); p.vis = v; await sync(id); rerender(id); if ($("#dlg").open) openZoom(id, true); toast(VLAB[v] + " : « " + (p.meta.title || "") + " »."); if (S.src === "pinned") renderSoon(); }
 
 function buildQuery() {
-  const ts = S.type === "all" ? Object.values(M).filter(m => m !== M.video && m !== M.link) : [M[S.type]];
+  const ts = S.type === "all" ? Object.values(M).filter(m => m !== M.video && m !== M.link && m !== M.cours) : [M[S.type]];
   const qd = [...QCM_DIRS].map(d => "parentId = '" + d + "'");
   let tq = ts.map(m => "mimeType = '" + m + "'").join(" or ");
   if (S.type === "form") tq += " or (mimeType = '" + M.html + "' and (" + qd.join(" or ") + "))";
@@ -481,7 +567,7 @@ const ro = new ResizeObserver(() => layout()); ro.observe($("#feed"));
 function descText(id) { const f = meta(id); return P[id]?.desc || (!E && PP[id]?.desc) || f.description || ""; }
 function descHTML(id) {
   const f = meta(id); const p = P[id];
-  if (E && p?.desc && p.desc !== f.description) return esc(p.desc) + '<span class="pend">Modifié dans l\'app, pas encore dans Drive</span>';
+  if (E && p?.desc && p.desc !== f.description && !["agenda", "youtube", "link"].includes(f.source)) return esc(p.desc) + '<span class="pend">Modifié dans l\'app, pas encore dans Drive</span>';
   const d = descText(id); if (d) return esc(d);
   const sn = noTab(f.snip || f.snippet);
   if (sn) return (E ? '<span class="lab">Extrait du document · cliquer pour écrire une description</span>' : "") + esc(sn);
@@ -508,9 +594,10 @@ function coverHTML(id, big) {
   const hasPage = covers.get(id)?.page || pages.get(id) || cv?.page;
   if (hasPage) return big ? {style: "background:#fff", html: '<iframe class="webz" sandbox="allow-scripts allow-popups" data-web title="Aperçu de la page"></iframe>'} : {style: "background:#fff", html: '<div class="web' + (isGh(id) ? ' wide' : '') + '"><iframe sandbox="allow-scripts" data-web tabindex="-1" aria-hidden="true" title=""></iframe></div>'};
   if (cv?.img) return {style: "background:" + esc(bg), cls: k === "video" ? " vid" : "", html: '<img alt="" src="' + esc(cv.img) + '">'};
+  if (k === "cours") return calCover(id, cv);
   const shim = E && !cv && !big ? " shim" : "";
   const snip = (descText(id) || noTab(f.snip || f.snippet)).slice(0, big ? 600 : 140);
-  if (E && !cv && !big && k !== "video" && k !== "link") return {style: "background:" + esc(bg) + ";color:" + ink + ";--h:" + (150 + hash(id) % 140) + "px", cls: shim, html: '<div class="txt">' + esc(f.title) + "</div>"};
+  if (E && !cv && !big && k !== "video" && k !== "link" && k !== "cours") return {style: "background:" + esc(bg) + ";color:" + ink + ";--h:" + (150 + hash(id) % 140) + "px", cls: shim, html: '<div class="txt">' + esc(f.title) + "</div>"};
   return {style: "background:" + esc(bg), html: '<img class="defimg" alt="" src="' + defaultCover(isGh(id) ? "html" : k, id) + '">'};
 }
 function cardHTML(id) {
@@ -521,7 +608,7 @@ function cardHTML(id) {
   const bot = (E ? '<button class="ico" data-act="archive" aria-label="Archiver" title="Archiver">🗄</button>' : "") + '<button class="ico" data-act="copy" aria-label="Copier le lien" title="Copier le lien">⧉</button><a class="ico" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener" aria-label="Ouvrir dans un nouvel onglet" title="Ouvrir dans un nouvel onglet">↗</a>';
   const bnames = (E ? p?.boards || [] : PP[id]?.boards || []).map(b => boardsMap()[b]?.name).filter(Boolean);
   return '<div class="cover' + (cv.cls || "") + '" style="' + cv.style + '" data-act="zoom">' + cv.html + '<div class="over"><div class="top">' + top + '</div><div class="bot">' + bot + "</div></div></div>" +
-    '<h3 data-act="zoom" style="cursor:pointer">' + esc(f.title) + "</h3>" + tagChips(id) +
+    '<h3 data-act="zoom" style="cursor:pointer">' + esc(f.title) + "</h3>" + ((P[id]?.desc || (!E && PP[id]?.desc)) ? '<p class="desc cdesc" data-act="zoom" style="cursor:pointer">' + esc(String(P[id]?.desc || PP[id]?.desc).slice(0, 600)) + "</p>" : "") + tagChips(id) +
     (E && (p || bnames.length) ? '<div class="tags"><span class="vis ' + v + '">' + VLAB[v] + "</span>" + bnames.map(n => '<span class="badge" style="background:var(--chip);color:var(--ink)">' + esc(n) + "</span>").join("") + "</div>" : "") +
     '<div class="meta"><span class="av" style="background:hsl(' + hash(f.ownerName || own || f.ownerInitial || "") % 360 + ' 55% 45%)">' + esc(((f.ownerName || own || f.ownerInitial || "?")[0]).toUpperCase()) + "</span>" + esc(f.ownerName ? f.ownerName.split(" ")[0] : own.split("@")[0]) + (own || f.ownerName ? " · " : "") + esc(S.by === "created" ? "créé le " + fmtDate(f.createdTime || f.modifiedTime) : fmtDate(f.modifiedTime)) + "</div>";
 }
@@ -824,6 +911,7 @@ function pinsIn(bid) { const src = E ? P : PP; return Object.keys(src).filter(id
 function renderBoards() {
   if (SELON) setTimeout(selBar);
   if (S.view === "collages") return renderCollages();
+  if (S.view === "groups") return renderTagGroups();
   const v = $("#bview"); if (S.view === "feed") return; const BM = boardsMap();
   if (S.board) {
     const ids = pinsIn(S.board); const b = BM[S.board] || {name: "Collection"}; const bv = b.vis || "private";
@@ -1026,22 +1114,23 @@ function sortTags(st, how = S.tsort) {
   if (how === "recent") return names.sort((a, b) => (st[b].last - st[a].last) || az(a, b));
   return names.sort((a, b) => (st[b].n - st[a].n) || az(a, b));
 }
-const TSORTS = [["count", "Nombre"], ["az", "A → Z"], ["recent", "Récent"]];
+const TSORTS = [["count", "↕ Nombre"], ["az", "↕ A → Z"], ["recent", "↕ Récent"]];
 function tagBar() {
   const bar = $("#tagbar"); if (!bar) return;
   const st = tagStats(); const names = sortTags(st);
   S.tags = S.tags.filter(t => st[t]);
-  const show = S.view === "feed" && isLocal() && (names.length || E);
+  const show = (S.view === "feed" || S.view === "groups") && (isLocal() || S.view === "groups") && (names.length || E);
   bar.hidden = !show; if (!show) return;
   const ns = names.map(t => st[t].n); const mn = Math.min(...ns, 0), mx = Math.max(...ns, 1);
-  const size = n => (12.5 + 7 * (mx > mn ? (n - mn) / (mx - mn) : 0)).toFixed(1);
-  bar.innerHTML = '<span class="tl">🏷 Tags</span>' +
-    '<select class="tsel" id="tsort" aria-label="Trier les tags">' + TSORTS.map(([v, l]) => '<option value="' + v + '"' + (S.tsort === v ? " selected" : "") + ">↕ " + l + "</option>").join("") + "</select>" +
-    '<button class="tb" id="tgroup" aria-pressed="' + S.group + '" title="Afficher les vignettes regroupées par tag">▤ Grouper</button>' +
+  const size = n => (12 + 4.5 * (mx > mn ? (n - mn) / (mx - mn) : 0)).toFixed(1);
+  bar.innerHTML = '<span class="tl" title="Notions du programme">🏷</span>' +
+    
     (S.tags.length > 1 ? '<button class="tb" id="tmode" title="Combinaison des tags choisis">' + (S.tmode === "and" ? "Tous (ET)" : "Au moins un (OU)") + "</button>" : "") +
     '<span class="tcloud">' + (names.length ? names.map(t => '<button class="tcl" data-tagf="' + esc(t) + '" aria-pressed="' + S.tags.includes(t) + '" style="font-size:' + size(st[t].n) + 'px"><i style="background:' + esc(tagColor(t)) + '"></i>' + esc(t) + "<sup>" + st[t].n + "</sup></button>").join("") : '<span class="tl" style="font-weight:500">Aucun tag pour l\'instant</span>') + "</span>" +
     (S.tags.length ? '<button class="tb" id="tclear">✕ Effacer</button>' : "") +
-    (E ? '<button class="tb pri" id="tmanage">⚙ Gérer les groupes</button>' : "");
+    '<select class="tsel" id="tsort" aria-label="Trier les tags">' + TSORTS.map(([v, l]) => '<option value="' + v + '"' + (S.tsort === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select>" +
+    (E ? '<button class="tb pri" id="tmanage" title="Gérer les groupes">⚙</button>' : "");
+  ghead();
 }
 document.addEventListener("click", e => {
   const f = e.target.closest("[data-tagf]"); if (f) {
@@ -1057,7 +1146,7 @@ document.addEventListener("click", e => {
   if (b.id === "tclear") { S.tags = []; renderLocal(); }
   if (b.id === "tmanage") tagManager();
 }, true);
-document.addEventListener("change", e => { if (e.target.id === "tsort") { S.tsort = e.target.value; tagBar(); if (S.group) renderLocal(); } });
+document.addEventListener("change", e => { if (e.target.id === "tsort") { S.tsort = e.target.value; tagBar(); if (S.view === "groups") renderTagGroups(); } });
 function tagFilter(id) {
   if (!S.tags.length) return true; const tg = tagsOf(id);
   return S.tmode === "and" ? S.tags.every(t => tg.includes(t)) : S.tags.some(t => tg.includes(t));
@@ -1153,6 +1242,69 @@ function tagManager(focusTag) {
 }
 function toHex(c) { const d = document.createElement("div"); d.style.color = c; document.body.appendChild(d); const m = getComputedStyle(d).color.match(/\d+/g) || [0, 0, 0]; d.remove(); return "#" + m.slice(0, 3).map(x => (+x).toString(16).padStart(2, "0")).join(""); }
 
+// ===== En-tête : bouton de connexion compact =====
+function loginLabel(on) {
+  const b = $("#login"); if (!b) return;
+  b.innerHTML = on ? '<span aria-hidden="true">✓</span><span class="lt">Quitter l\'édition</span>' : '<span aria-hidden="true">👤</span><span class="lt">Connexion</span>';
+  b.title = on ? "Quitter le mode édition" : "Connexion (mode édition)"; b.setAttribute("aria-label", on ? "Quitter le mode édition" : "Connexion");
+}
+// ===== Vignettes de cours (agenda / cahier de texte) =====
+const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+function calCover(id, cv) {
+  const f = meta(id); const d = new Date(f.start || f.modifiedTime || Date.now());
+  const bg = cv?.color || f.color || TCOL.cours; const ink = inkOn(bg);
+  const hh = d.toLocaleTimeString("fr-FR", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris"}).replace(":", "h");
+  return {style: "background:" + esc(bg) + ";--cbg:" + esc(bg) + ";color:" + ink, cls: " calcv", html: '<div class="cal"><span class="m">' + JOURS[d.getDay()] + " " + MOIS[d.getMonth()] + " " + d.getFullYear() + '</span><span class="d">' + d.getDate() + '</span><span class="c">' + esc(f.classe || "Cours") + " · " + hh + "</span>" + (f.chapitre ? '<span class="t">' + esc(f.chapitre) + "</span>" : "") + "</div>"};
+}
+// ===== Groupes par notion, présentés comme des tableaux Pinterest =====
+function gcell(id, first) {
+  const cv = cover(id); const f = meta(id); const k = kind(f.mimeType);
+  if (cv?.img) return '<div><img alt="" loading="lazy" src="' + esc(cv.img) + '"></div>';
+  if (first && (covers.get(id)?.page || pages.get(id) || cv?.page)) return '<div style="background:#fff"><div class="web' + (isGh(id) ? " wide" : "") + '"><iframe sandbox="allow-scripts" data-web tabindex="-1" aria-hidden="true" title=""></iframe></div></div>';
+  if (k === "cours") { const c = calCover(id, cv); return '<div style="' + c.style + '">' + c.html.replace('class="cal"', 'class="cal" style="transform:scale(.62);transform-origin:0 0;width:161%"') + "</div>"; }
+  const bg = cv?.color || TCOL[k];
+  return '<div style="background:' + esc(bg) + '"><img alt="" src="' + defaultCover(isGh(id) ? "html" : k, id) + '"><span class="gt">' + esc(f.title || "") + "</span></div>";
+}
+function renderTagGroups() {
+  const v = $("#bview"); const src = tagSrc();
+  const st = tagStats(src); const names = sortTags(st).filter(t => st[t].n);
+  const q = (S.q || "").toLowerCase();
+  const list = names.filter(t => !q || t.toLowerCase().includes(q));
+  v.innerHTML = '<div class="bhead"><h2>Groupes</h2><span class="cnt" style="color:var(--mute)">' + list.length + " notion" + (list.length > 1 ? "s" : "") + " du programme</span>" + (E ? '<span class="grow"></span><button class="btn" id="gman">⚙ Gérer les groupes</button>' : "") + '</div><div id="groups"></div>' +
+    (list.length ? "" : '<p style="color:var(--mute)">Aucun groupe pour l\'instant.' + (E ? " Ajoute des tags aux vignettes pour créer des groupes." : "") + "</p>");
+  const g = $("#groups");
+  for (const t of list) {
+    const ids = Object.keys(src).filter(id => (src[id].tags || []).includes(t)).sort(byOrder(src));
+    const lead = ids.find(id => cover(id)?.img || covers.get(id)?.page || pages.get(id) || cover(id)?.page) || ids[0];
+    const picks = [lead, ...ids.filter(x => x !== lead)].slice(0, 3);
+    const kinds = {}; ids.forEach(id => { const k = isGh(id) ? "html" : typeOf(meta(id)); kinds[k] = (kinds[k] || 0) + 1; });
+    const sum = Object.entries(kinds).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => n + " " + (TLAB[k] || k).toLowerCase()).join(" · ");
+    const el = document.createElement("button"); el.className = "gtile"; el.dataset.tag = t;
+    el.innerHTML = '<div class="collage">' + picks.map((id, i) => gcell(id, i === 0)).join("") + (picks.length < 3 ? '<div></div>'.repeat(3 - picks.length) : "") + "</div>" +
+      '<h3><i style="background:' + esc(tagColor(t)) + '"></i>' + esc(t) + "</h3><p>" + ids.length + " vignette" + (ids.length > 1 ? "s" : "") + (sum ? " · " + esc(sum) : "") + "</p>";
+    el.onclick = () => { S.tags = [t]; showFeed(); renderLocal(); scrollTo(0, 0); };
+    g.appendChild(el); if (picks[0]) hydrate(el, picks[0]);
+  }
+  if ($("#gman")) $("#gman").onclick = () => tagManager();
+  tagBar();
+}
+function ghead() {
+  const h = $("#ghead"); if (!h) return;
+  const one = S.view === "feed" && isLocal() && S.tags.length === 1 && !S.group;
+  h.hidden = !one; if (!one) return;
+  const t = S.tags[0]; const n = Object.keys(tagSrc()).filter(id => tagFilter(id)).length;
+  h.innerHTML = '<h2><i style="background:' + esc(tagColor(t)) + '"></i>' + esc(t) + "</h2><p>" + n + " vignette" + (n > 1 ? "s" : "") + " · tous types confondus</p>" +
+    '<button class="btn" id="gback">← Tous les groupes</button>';
+  $("#gback").onclick = () => { S.tags = []; $("#tGroups").click(); };
+}
+$("#tGroups").onclick = () => {
+  S.view = "groups"; S.board = null; $("#ghead").hidden = true;
+  ["tFeed", "tBoards", "tColl"].forEach(i => $("#" + i).setAttribute("aria-pressed", "false")); $("#tGroups").setAttribute("aria-pressed", "true");
+  $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false;
+  renderTagGroups(); scrollTo(0, 0);
+};
+
 // Fiche « dos de l'étiquette » : titre, introduction, informations utiles, un bouton pour ouvrir
 const PHILOS = ["Platon","Socrate","Aristote","Épicure","Lucrèce","Sénèque","Épictète","Marc Aurèle","Cicéron","Augustin","Thomas d'Aquin","Montaigne","Machiavel","Descartes","Pascal","Spinoza","Hobbes","Locke","Leibniz","Hume","Rousseau","Voltaire","Diderot","Montesquieu","Kant","Hegel","Fichte","Schopenhauer","Kierkegaard","Feuerbach","Marx","Engels","Nietzsche","Freud","Bergson","Husserl","Heidegger","Sartre","Beauvoir","Camus","Merleau-Ponty","Levinas","Arendt","Simone Weil","Alain","Bachelard","Canguilhem","Foucault","Deleuze","Derrida","Ricœur","Lévi-Strauss","Durkheim","Weber","Tocqueville","Comte","Mill","Bentham","Adam Smith","Rawls","Popper","Wittgenstein","Russell","Jonas","Habermas","Bourdieu","Darwin","Pic de la Mirandole","Érasme","Hannah Arendt","La Boétie","Lacan","Mauss","Rancière"];
 const normT = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "");
@@ -1177,7 +1329,7 @@ function htmlInfo(html, title) {
 function openZoom(id, keep) {
   const f = meta(id); const d = $("#dlg"); const p = P[id]; const cv = coverHTML(id, true); const k = kind(f.mimeType);
   const saved = p?.boards?.length; const v = visOf(id); const own = descText(id);
-  const pend = E && p?.desc && p.desc !== f.description;
+  const pend = E && p?.desc && p.desc !== f.description && !["agenda", "youtube", "link"].includes(f.source);
   const snip = isGh(id) ? "" : stripTitle(noTab(dropTab(f.snip || f.snippet || "")).replace(/\s+/g, " ").trim(), f.title);
   const intro = own || snip;
   const bnames = (E ? p?.boards || [] : PP[id]?.boards || []).map(b => boardsMap()[b]?.name).filter(Boolean);
@@ -1188,7 +1340,7 @@ function openZoom(id, keep) {
     '<div class="acts"><span class="badge tk">' + badgeOf(id) + "</span>" + (E ? '<button class="vis ' + v + '" data-act="vis">' + VLAB[v] + "</button>" : "") + '<span class="grow"></span>' +
     (E ? '<button class="save' + (saved ? " on" : "") + '" data-act="save">' + (saved ? "Enregistré" : "Enregistrer") + "</button>" : "") + (E && (f.source === "link" || f.source === "youtube") ? '<button class="plainico" id="zedit" aria-label="Modifier la vignette-lien" title="Modifier">✎</button>' : "") + '<button class="plainico" id="zx" aria-label="Fermer">✕</button></div>' +
     "<h2>" + esc(f.title) + "</h2>" +
-    (intro || E ? '<p class="desc intro' + (own ? "" : " empty") + '"' + (E ? ' data-act="edit" title="Cliquer pour écrire ou modifier la description"' : "") + ">" + (intro ? esc(intro.length > 600 ? intro.slice(0, 600).replace(/\s+\S*$/, "") + "…" : intro) : '<span class="lab">Pas encore de description · cliquer pour en écrire une</span>') + (pend ? '<span class="pend">Modifié dans l\'app, pas encore dans Drive</span>' : "") + "</p>" : "") +
+    (intro || E ? '<p class="desc intro' + (own ? "" : " empty") + '"' + (E ? ' data-act="edit" title="Cliquer pour écrire ou modifier la description"' : "") + ">" + (intro ? esc(intro) : '<span class="lab">Pas encore de description · cliquer pour en écrire une</span>') + (pend ? '<span class="pend">Modifié dans l\'app, pas encore dans Drive</span>' : "") + "</p>" : "") +
     '<dl class="infos" id="zinf">' + row("Auteur", who ? '<span class="av" style="background:hsl(' + hash(who) % 360 + ' 55% 45%)">' + esc(who[0].toUpperCase()) + "</span>" + esc(who.length > 1 ? who : "") : "") +
       row("Créé", f.createdTime ? esc(fmtDate(f.createdTime)) : "") + row("Modifié", esc(fmtDate(f.modifiedTime))) +
       row("Collections", bnames.map(esc).join(", ")) +
@@ -1244,7 +1396,7 @@ $("#types").addEventListener("click", e => { const b = e.target.closest("[data-t
 $("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.src) S.src = b.dataset.src; if (b.dataset.type) S.type = b.dataset.type; if (b.dataset.vis) S.vis = b.dataset.vis; chips(); showFeed(); reset(); });
 $("#sform").onsubmit = e => { e.preventDefault(); S.q = $("#q").value.trim(); showFeed(); reset(); };
 $("#q").addEventListener("search", () => { if (!$("#q").value && S.q) { S.q = ""; reset(); } });
-function showFeed() { $("#tColl").setAttribute("aria-pressed", "false"); S.view = "feed"; $("#tFeed").setAttribute("aria-pressed", "true"); $("#tBoards").setAttribute("aria-pressed", "false"); $("#bview").hidden = true; $("#feed").hidden = false; $("#sentinel").hidden = false; chips(); if (SELON) selBar(); }
+function showFeed() { $("#tColl").setAttribute("aria-pressed", "false"); $("#tGroups").setAttribute("aria-pressed", "false"); S.view = "feed"; $("#tFeed").setAttribute("aria-pressed", "true"); $("#tBoards").setAttribute("aria-pressed", "false"); $("#bview").hidden = true; $("#feed").hidden = false; $("#sentinel").hidden = false; chips(); if (SELON) selBar(); }
 // Titre « Fil » : un clic ouvre le fil et tire un nouveau nom au hasard ; deux clics rapides reviennent au nom précédent
 const FTITLE = (() => {
   const NAMES = ["Fil", "Flux", "Docs", "Le Mur", "Agora", "Stoa", "Kiosque", "Carnets", "Atelier", "Rayons", "Pensées", "Logos", "Portique", "Sophia", "Archives", "Galerie", "Cahiers", "Mosaïque", "Ariane", "Le Banquet", "Caverne", "Lumières", "Éclats", "Fragments", "Thèses", "Aporie", "Maïeutique", "Dialogues", "Tableau", "Classe", "Le Lycée", "Scolies", "Florilège", "Herbier", "Constellation", "Marginalia", "Palimpseste", "Bréviaire", "Sentiers", "Étincelles"];
@@ -1257,7 +1409,7 @@ const FTITLE = (() => {
   return {tap() { if (tm) { clearTimeout(tm); tm = 0; back(); return; } tm = setTimeout(() => { tm = 0; next(); }, 280); }};
 })();
 $("#tFeed").onclick = () => { if (S.view !== "feed") { showFeed(); reset(); scrollTo(0, 0); } FTITLE.tap(); };
-$("#tBoards").onclick = () => { $("#tagbar").hidden = true; $("#tColl").setAttribute("aria-pressed", "false"); S.view = "boards"; S.board = null; $("#tFeed").setAttribute("aria-pressed", "false"); $("#tBoards").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderBoards(); scrollTo(0, 0); };
+$("#tBoards").onclick = () => { $("#tagbar").hidden = true; $("#ghead").hidden = true; $("#tGroups").setAttribute("aria-pressed", "false"); $("#tColl").setAttribute("aria-pressed", "false"); S.view = "boards"; S.board = null; $("#tFeed").setAttribute("aria-pressed", "false"); $("#tBoards").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderBoards(); scrollTo(0, 0); };
 function reset() {
   if (isLocal()) { renderLocal(); return; }
   S.gen++; S.token = null; S.done = false; S.loading = false; loadMore.retried = 0; order = []; cols = []; $("#feed").innerHTML = ""; layout(true); loadMore();
@@ -1440,7 +1592,7 @@ const BADGE = (() => {
   return {tap() { if (tm) { clearTimeout(tm); tm = 0; back(); return; } tm = setTimeout(() => { tm = 0; next(); }, 280); }, next, back};
 })();
 $("#badge").onclick = () => BADGE.tap(); $("#badge").ondblclick = e => e.preventDefault(); $("#badge").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); BADGE.next(); } else if (e.key === "Backspace") { e.preventDefault(); BADGE.back(); } };
-$("#tColl").onclick = () => { $("#tagbar").hidden = true; S.view = "collages"; S.board = null; ["tFeed", "tBoards"].forEach(i => $("#" + i).setAttribute("aria-pressed", "false")); $("#tColl").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderCollages(); scrollTo(0, 0); };
+$("#tColl").onclick = () => { $("#tagbar").hidden = true; $("#ghead").hidden = true; S.view = "collages"; S.board = null; ["tFeed", "tBoards", "tGroups"].forEach(i => $("#" + i).setAttribute("aria-pressed", "false")); $("#tColl").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderCollages(); scrollTo(0, 0); };
 
 function info(title, text) { const d = $("#cdlg"); d.innerHTML = '<div class="dl"><h2>' + esc(title) + '</h2><p style="margin:0">' + esc(text) + '</p><div class="row"><button class="btn dark" id="ok">OK</button></div></div>'; d.showModal(); $("#ok").onclick = () => d.close(); }
 $("#login").onclick = async () => {
@@ -1449,7 +1601,7 @@ $("#login").onclick = async () => {
   if (!db || !user) { info("Connexion impossible ici", "Ouvre C2phi dans claude.ai, connectée à ton compte."); return; }
   const can = await user.canEdit().catch(() => null);
   if (can === false) { info("Mode édition réservé", "Seule la propriétaire de C2phi peut passer en mode édition."); return; }
-  const b = $("#login"); b.disabled = true; b.textContent = "Connexion à Google…";
+  const b = $("#login"); b.disabled = true; b.querySelector(".lt").textContent = "Connexion…";
   try {
     mcp = await claude.use("mcp");
     if (!mcp) throw {code: "capability_disabled"};
@@ -1457,11 +1609,11 @@ $("#login").onclick = async () => {
     uid = await user.id().catch(() => null);
     subscribePrivate(); await migrateOld(); setMode(true); refreshViewed();
   } catch (e) { info("Connexion Google impossible", e?.code === "capability_disabled" ? "Google Drive n'est pas disponible dans cette vue. Ouvre l'app dans claude.ai." : errMsg(e)); }
-  finally { b.disabled = false; if (!E) b.textContent = "Connexion"; }
+  finally { b.disabled = false; if (!E) loginLabel(false); }
 };
 function setMode(on) {
   E = on; document.body.classList.toggle("editing", on);
-  $("#mode").hidden = !on; $("#wallBtn").hidden = !on; $("#jsonBtn").hidden = !on; $("#rescanBtn").hidden = !on; $("#selBtn").hidden = !on; $("#addBtn").hidden = !on; if (!on) selMode(false); $("#login").textContent = on ? "Quitter l'édition" : "Connexion";
+  $("#mode").hidden = !on; $("#wallBtn").hidden = !on; $("#jsonBtn").hidden = !on; $("#rescanBtn").hidden = !on; $("#selBtn").hidden = !on; $("#addBtn").hidden = !on; if (!on) selMode(false); loginLabel(on);
   $("#q").placeholder = on ? "Rechercher dans tes docs" : "Rechercher";
   S.src = "pinned"; S.vis = "any"; S.board = null; chips();
   if (S.view === "feed") reset(); else renderBoards();
