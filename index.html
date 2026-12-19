@@ -210,6 +210,43 @@ body.sel #toast{bottom:150px}
 .note{background:var(--acc2);border-radius:14px;padding:12px 14px;font-size:14px}
 @media(max-width:760px){header{padding:6px 10px}.bar{gap:6px}#types{order:2;flex-basis:100%}.brk{order:3}#by,#sform{order:4}.tab{padding:8px 9px;font-size:15px;min-height:40px}.ftitle{font-size:21px;padding:2px 4px}#login{padding:8px 12px;font-size:14px}.zoom{grid-template-columns:1fr}.zoom .big{border-radius:24px 24px 0 0}.mode{display:none}.zoom h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.shim::after{animation:none}.over{transition:none}}
+
+.tagbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:1600px;margin:0 auto;padding:8px 0 0}
+.tagbar .tl{font-size:13px;font-weight:700;color:var(--mute);margin-right:2px}
+.tagbar .tb,.tagbar .tsel{border:0;background:var(--chip);border-radius:16px;padding:6px 11px;font-size:13px;font-weight:600;min-height:32px;cursor:pointer;color:var(--ink)}
+.tagbar .tb[aria-pressed=true]{background:var(--chipon);color:var(--chiponink)}
+.tagbar .tb.pri{background:var(--acc2);color:var(--acc)}
+.tcloud{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;flex:1 1 320px;padding:2px 4px}
+.tcl{border:0;background:none;padding:2px 4px;border-radius:10px;cursor:pointer;color:var(--ink);font-weight:600;line-height:1.15;display:inline-flex;align-items:center;gap:5px;transition:transform .15s}
+.tcl:hover{transform:scale(1.06)}
+.tcl i,.tgroup h3 i,.tdot{display:inline-block;width:.6em;height:.6em;border-radius:50%;flex:none}
+.tcl sup{font-size:10px;color:var(--mute);font-weight:500}
+.tcl[aria-pressed=true]{background:var(--chipon);color:var(--chiponink)}
+.tcl[aria-pressed=true] sup{color:inherit;opacity:.75}
+.ptags{display:flex;flex-wrap:wrap;gap:4px;padding:0 4px 4px}
+.ptag{border:0;border-radius:10px;padding:2px 8px;font-size:11.5px;font-weight:700;cursor:pointer;line-height:1.5}
+.ptag.on button{border:0;background:none;color:inherit;font-size:14px;line-height:1;padding:0 0 0 4px;cursor:pointer}
+.tged{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.tgform input{border:1px solid var(--line);border-radius:10px;padding:3px 8px;font-size:13px;width:110px;background:transparent;color:var(--ink)}
+.tgroups{display:flex;flex-direction:column;gap:22px;width:100%}
+.tgroup h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:17px;background:var(--chip);color:var(--ink);padding:6px 14px;border-radius:16px;width:fit-content}
+.tgroup h3 small{font-size:12.5px;color:var(--mute);font-weight:500}
+.tgh{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0}
+.trow{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.trow>.pin{flex:0 0 230px;scroll-snap-align:start}
+.tgm{max-width:560px}
+.tgnew{display:flex;gap:6px;margin:12px 0 6px}
+.tgnew input:not([type=color]),.tgm #tgq{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;background:transparent;color:var(--ink);width:100%}
+.tgm input[type=color]{width:38px;height:36px;border:0;padding:0;background:none;cursor:pointer}
+.tgsortl{font-size:13px;color:var(--mute)}
+.tglist{list-style:none;padding:0;margin:8px 0;max-height:46vh;overflow:auto}
+.tglist li{display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.tgname{flex:1;min-width:0;border:1px solid transparent;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:600;background:transparent;color:var(--ink)}
+.tgname:hover,.tgname:focus{border-color:var(--line)}
+.tgn{min-width:26px;text-align:center;font-size:12px;color:var(--mute)}
+.tgpins{max-height:50vh;overflow:auto;margin:8px 0;display:flex;flex-direction:column}
+.tgpin{display:flex;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.tgpin span{flex:1}.tgpin small{color:var(--mute);font-size:11px}
 </style>
 </head>
 <body>
@@ -231,6 +268,7 @@ body.sel #toast{bottom:150px}
     <form class="search" id="sform" role="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"></form>
   </div>
   <div class="chips" id="chips"></div>
+  <div class="tagbar" id="tagbar" hidden></div>
 </header>
 <main>
   <div id="status"><h2>C2phi</h2><p>Chargement des vignettes publiques…</p></div>
@@ -279,9 +317,9 @@ const fmtDate = t => t ? new Date(t).toLocaleDateString("fr-FR", {day:"numeric",
 const clone = o => JSON.parse(JSON.stringify(o ?? null));
 
 let E = false;
-let S = {src:"pinned", type:"all", vis:"any", q:"", sort:"modifiedTime desc", token:null, loading:false, done:false, gen:0, view:"feed", board:null, by:"modified"};
+let S = {src:"pinned", type:"all", vis:"any", q:"", sort:"modifiedTime desc", token:null, loading:false, done:false, gen:0, view:"feed", board:null, by:"modified", tags:[], tsort:"count", group:false, tmode:"or"};
 let files = new Map(), order = [], mcp = null, db = null, user = null, uid = null;
-let P = {}, B = {}, PP = {}, PB = {}, WALL = null, CL = {}, PC = {};
+let P = {}, B = {}, PP = {}, PB = {}, WALL = null, CL = {}, PC = {}, TG = {}, PTG = {};
 const covers = new Map(), pages = new Map();
 
 const MSEL = new Set(); let SELON = false;
@@ -314,6 +352,7 @@ function subscribePublic() {
   db.collection(PUB + "pins").onSnapshot(s => { const o = {}; s.docs.forEach(d => o[d.id] = clone(d.data())); PP = ghFix(o); if (!E) renderSoon(); }, () => { if (!E) status("Vignettes publiques indisponibles", "La sauvegarde ne répond pas pour l'instant."); });
   db.collection(PUB + "boards").onSnapshot(s => { const o = {}; s.docs.forEach(d => o[d.id] = clone(d.data())); PB = o; if (!E) renderSoon(); }, () => {});
   db.collection(PUB + "collages").onSnapshot(s => { const o = {}; s.docs.forEach(d => o[d.id] = clone(d.data())); PC = o; if (!E && S.view === "collages") renderSoon(); }, () => {});
+  db.doc("pub/tags").onSnapshot(s => { PTG = s.exists ? clone(s.data()).defs || {} : {}; if (!E) renderSoon(); }, () => {});
   db.doc("pub/settings").onSnapshot(s => { WALL = s.exists ? s.data().wall || null : null; applyWall(); }, () => {});
 }
 function subscribePrivate() {
@@ -321,6 +360,7 @@ function subscribePrivate() {
   unsubPriv = [
     db.collection(PRIV + "pins").onSnapshot(s => { const o = {}; s.docs.forEach(d => o[d.id] = clone(d.data())); if (s.docs.length || !s.metadata?.fromCache) { P = ghFix(o); if (E) renderSoon(); } }, () => toast("Lecture des épingles privées refusée.")),
     db.collection(PRIV + "collages").onSnapshot(s => { const o = {}; s.docs.forEach(d => o[d.id] = clone(d.data())); if (s.docs.length || !s.metadata?.fromCache) { if (CUR && $("#dlg").open && CL[CUR]) o[CUR] = CL[CUR]; CL = o; if (E && S.view === "collages" && !$("#dlg").open) renderSoon(); } }, () => {}),
+    db.doc("priv/tags").onSnapshot(s => { if (s.exists) { TG = clone(s.data()).defs || {}; if (E) renderSoon(); } }, () => {}),
     db.collection(PRIV + "boards").onSnapshot(s => { const o = {}; s.docs.forEach(d => o[d.id] = clone(d.data())); if (s.docs.length || !s.metadata?.fromCache) { B = o; if (E) renderSoon(); } }, () => {})
   ];
 }
@@ -344,13 +384,13 @@ function pinOf(id) {
 }
 async function sync(id) {
   const p = P[id]; if (!p) return;
-  const empty = !p.meta?.source && !(p.boards || []).length && p.vis === "private" && !p.desc;
+  const empty = !p.meta?.source && !(p.boards || []).length && p.vis === "private" && !p.desc && !(p.tags || []).length;
   try {
     if (empty) { delete P[id]; await del(PRIV + "pins/" + id); }
     else await w(PRIV + "pins/" + id, p);
     if (!empty && effPublic(id)) {
       const pb = (p.boards || []).filter(b => B[b]?.vis === "public");
-      await w(PUB + "pins/" + id, {meta: p.meta, cover: p.cover || null, boards: pb, desc: p.desc || "", saved: p.saved || Date.now(), rank: p.rank ?? -1});
+      await w(PUB + "pins/" + id, {meta: p.meta, cover: p.cover || null, boards: pb, desc: p.desc || "", tags: p.tags || [], saved: p.saved || Date.now(), rank: p.rank ?? -1});
       let pg = covers.get(id)?.page || pages.get(id);
       if (!pg && p.meta?.source) { try { pg = await readPage(PRIV, id); if (pg) pages.set(id, pg); } catch {} }
       if (pg) writePage(PUB, id, pg).catch(() => toast("La page « " + (p.meta?.title || "") + " » est trop lourde pour la version publique : elle y aura une vignette simple."));
@@ -428,6 +468,7 @@ function status(h, p, retry) {
 let cols = [];
 function ncols() { const w = $("#feed").clientWidth || innerWidth; return Math.max(2, Math.min(7, Math.floor(w / 240))); }
 function layout(force) {
+  if (S.group && S.view === "feed" && isLocal() && $("#feed .tgroups")) return;
   const n = ncols(); if (!force && n === cols.length) return;
   const feed = $("#feed"); const cards = order.map(id => feed.querySelector('[data-id="' + CSS.escape(id) + '"]')).filter(Boolean);
   feed.innerHTML = ""; cols = Array.from({length: n}, () => { const c = document.createElement("div"); c.className = "col"; feed.appendChild(c); return c; });
@@ -478,7 +519,7 @@ function cardHTML(id) {
   const bot = (E ? '<button class="ico" data-act="archive" aria-label="Archiver" title="Archiver">🗄</button>' : "") + '<button class="ico" data-act="copy" aria-label="Copier le lien" title="Copier le lien">⧉</button><a class="ico" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener" aria-label="Ouvrir dans un nouvel onglet" title="Ouvrir dans un nouvel onglet">↗</a>';
   const bnames = (E ? p?.boards || [] : PP[id]?.boards || []).map(b => boardsMap()[b]?.name).filter(Boolean);
   return '<div class="cover' + (cv.cls || "") + '" style="' + cv.style + '" data-act="zoom">' + cv.html + '<div class="over"><div class="top">' + top + '</div><div class="bot">' + bot + "</div></div></div>" +
-    '<h3 data-act="zoom" style="cursor:pointer">' + esc(f.title) + "</h3>" +
+    '<h3 data-act="zoom" style="cursor:pointer">' + esc(f.title) + "</h3>" + tagChips(id) +
     (E && (p || bnames.length) ? '<div class="tags"><span class="vis ' + v + '">' + VLAB[v] + "</span>" + bnames.map(n => '<span class="badge" style="background:var(--chip);color:var(--ink)">' + esc(n) + "</span>").join("") + "</div>" : "") +
     '<div class="meta"><span class="av" style="background:hsl(' + hash(f.ownerName || own || f.ownerInitial || "") % 360 + ' 55% 45%)">' + esc(((f.ownerName || own || f.ownerInitial || "?")[0]).toUpperCase()) + "</span>" + esc(f.ownerName ? f.ownerName.split(" ")[0] : own.split("@")[0]) + (own || f.ownerName ? " · " : "") + esc(S.by === "created" ? "créé le " + fmtDate(f.createdTime || f.modifiedTime) : fmtDate(f.modifiedTime)) + "</div>";
 }
@@ -529,9 +570,11 @@ function renderLocal() {
     if (E && S.src === "github" && m.source !== "github") return false;
     if (S.type !== "all" && typeOf(m) !== S.type) return false;
     if (E && S.vis !== "any" && (src[id].vis || "private") !== S.vis) return false;
-    if (q && !((m.title || "") + " " + (src[id].desc || "") + " " + (m.description || "") + " " + (m.snippet || "")).toLowerCase().includes(q)) return false;
+    if (!tagFilter(id)) return false;
+    if (q && !((m.title || "") + " " + (src[id].tags || []).join(" ") + " " + (src[id].desc || "") + " " + (m.description || "") + " " + (m.snippet || "")).toLowerCase().includes(q)) return false;
     return true;
   }).sort(byOrder(src));
+  tagBar(); if (S.group) return renderGroups(ids);
   S.gen++; order = ids; cols = []; $("#feed").innerHTML = ""; layout(true);
   ids.forEach(addCard);
   if (!ids.length) status(E ? "Aucune épingle" : (Object.keys(PP).length ? "Rien ici" : "Bientôt des vignettes"), E ? "Épingle des fichiers depuis « Tout Drive » avec « Enregistrer » ou le tag Public." : (Object.keys(PP).length ? "Aucune vignette ne correspond." : "Aucune vignette publique pour l'instant.")); else status();
@@ -671,6 +714,7 @@ function selBar() {
   const n = MSEL.size; const inB = S.view === "boards" && S.board && B[S.board]; const dis = n ? "" : " disabled";
   bar.innerHTML = '<span class="n">' + n + " sélectionnée" + (n > 1 ? "s" : "") + '</span><button class="btn" data-s="all">Tout sélectionner</button>' +
     '<button class="btn" data-s="add"' + dis + '>Ajouter à…</button><button class="btn pri" data-s="move"' + dis + '>Déplacer vers…</button>' +
+    '<button class="btn" data-s="tag"' + dis + '>🏷 Taguer…</button>' +
     '<button class="btn" data-s="rm"' + dis + '>' + (inB ? "Retirer de « " + esc(B[S.board].name) + " »" : "Retirer des collections…") + "</button>" +
     '<button class="btn dark" data-s="end">Terminer</button>';
   bar.hidden = false;
@@ -692,6 +736,7 @@ $("#selbar").addEventListener("click", e => {
   if (s === "all") { const v = selVisible(); const allOn = v.length && v.every(id => MSEL.has(id)); v.forEach(id => allOn ? MSEL.delete(id) : MSEL.add(id)); document.querySelectorAll(".pin[data-id]").forEach(el => el.classList.toggle("picked", MSEL.has(el.dataset.id))); return selBar(); }
   if (s === "add" || s === "move") return selPicker(b, s);
   if (s === "rm") return selRemove();
+  if (s === "tag") return selTagPicker(b);
 });
 function selPicker(anchor, how) {
   const inB = S.view === "boards" && S.board && B[S.board];
@@ -819,6 +864,7 @@ async function siteDB() {
   const out = {}; const pages = {};
   for (const c of ["pins", "boards", "collages"]) { const sn = await db.collection(PUB + c).get(); out[PUB + c] = {}; sn.docs.forEach(d => { const v = clone(d.data()); if (v.meta) { v.meta.ownerInitial = ((v.meta.ownerName || v.meta.owner || "")[0] || "").toUpperCase(); delete v.meta.owner; delete v.meta.ownerName; } out[PUB + c][d.id] = v; }); }
   try { const st = await db.doc("pub/settings").get(); if (st.exists) out["pub/settings"] = clone(st.data()); } catch {}
+  try { const tg = await db.doc("pub/tags").get(); if (tg.exists) out["pub/tags"] = clone(tg.data()); } catch {}
   for (const id of Object.keys(out[PUB + "pins"])) { try { const h = await readPage(PUB, id); if (h) pages[id] = {html: h}; } catch {} }
   out.updated = new Date().toISOString(); out.pagesIndex = Object.keys(pages);
   return {db: out, pages};
@@ -924,6 +970,155 @@ $("#wallIn").onchange = async e => {
 };
 async function setWall(wv) { WALL = wv.value ? wv : null; applyWall(); try { await w("pub/settings", {wall: WALL}); toast("Fond d'écran enregistré."); } catch { toast("Fond d'écran non enregistré (image trop lourde ou accès refusé)."); } }
 
+
+// ===== Groupes par tags : nuage de tags, filtres, vue groupée, gestion complète en mode édition =====
+const tagSrc = () => E ? P : PP;
+const tagDefs = () => E ? TG : PTG;
+const tagsOf = id => (tagSrc()[id]?.tags || []).filter(Boolean);
+const normTag = s => String(s || "").replace(/\s+/g, " ").trim().slice(0, 30);
+function tagColor(t) { const d = tagDefs()[t]; return d?.color || "hsl(" + (hash(t) % 360) + " 62% 52%)"; }
+function findTag(t) { const k = normTag(t).toLowerCase(); return Object.keys(TG).find(x => x.toLowerCase() === k) || null; }
+function tagStats(src = tagSrc()) {
+  const st = {};
+  Object.keys(tagDefs()).forEach(t => { st[t] = {n: 0, last: tagDefs()[t]?.created || 0}; });
+  for (const [id, p] of Object.entries(src)) for (const t of (p.tags || [])) { const s = st[t] || (st[t] = {n: 0, last: 0}); s.n++; s.last = Math.max(s.last, p.saved || 0); }
+  if (!E) for (const t of Object.keys(st)) if (!st[t].n) delete st[t];
+  return st;
+}
+function sortTags(st, how = S.tsort) {
+  const names = Object.keys(st);
+  const az = (a, b) => a.localeCompare(b, "fr", {sensitivity: "base", numeric: true});
+  if (how === "az") return names.sort(az);
+  if (how === "recent") return names.sort((a, b) => (st[b].last - st[a].last) || az(a, b));
+  return names.sort((a, b) => (st[b].n - st[a].n) || az(a, b));
+}
+const TSORTS = [["count", "Nombre"], ["az", "A → Z"], ["recent", "Récent"]];
+function tagBar() {
+  const bar = $("#tagbar"); if (!bar) return;
+  const st = tagStats(); const names = sortTags(st);
+  S.tags = S.tags.filter(t => st[t]);
+  const show = S.view === "feed" && isLocal() && (names.length || E);
+  bar.hidden = !show; if (!show) return;
+  const ns = names.map(t => st[t].n); const mn = Math.min(...ns, 0), mx = Math.max(...ns, 1);
+  const size = n => (12.5 + 7 * (mx > mn ? (n - mn) / (mx - mn) : 0)).toFixed(1);
+  bar.innerHTML = '<span class="tl">🏷 Tags</span>' +
+    '<select class="tsel" id="tsort" aria-label="Trier les tags">' + TSORTS.map(([v, l]) => '<option value="' + v + '"' + (S.tsort === v ? " selected" : "") + ">↕ " + l + "</option>").join("") + "</select>" +
+    '<button class="tb" id="tgroup" aria-pressed="' + S.group + '" title="Afficher les vignettes regroupées par tag">▤ Grouper</button>' +
+    (S.tags.length > 1 ? '<button class="tb" id="tmode" title="Combinaison des tags choisis">' + (S.tmode === "and" ? "Tous (ET)" : "Au moins un (OU)") + "</button>" : "") +
+    '<span class="tcloud">' + (names.length ? names.map(t => '<button class="tcl" data-tagf="' + esc(t) + '" aria-pressed="' + S.tags.includes(t) + '" style="font-size:' + size(st[t].n) + 'px"><i style="background:' + esc(tagColor(t)) + '"></i>' + esc(t) + "<sup>" + st[t].n + "</sup></button>").join("") : '<span class="tl" style="font-weight:500">Aucun tag pour l\'instant</span>') + "</span>" +
+    (S.tags.length ? '<button class="tb" id="tclear">✕ Effacer</button>' : "") +
+    (E ? '<button class="tb pri" id="tmanage">⚙ Gérer les groupes</button>' : "");
+}
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-tagf]"); if (f) {
+    if (SELON && f.closest(".pin")) return;
+    e.preventDefault(); e.stopPropagation(); const t = f.dataset.tagf;
+    if (f.closest(".pin") || f.closest("dialog")) { S.tags = [t]; $("#dlg").open && $("#dlg").close(); }
+    else S.tags = S.tags.includes(t) ? S.tags.filter(x => x !== t) : [...S.tags, t];
+    if (S.view !== "feed") showFeed(); renderLocal(); scrollTo(0, 0); return;
+  }
+  const b = e.target.closest("#tagbar button"); if (!b) return;
+  if (b.id === "tgroup") { S.group = !S.group; renderLocal(); }
+  if (b.id === "tmode") { S.tmode = S.tmode === "and" ? "or" : "and"; renderLocal(); }
+  if (b.id === "tclear") { S.tags = []; renderLocal(); }
+  if (b.id === "tmanage") tagManager();
+}, true);
+document.addEventListener("change", e => { if (e.target.id === "tsort") { S.tsort = e.target.value; tagBar(); if (S.group) renderLocal(); } });
+function tagFilter(id) {
+  if (!S.tags.length) return true; const tg = tagsOf(id);
+  return S.tmode === "and" ? S.tags.every(t => tg.includes(t)) : S.tags.some(t => tg.includes(t));
+}
+function tagChips(id) {
+  const tg = tagsOf(id); if (!tg.length) return "";
+  return '<div class="ptags">' + tg.map(t => { const c = tagColor(t); return '<button class="ptag" data-tagf="' + esc(t) + '" style="background:' + esc(c) + ';color:' + inkOn(c) + '" title="Voir le groupe « ' + esc(t) + ' »">#' + esc(t) + "</button>"; }).join("") + "</div>";
+}
+function renderGroups(ids) {
+  S.gen++; order = []; cols = []; const feed = $("#feed"); feed.innerHTML = "";
+  const st = tagStats(Object.fromEntries(ids.map(id => [id, tagSrc()[id]])));
+  const names = sortTags(st).filter(t => st[t].n && (!S.tags.length || S.tags.includes(t)));
+  const wrap = document.createElement("div"); wrap.className = "tgroups";
+  const section = (title, color, list, tag) => {
+    const s = document.createElement("section"); s.className = "tgroup";
+    s.innerHTML = '<h3><i style="background:' + esc(color) + '"></i>' + (tag ? '<button class="tgh" data-tagf="' + esc(tag) + '" title="Ne voir que ce groupe">' + esc(title) + "</button>" : esc(title)) + "<small>" + list.length + " vignette" + (list.length > 1 ? "s" : "") + "</small></h3>";
+    const row = document.createElement("div"); row.className = "trow";
+    list.forEach(id => { const c = makeCard(id); row.appendChild(c); if (E) io.observe(c); });
+    s.appendChild(row); wrap.appendChild(s);
+  };
+  names.forEach(t => section(t, tagColor(t), ids.filter(id => tagsOf(id).includes(t)), t));
+  const none = ids.filter(id => !tagsOf(id).length); if (none.length && !S.tags.length) section("Sans tag", "var(--line)", none, null);
+  feed.appendChild(wrap);
+  if (!ids.length) status("Rien ici", "Aucune vignette ne correspond."); else status();
+  tagBar();
+}
+async function saveTags() { try { await w(PRIV.replace(/root\/$/, "") + "tags", {defs: TG}); await w("pub/tags", {defs: TG}); } catch { toast("Enregistrement des tags refusé."); } }
+function ensureTag(t) { const n = normTag(t); if (!n) return null; const ex = findTag(n); if (ex) return ex; TG[n] = {color: "hsl(" + (hash(n) % 360) + " 62% 52%)", created: Date.now()}; return n; }
+async function setPinTags(id, tags) { const p = pinOf(id); p.tags = [...new Set(tags.filter(Boolean))]; await sync(id); }
+async function batchTags(ids, fn) { for (let i = 0; i < ids.length; i += 8) await Promise.all(ids.slice(i, i + 8).map(id => setPinTags(id, fn(tagsOf(id))))); }
+function tagEditHTML(id) {
+  const tg = tagsOf(id); const all = Object.keys(TG).filter(t => !tg.includes(t)).sort((a, b) => a.localeCompare(b, "fr"));
+  return '<span class="tged" data-id="' + esc(id) + '">' + tg.map(t => { const c = tagColor(t); return '<span class="ptag on" style="background:' + esc(c) + ";color:" + inkOn(c) + '">#' + esc(t) + '<button data-tgrm="' + esc(t) + '" aria-label="Retirer le tag ' + esc(t) + '">×</button></span>'; }).join("") +
+    '<form class="tgform"><input list="tglist" placeholder="+ tag" aria-label="Ajouter un tag" maxlength="30"><datalist id="tglist">' + all.map(t => '<option value="' + esc(t) + '">').join("") + "</datalist></form></span>";
+}
+function bindTagEdit(root, id) {
+  const box = root.querySelector(".tged"); if (!box) return;
+  const refresh = () => { box.outerHTML = tagEditHTML(id); bindTagEdit(root, id); rerender(id); tagBar(); };
+  box.querySelectorAll("[data-tgrm]").forEach(b => b.onclick = async ev => { ev.stopPropagation(); await setPinTags(id, tagsOf(id).filter(t => t !== b.dataset.tgrm)); refresh(); });
+  box.querySelector("form").onsubmit = async ev => { ev.preventDefault(); const v = box.querySelector("input").value; const t = ensureTag(v); if (!t) return; if (!tagsOf(id).includes(t)) { await saveTags(); await setPinTags(id, [...tagsOf(id), t]); } refresh(); box.isConnected || root.querySelector(".tged input")?.focus(); };
+}
+function selTagPicker(anchor) {
+  const ids = [...MSEL]; const st = tagStats(P); const names = sortTags(st, "az");
+  const has = t => ids.filter(id => tagsOf(id).includes(t)).length;
+  const pop = popAt(anchor, '<h4>Taguer ' + ids.length + " vignette" + (ids.length > 1 ? "s" : "") + '</h4><p style="font-size:12.5px;color:var(--mute);margin:0 8px 6px">Touche un tag pour l\'ajouter à toute la sélection, ou pour le retirer s\'il y est déjà partout.</p>' +
+    names.map(t => { const h = has(t); return '<button class="b" data-tt="' + esc(t) + '"><span><i class="tdot" style="background:' + esc(tagColor(t)) + '"></i>' + esc(t) + '</span><span style="color:var(--mute);font-size:12px">' + (h === ids.length ? "✓ tous" : h ? h + "/" + ids.length : "") + "</span></button>"; }).join("") +
+    '<form><input id="ntg" placeholder="Nouveau tag" aria-label="Nouveau tag" maxlength="30"><button class="btn pri">Ajouter</button></form>');
+  pop.style.maxHeight = "60vh"; pop.style.overflow = "auto";
+  const r = anchor.getBoundingClientRect(); pop.style.top = Math.max(8, r.top - pop.offsetHeight - 8) + "px";
+  const apply = async (t, add) => { pop.remove(); $("#selbar").querySelectorAll("button").forEach(x => x.disabled = true); await batchTags(ids, tg => add ? [...tg, t] : tg.filter(x => x !== t)); toast(ids.length + " vignette" + (ids.length > 1 ? "s" : "") + (add ? " taguée" + (ids.length > 1 ? "s" : "") + " « " : " sans le tag « ") + t + " »."); selMode(false); renderLocal(); };
+  pop.addEventListener("click", ev => { ev.stopPropagation(); const x = ev.target.closest("[data-tt]"); if (!x) return; const t = x.dataset.tt; apply(t, has(t) !== ids.length); });
+  pop.querySelector("form").onsubmit = async ev => { ev.preventDefault(); const t = ensureTag(pop.querySelector("#ntg").value); if (!t) return; await saveTags(); apply(t, true); };
+}
+function tagManager(focusTag) {
+  const d = $("#cdlg"); let msort = S.tsort; let confirmDel = null;
+  const draw = () => {
+    const st = tagStats(P); const names = sortTags(st, msort);
+    d.innerHTML = '<div class="dl tgm"><h2>🏷 Groupes de vignettes</h2>' +
+      '<p style="margin:0;font-size:13px;color:var(--mute)">Chaque tag forme un groupe. Renomme un tag pour le renommer partout (le nom d\'un tag existant les fusionne), change sa couleur, choisis ses vignettes ou supprime-le : les vignettes restent, seul le tag disparaît.</p>' +
+      '<form class="tgnew"><input id="tgn" placeholder="Nouveau groupe (tag)" maxlength="30" aria-label="Nom du nouveau tag"><input type="color" id="tgc" value="#c2185b" aria-label="Couleur"><button class="btn pri">Créer</button></form>' +
+      '<label class="tgsortl">Trier : <select id="tgms">' + TSORTS.map(([v, l]) => '<option value="' + v + '"' + (msort === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select></label>" +
+      '<ul class="tglist">' + (names.length ? names.map(t => '<li data-t="' + esc(t) + '"><input type="color" data-tc value="' + esc(toHex(tagColor(t))) + '" aria-label="Couleur de ' + esc(t) + '"><input class="tgname" data-tn value="' + esc(t) + '" maxlength="30" aria-label="Nom du tag"><span class="tgn">' + st[t].n + '</span><button class="btn" data-tp>Vignettes…</button><button class="btn" data-tx>' + (confirmDel === t ? "Confirmer ?" : "🗑") + "</button></li>").join("") : '<li style="color:var(--mute)">Aucun tag. Crée le premier ci-dessus.</li>') + "</ul>" +
+      '<div class="row"><button class="btn" id="tgclose">Fermer</button></div></div>';
+    if (!d.open) d.showModal();
+    d.querySelector("#tgclose").onclick = () => { d.close(); renderLocal(); };
+    d.querySelector("#tgms").onchange = e => { msort = e.target.value; draw(); };
+    d.querySelector(".tgnew").onsubmit = async e => { e.preventDefault(); const n = normTag(d.querySelector("#tgn").value); if (!n) return; if (findTag(n)) { toast("Ce tag existe déjà."); return; } TG[n] = {color: d.querySelector("#tgc").value, created: Date.now()}; await saveTags(); draw(); tagBar(); };
+    d.querySelectorAll(".tglist li[data-t]").forEach(li => {
+      const t = li.dataset.t;
+      li.querySelector("[data-tc]").onchange = async e => { TG[t] = {...(TG[t] || {created: Date.now()}), color: e.target.value}; await saveTags(); refreshMarks(); tagBar(); };
+      const nm = li.querySelector("[data-tn]");
+      const rename = async () => { const n = normTag(nm.value); if (!n || n === t) { nm.value = t; return; } const ex = Object.keys(TG).find(x => x !== t && x.toLowerCase() === n.toLowerCase()); const to = ex || n;
+        if (!ex) TG[to] = {...(TG[t] || {}), created: TG[t]?.created || Date.now()}; delete TG[t]; await saveTags();
+        const ids = Object.keys(P).filter(id => (P[id].tags || []).includes(t)); await batchTags(ids, tg => tg.map(x => x === t ? to : x));
+        S.tags = S.tags.map(x => x === t ? to : x); toast(ex ? "« " + t + " » fusionné dans « " + to + " »." : "Tag renommé en « " + to + " »."); draw(); tagBar(); };
+      nm.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); nm.blur(); } };
+      nm.onchange = rename;
+      li.querySelector("[data-tx]").onclick = async () => { if (confirmDel !== t) { confirmDel = t; draw(); return; } confirmDel = null;
+        const ids = Object.keys(P).filter(id => (P[id].tags || []).includes(t)); delete TG[t]; await saveTags(); await batchTags(ids, tg => tg.filter(x => x !== t));
+        S.tags = S.tags.filter(x => x !== t); toast("Tag « " + t + " » supprimé (" + ids.length + " vignette" + (ids.length > 1 ? "s" : "") + " libérée" + (ids.length > 1 ? "s" : "") + ")."); draw(); tagBar(); };
+      li.querySelector("[data-tp]").onclick = () => pinsOfTag(t);
+    });
+  };
+  const pinsOfTag = t => {
+    const ids = Object.keys(P).sort(byOrder(P)); let q = "";
+    const list = () => ids.filter(id => !q || (meta(id).title || "").toLowerCase().includes(q)).map(id => '<label class="tgpin"><input type="checkbox" data-pid="' + esc(id) + '"' + (tagsOf(id).includes(t) ? " checked" : "") + "><span>" + esc(meta(id).title || id) + "</span><small>" + esc(badgeOf(id).replace(/<[^>]+>/g, "")) + "</small></label>").join("");
+    d.innerHTML = '<div class="dl tgm"><h2><i class="tdot" style="background:' + esc(tagColor(t)) + '"></i> Vignettes du groupe « ' + esc(t) + ' »</h2><input id="tgq" type="search" placeholder="Filtrer par titre" aria-label="Filtrer les vignettes"><div class="tgpins">' + list() + '</div><div class="row"><button class="btn" id="tgback">‹ Retour aux groupes</button></div></div>';
+    d.querySelector("#tgback").onclick = () => draw();
+    d.querySelector("#tgq").oninput = e => { q = e.target.value.toLowerCase(); d.querySelector(".tgpins").innerHTML = list(); };
+    d.querySelector(".tgpins").addEventListener("change", async e => { const id = e.target.dataset.pid; if (!id) return; e.target.disabled = true; const tg = tagsOf(id); await setPinTags(id, e.target.checked ? [...tg, t] : tg.filter(x => x !== t)); e.target.disabled = false; rerender(id); tagBar(); });
+  };
+  if (focusTag) pinsOfTag(focusTag); else draw();
+}
+function toHex(c) { const d = document.createElement("div"); d.style.color = c; document.body.appendChild(d); const m = getComputedStyle(d).color.match(/\d+/g) || [0, 0, 0]; d.remove(); return "#" + m.slice(0, 3).map(x => (+x).toString(16).padStart(2, "0")).join(""); }
+
 // Fiche « dos de l'étiquette » : titre, introduction, informations utiles, un bouton pour ouvrir
 const PHILOS = ["Platon","Socrate","Aristote","Épicure","Lucrèce","Sénèque","Épictète","Marc Aurèle","Cicéron","Augustin","Thomas d'Aquin","Montaigne","Machiavel","Descartes","Pascal","Spinoza","Hobbes","Locke","Leibniz","Hume","Rousseau","Voltaire","Diderot","Montesquieu","Kant","Hegel","Fichte","Schopenhauer","Kierkegaard","Feuerbach","Marx","Engels","Nietzsche","Freud","Bergson","Husserl","Heidegger","Sartre","Beauvoir","Camus","Merleau-Ponty","Levinas","Arendt","Simone Weil","Alain","Bachelard","Canguilhem","Foucault","Deleuze","Derrida","Ricœur","Lévi-Strauss","Durkheim","Weber","Tocqueville","Comte","Mill","Bentham","Adam Smith","Rawls","Popper","Wittgenstein","Russell","Jonas","Habermas","Bourdieu","Darwin","Pic de la Mirandole","Érasme","Hannah Arendt","La Boétie","Lacan","Mauss","Rancière"];
 const normT = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "");
@@ -963,10 +1158,11 @@ function openZoom(id, keep) {
     '<dl class="infos" id="zinf">' + row("Auteur", who ? '<span class="av" style="background:hsl(' + hash(who) % 360 + ' 55% 45%)">' + esc(who[0].toUpperCase()) + "</span>" + esc(who.length > 1 ? who : "") : "") +
       row("Créé", f.createdTime ? esc(fmtDate(f.createdTime)) : "") + row("Modifié", esc(fmtDate(f.modifiedTime))) +
       row("Collections", bnames.map(esc).join(", ")) +
+      (E ? row("Tags", tagEditHTML(id)) : row("Tags", tagsOf(id).map(t => '<button class="ptag" data-tagf="' + esc(t) + '" style="background:' + esc(tagColor(t)) + ';color:' + inkOn(tagColor(t)) + '">#' + esc(t) + "</button>").join(" "))) +
       row("Auteurs cités", cited.map(n => '<span class="tag">' + esc(n) + "</span>").join("")) + "</dl>" +
     '<a class="btn pri open" href="' + esc(safeUrl(f.viewUrl)) + '" target="_blank" rel="noopener">Ouvrir</a>' +
     '</div><div class="more"><h3>Plus d\'épingles comme ça</h3><div class="mini" id="rel"></div></div></div>';
-  d.querySelector(".zoom").dataset.id = id; hydrate(d.querySelector(".big"), id);
+  d.querySelector(".zoom").dataset.id = id; if (E) bindTagEdit(d, id); hydrate(d.querySelector(".big"), id);
   if (!d.open) d.showModal();
   $("#zx").onclick = () => d.close();
   if (k === "html" || isGh(id)) loadHtml(id).then(h => { if (!h || !d.open || d.querySelector(".zoom")?.dataset.id !== id) return; const inf = htmlInfo(h, f.title);
@@ -1005,7 +1201,7 @@ function chips() {
   const ty = TYPES.map(([v, l]) => '<button data-type="' + v + '" aria-pressed="' + (S.type === v) + '">' + l + "</button>").join("");
   const so = "";
   $("#types").innerHTML = ty; $("#chips").innerHTML = src + vis + so; $("#chips").hidden = S.view !== "feed" || !(src + vis + so);
-
+  tagBar();
 }
 $("#by").innerHTML = BY.map(([v, l]) => '<option value="' + v + '">↕ ' + l + "</option>").join(""); $("#by").value = S.by;
 $("#by").onchange = e => { S.by = e.target.value; if (S.view !== "feed") showFeed(); reset(); scrollTo(0, 0); };
@@ -1026,7 +1222,7 @@ const FTITLE = (() => {
   return {tap() { if (tm) { clearTimeout(tm); tm = 0; back(); return; } tm = setTimeout(() => { tm = 0; next(); }, 280); }};
 })();
 $("#tFeed").onclick = () => { if (S.view !== "feed") { showFeed(); reset(); scrollTo(0, 0); } FTITLE.tap(); };
-$("#tBoards").onclick = () => { $("#tColl").setAttribute("aria-pressed", "false"); S.view = "boards"; S.board = null; $("#tFeed").setAttribute("aria-pressed", "false"); $("#tBoards").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderBoards(); scrollTo(0, 0); };
+$("#tBoards").onclick = () => { $("#tagbar").hidden = true; $("#tColl").setAttribute("aria-pressed", "false"); S.view = "boards"; S.board = null; $("#tFeed").setAttribute("aria-pressed", "false"); $("#tBoards").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderBoards(); scrollTo(0, 0); };
 function reset() {
   if (isLocal()) { renderLocal(); return; }
   S.gen++; S.token = null; S.done = false; S.loading = false; loadMore.retried = 0; order = []; cols = []; $("#feed").innerHTML = ""; layout(true); loadMore();
@@ -1209,7 +1405,7 @@ const BADGE = (() => {
   return {tap() { if (tm) { clearTimeout(tm); tm = 0; back(); return; } tm = setTimeout(() => { tm = 0; next(); }, 280); }, next, back};
 })();
 $("#badge").onclick = () => BADGE.tap(); $("#badge").ondblclick = e => e.preventDefault(); $("#badge").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); BADGE.next(); } else if (e.key === "Backspace") { e.preventDefault(); BADGE.back(); } };
-$("#tColl").onclick = () => { S.view = "collages"; S.board = null; ["tFeed", "tBoards"].forEach(i => $("#" + i).setAttribute("aria-pressed", "false")); $("#tColl").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderCollages(); scrollTo(0, 0); };
+$("#tColl").onclick = () => { $("#tagbar").hidden = true; S.view = "collages"; S.board = null; ["tFeed", "tBoards"].forEach(i => $("#" + i).setAttribute("aria-pressed", "false")); $("#tColl").setAttribute("aria-pressed", "true"); $("#feed").hidden = true; $("#sentinel").hidden = true; $("#status").hidden = true; $("#chips").hidden = true; $("#bview").hidden = false; renderCollages(); scrollTo(0, 0); };
 
 function info(title, text) { const d = $("#cdlg"); d.innerHTML = '<div class="dl"><h2>' + esc(title) + '</h2><p style="margin:0">' + esc(text) + '</p><div class="row"><button class="btn dark" id="ok">OK</button></div></div>'; d.showModal(); $("#ok").onclick = () => d.close(); }
 $("#login").onclick = async () => {
