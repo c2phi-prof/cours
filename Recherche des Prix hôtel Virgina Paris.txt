@@ -1,0 +1,301 @@
+Get-Process pythonw -ErrorAction SilentlyContinue | Stop-Process -Force
+
+$repoDir = "$HOME\Desktop\veille-hotel-virgina"
+New-Item -ItemType Directory -Force -Path $repoDir | Out-Null
+
+@'
+import time
+import re
+import ctypes
+import threading
+import tkinter as tk
+from tkinter import scrolledtext
+import webview
+from datetime import date, timedelta
+from plyer import notification
+
+HOTEL_BASE = "https://www.secure-hotel-booking.com/d-edge/Virgina%20Hotel/2Z31/fr-FR/RoomSelection"
+TARGET_PRICE = 70.0
+
+
+def get_screen_size():
+    user32 = ctypes.windll.user32
+    return user32.GetSystemMetrics(0), user32.GetSystemMetrics(1)
+
+
+def extract_room_prices(text: str) -> list[float]:
+    prices = []
+    in_multi_night_offer = False
+
+    for line in text.splitlines():
+        clean = line.strip()
+        if "Offre 2 nuits" in clean:
+            in_multi_night_offer = True
+        elif clean.startswith("Chambre "):
+            in_multi_night_offer = False
+
+        if in_multi_night_offer:
+            continue
+
+        for match in re.findall(r"(\d+[.,]?\d*)\s*€\s*/\s*séjour", clean, flags=re.IGNORECASE):
+            try:
+                val = float(match.replace(",", "."))
+                if val > 20:
+                    prices.append(val)
+            except ValueError:
+                continue
+
+    return prices
+
+
+class VeilleController:
+    def __init__(self, browser_win, sw, sh):
+        self.browser_win = browser_win
+        self.sw = sw
+        self.sh = sh
+        self.scanning = False
+        self.stop_requested = False
+        self.pulse_state = False
+        self.root = None
+        self.console = None
+        self.status_lbl = None
+        self.border_frame = None
+
+    def start_tk_ui(self):
+        self.root = tk.Tk()
+        self.root.title("Veille Tarifaire — Console")
+        margin_x = max(40, (self.sw - 1040) // 2)
+        top_y = max(60, (self.sh - 560) // 2)
+        self.root.geometry(f"580x560+{margin_x + 450}+{top_y}")
+        self.root.minsize(420, 360)
+        self.root.configure(bg="#121212")
+
+        top_bar = tk.Frame(self.root, bg="#1E1E1E", height=46)
+        top_bar.pack(fill="x", side="top")
+
+        self.status_lbl = tk.Label(
+            top_bar,
+            text="Prêt — Cliquez sur Démarrer",
+            fg="#4ADE80",
+            bg="#1E1E1E",
+            font=("Segoe UI", 10, "bold"),
+        )
+        self.status_lbl.pack(side="left", padx=12, pady=10)
+
+        btn_stop = tk.Button(
+            top_bar,
+            text="Arrêter",
+            command=self.request_stop,
+            bg="#374151",
+            fg="#FFFFFF",
+            activebackground="#4B5563",
+            activeforeground="#FFFFFF",
+            relief="flat",
+            padx=12,
+            pady=5,
+            font=("Segoe UI", 9, "bold"),
+            cursor="hand2",
+        )
+        btn_stop.pack(side="right", padx=(6, 12), pady=8)
+
+        btn_run = tk.Button(
+            top_bar,
+            text="Démarrer",
+            command=self.trigger_now,
+            bg="#2563EB",
+            fg="#FFFFFF",
+            activebackground="#1D4ED8",
+            activeforeground="#FFFFFF",
+            relief="flat",
+            padx=14,
+            pady=5,
+            font=("Segoe UI", 9, "bold"),
+            cursor="hand2",
+        )
+        btn_run.pack(side="right", padx=6, pady=8)
+
+        self.border_frame = tk.Frame(self.root, bg="#2A2A2A", padx=3, pady=3)
+        self.border_frame.pack(fill="both", expand=True, padx=8, pady=8)
+
+        self.console = scrolledtext.ScrolledText(
+            self.border_frame,
+            bg="#0B0B0B",
+            fg="#E5E5E5",
+            insertbackground="#FFFFFF",
+            font=("Consolas", 10),
+            relief="flat",
+            padx=10,
+            pady=10,
+        )
+        self.console.pack(fill="both", expand=True)
+        self.console.tag_config("alert", foreground="#4ADE80", font=("Consolas", 10, "bold"))
+        self.console.tag_config("warn", foreground="#FACC15")
+        self.console.tag_config("err", foreground="#F87171")
+
+        self.root.protocol("WM_DELETE_WINDOW", self.on_close)
+        self.log(f"Scan continu illimité à partir du {date.today().isoformat()} (jusqu'à arrêt manuel).")
+        self.root.after(800, self.trigger_now)
+        self.root.mainloop()
+
+    def log(self, msg: str, tag: str = None):
+        if not self.root or not self.console:
+            return
+        def _append():
+            self.console.insert("end", msg + "\n", tag)
+            self.console.see("end")
+        self.root.after(0, _append)
+
+    def set_scan_state(self, active: bool, text: str):
+        self.scanning = active
+        if not self.root:
+            return
+        def _update():
+            self.status_lbl.config(text=text, fg="#F87171" if active else "#4ADE80")
+            if active:
+                self._pulse()
+            else:
+                self.border_frame.config(bg="#2A2A2A")
+        self.root.after(0, _update)
+
+    def _pulse(self):
+        if not self.scanning or not self.root:
+            return
+        self.pulse_state = not self.pulse_state
+        self.border_frame.config(bg="#EF4444" if self.pulse_state else "#F59E0B")
+        self.root.after(350, self._pulse)
+
+    def _highlight_browser_border(self, active: bool):
+        js = (
+            "if(document.body){document.body.style.outline='6px solid #ef4444';document.body.style.outlineOffset='-6px';}"
+            if active
+            else "if(document.body){document.body.style.outline='none';}"
+        )
+        try:
+            self.browser_win.evaluate_js(js)
+        except Exception:
+            pass
+
+    def trigger_now(self):
+        if self.scanning:
+            self.log("Un scan continu est déjà en cours.", "warn")
+            return
+        self.stop_requested = False
+        threading.Thread(target=self.run_continuous_scan, daemon=True).start()
+
+    def request_stop(self):
+        self.stop_requested = True
+        self.set_scan_state(False, "Arrêté — Cliquez sur Démarrer pour reprendre")
+        self.log("Arrêt manuel demandé.", "warn")
+
+    def run_continuous_scan(self):
+        if self.scanning or self.stop_requested:
+            return
+
+        current = date.today()
+        is_first = True
+        self.set_scan_state(True, f"Scan continu en cours (depuis {current.strftime('%d/%m/%Y')})...")
+        self.log(f"\n--- Démarrage du scan continu depuis {current.isoformat()} ---")
+
+        try:
+            while not self.stop_requested:
+                d_str = current.isoformat()
+                self.set_scan_state(True, f"Vérification du {current.strftime('%d/%m/%Y')}...")
+                url = (
+                    f"{HOTEL_BASE}?invalidateEngineCache=true"
+                    f"&arrivalDate={d_str}&nights=1"
+                    f"&selectedAdultCount=1&selectedChildCount=0&showSearch=true"
+                )
+                try:
+                    self.browser_win.load_url(url)
+                except Exception as e:
+                    self.log(f"{d_str} : erreur navigation ({e})", "err")
+                    break
+
+                time.sleep(2.0 if is_first else 1.2)
+                is_first = False
+                deadline = time.time() + 8.0
+                text = ""
+
+                while time.time() < deadline and not self.stop_requested:
+                    self._highlight_browser_border(True)
+                    try:
+                        res = self.browser_win.evaluate_js("document.body ? document.body.innerText : ''")
+                    except Exception:
+                        res = ""
+
+                    if res:
+                        text = res
+                        lower = text.lower()
+                        if "restreint" in lower or "quelque chose dans le comportement" in lower:
+                            break
+                        if re.search(r"\d+[.,]?\d*\s*€\s*/\s*séjour", text, flags=re.IGNORECASE):
+                            break
+                    time.sleep(0.35)
+
+                if self.stop_requested:
+                    break
+
+                if "restreint" in text.lower() or "quelque chose dans le comportement" in text.lower():
+                    self.log(f"{d_str} : blocage DataDome détecté (validez le captcha à gauche puis cliquez Démarrer).", "err")
+                    break
+
+                prices = extract_room_prices(text)
+                if prices:
+                    lowest = min(prices)
+                    if lowest < TARGET_PRICE:
+                        self.log(f"{d_str} : {lowest:.2f} €  <-- ALERTE < {TARGET_PRICE:.0f} €", "alert")
+                        try:
+                            notification.notify(
+                                title=f"Hôtel Virgina < {TARGET_PRICE:.0f} €",
+                                message=f"{d_str} à {lowest:.2f} €",
+                                timeout=10,
+                            )
+                        except Exception:
+                            pass
+                    else:
+                        self.log(f"{d_str} : {lowest:.2f} €")
+                else:
+                    self.log(f"{d_str} : aucune disponibilité ou tarif non lu", "warn")
+
+                current += timedelta(days=1)
+        finally:
+            self._highlight_browser_border(False)
+            self.set_scan_state(False, "Arrêté — Cliquez sur Démarrer pour relancer depuis aujourd'hui")
+
+    def on_close(self):
+        self.stop_requested = True
+        try:
+            self.browser_win.destroy()
+        except Exception:
+            pass
+        self.root.destroy()
+
+
+if __name__ == "__main__":
+    sw, sh = get_screen_size()
+    margin_x = max(40, (sw - 1040) // 2)
+    top_y = max(60, (sh - 560) // 2)
+
+    today_start = date.today()
+    first_url = (
+        f"{HOTEL_BASE}?invalidateEngineCache=true"
+        f"&arrivalDate={today_start.isoformat()}&nights=1"
+        f"&selectedAdultCount=1&selectedChildCount=0&showSearch=true"
+    )
+
+    browser_win = webview.create_window(
+        "Vignette — Hôtel Virgina",
+        url=first_url,
+        x=margin_x,
+        y=top_y,
+        width=440,
+        height=560,
+        resizable=True,
+    )
+
+    controller = VeilleController(browser_win, sw, sh)
+    threading.Thread(target=controller.start_tk_ui, daemon=True).start()
+    webview.start()
+'@ | Set-Content -Path "$repoDir\veille_virgina_app.pyw" -Encoding UTF8
+
+Start-Process "$env:LOCALAPPDATA\Programs\Python\Python312\pythonw.exe" -ArgumentList "`"$repoDir\veille_virgina_app.pyw`""
