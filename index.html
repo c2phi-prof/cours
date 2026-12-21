@@ -393,7 +393,7 @@ const GH_PAGES = new Set(["https-github.com-c2phi-prof-play", "home", "machine",
 function ghFix(o) { for (const [id, p] of Object.entries(o)) { const m = p?.meta; if (m?.source !== "github") continue; if (!GH_PAGES.has(m.repo) || !m.path) { delete o[id]; continue; } m.viewUrl = "https://c2phi-prof.github.io/" + encodeURIComponent(m.repo) + "/" + m.path.split("/").map(encodeURIComponent).join("/"); } return o; }
 // Dossier Drive « QCM » (C2phi > Docs > QCM) : ses pages HTML comptent comme Questionnaires
 const QCM_DIRS = new Set(["1mby8KTdvfea0g8bZYYnL74yQbLlQG9MI"]);
-const typeOf = m => m && m.mimeType === M.html && QCM_DIRS.has(m.parentId) ? "form" : kind(m?.mimeType);
+const typeOf = m => m && m.mimeType === M.html && (QCM_DIRS.has(m.parentId) || m.qcm) ? "form" : kind(m?.mimeType);
 const badgeOf = id => isGh(id) ? "GitHub" : meta(id).source === "youtube" ? "Vidéo" : meta(id).source === "link" ? "Lien" : meta(id).source === "agenda" ? (meta(id).classe || "Cours") : TLAB[typeOf(meta(id))];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -466,6 +466,7 @@ function pinOf(id) {
   const f = meta(id); const p = P[id] || (P[id] = {boards: [], vis: "private", saved: Date.now()});
   p.meta = {title: f.title || "", mimeType: f.mimeType || "", viewUrl: f.viewUrl || "", owner: f.owner || "", ownerName: f.ownerName || "", modifiedTime: f.modifiedTime || "", createdTime: f.createdTime || "", description: f.description || "", snippet: f.snip || f.snippet || "", parentId: f.parentId || ""};
   if (f.source) Object.assign(p.meta, {source: f.source, repo: f.repo || "", path: f.path || ""});
+  if (f.qcm) p.meta.qcm = true;
   const cv = covers.get(id); if (cv) p.cover = {color: cv.color || null, img: cv.img || null, page: !!cv.page};
   return p;
 }
