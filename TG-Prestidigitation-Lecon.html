@@ -664,7 +664,8 @@
       background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
       color: #0f172a;
       font-weight: 700;
-      border-bottom: 2px solid #eab308;
+      border-bottom: none;
+      text-decoration: none;
       box-shadow: 0 2px 8px rgba(234, 179, 8, 0.28);
       cursor: pointer;
     }
@@ -766,6 +767,10 @@
     .kw-popover-bubble.open {
       display: flex;
     }
+
+    /* Bulle ouverte au clic : un clic n'importe où dedans la ferme (plus de croix) */
+    .kw-popover-bubble { cursor: pointer; }
+    .kw-popover-close { display: none !important; }
 
     @keyframes popBubbleIn {
       from { opacity: 0; transform: translateY(6px) scale(0.96); }
@@ -4212,12 +4217,8 @@ if (window.LM.lesson.base !== 'billets') {
         if (kwBubble) kwBubble.classList.remove('open');
       }
 
-      document.getElementById('kw-popover-close')?.addEventListener('click', closeKeywordBubble);
-      document.addEventListener('click', (e) => {
-        if (!kwBubble || !kwBubble.classList.contains('open')) return;
-        if (kwBubble.contains(e.target) || e.target.closest('.hidden-kw')) return;
-        closeKeywordBubble();
-      });
+      // La bulle reste affichée jusqu'à un clic n'importe où dans la bulle.
+      kwBubble?.addEventListener('click', (e) => { e.stopPropagation(); closeKeywordBubble(); });
 
       function openKeywordBubble(kwEl) {
         if (!kwBubble || !kwEl) return;
@@ -9462,7 +9463,7 @@ if (window.LM.lesson.base !== 'billets') {
 (function () {
   // Quand un mot-clé s'allume, son information apparaît un instant en surimpression,
   // puis s'efface progressivement avec le temps et avec le défilement de l'écran.
-  const HOLD = 1400, FADE = 3200, SCROLL_FADE = 260;
+  const HOLD = 2400, FADE = 3200, SCROLL_FADE = 260;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let known = new Set();
   function flash(kw) {
