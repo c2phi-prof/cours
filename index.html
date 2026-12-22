@@ -57,7 +57,7 @@ header.hid{transform:translateY(-110%)}
 .chips button[aria-pressed=true]{background:var(--chipon);color:var(--chiponink)}
 .chips .sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
 main{max-width:1600px;margin:0 auto;padding:14px 12px 60px}
-#feed{display:flex;gap:16px;align-items:flex-start}
+#feed{display:flex;gap:16px;align-items:flex-start;overflow-anchor:none}
 .col{flex:1;display:flex;flex-direction:column;gap:18px}
 .pin{position:relative}
 .cover{position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--chip);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
@@ -451,7 +451,9 @@ function subscribePrivate() {
     db.collection(PRIV + "boards").onSnapshot(s => { const o = {}; s.docs.forEach(d => o[d.id] = clone(d.data())); if (s.docs.length || !s.metadata?.fromCache) { B = o; if (E) renderSoon(); } }, () => {})
   ];
 }
-let rs; function renderSoon() { clearTimeout(rs); rs = setTimeout(() => { if (document.querySelector(".edit")) return; if (S.view !== "feed") renderBoards(); else if (isLocal()) renderLocal(); else refreshMarks(); }, 150); }
+let rs, lastSig = ""; function renderSoon() { clearTimeout(rs); rs = setTimeout(() => { if (document.querySelector(".edit")) return; if (S.view !== "feed") renderBoards(); else if (isLocal()) { const sig = feedSig(); if (sig === lastSig && $("#feed .pin")) return; lastSig = sig; renderLocal(); } else refreshMarks(); }, 150); }
+// Empreinte de ce qu'affiche le fil : s'il n'a pas changé, inutile de tout redessiner
+function feedSig() { try { return JSON.stringify([E, S.by, S.type, S.q, S.tags, S.tmode, S.group, S.vis, S.src, MSEL.size, covers.size, E ? P : PP, E ? B : PB, E ? TG : PTG]); } catch { return String(Math.random()); } }
 
 // Pages HTML découpées en morceaux (<id>, <id>__1, <id>__2…) pour dépasser la limite d'un document
 const PCH = 90000;
@@ -614,16 +616,22 @@ function cardHTML(id) {
     '<div class="meta"><span class="av" style="background:hsl(' + hash(f.ownerName || own || f.ownerInitial || "") % 360 + ' 55% 45%)">' + esc(((f.ownerName || own || f.ownerInitial || "?")[0]).toUpperCase()) + "</span>" + esc(f.ownerName ? f.ownerName.split(" ")[0] : own.split("@")[0]) + (own || f.ownerName ? " · " : "") + esc(S.by === "created" ? "créé le " + fmtDate(f.createdTime || f.modifiedTime) : fmtDate(f.modifiedTime)) + "</div>";
 }
 const wro = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty("--s", e.contentRect.width / (e.target.classList.contains("wide") ? 1280 : 640))));
+// Aperçu miniature : la page ne peut ni prendre le focus ni faire défiler le fil (sinon l'app s'ouvre plus bas que le haut de page)
+const GUARD = "<script>(function(){try{var n=function(){};HTMLElement.prototype.focus=n;SVGElement.prototype.focus=n;Element.prototype.scrollIntoView=n;Element.prototype.scrollIntoViewIfNeeded=n;}catch(e){}})();<\/script>";
+function guarded(h) { const m = h.match(/<head[^>]*>/i) || h.match(/<html[^>]*>/i); return m ? h.slice(0, m.index + m[0].length) + GUARD + h.slice(m.index + m[0].length) : (/^\s*<!doctype[^>]*>/i.test(h) ? h.replace(/^\s*<!doctype[^>]*>/i, x => x + GUARD) : GUARD + h); }
 async function hydrate(el, id) {
   const frames = el.querySelectorAll("iframe[data-web]"); if (!frames.length) return;
   const html = await loadHtml(id);
   if (!html) return;
   await new Promise(r => requestAnimationFrame(() => r()));
-  frames.forEach(f => { if (!f.isConnected) return; const wv = f.closest(".web"); f.srcdoc = wv && hasDemo(html) ? withDemo(html) : html; if (wv) wro.observe(wv); });
+  frames.forEach(f => { if (!f.isConnected) return; const wv = f.closest(".web"); f.srcdoc = wv ? guarded(hasDemo(html) ? withDemo(html) : html) : html; if (wv) wro.observe(wv); });
 }
-function makeCard(id) { const a = document.createElement("article"); a.className = "pin" + (MSEL.has(id) ? " picked" : ""); a.dataset.id = id; a.innerHTML = cardHTML(id); hydrate(a, id); return a; }
+// Les aperçus de pages ne se préparent que quand la vignette arrive à l'écran
+const hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { hio.unobserve(e.target); const id = e.target.dataset.hid; delete e.target.dataset.hid; hydrate(e.target, id); } }), {rootMargin: "300px 0px"});
+function hydrateLazy(el, id) { if (!el.querySelector("iframe[data-web]")) return; el.dataset.hid = id; hio.observe(el); }
+function makeCard(id) { const a = document.createElement("article"); a.className = "pin" + (MSEL.has(id) ? " picked" : ""); a.dataset.id = id; a.innerHTML = cardHTML(id); hydrateLazy(a, id); return a; }
 function addCard(id) { if (!cols.length) layout(true); const c = makeCard(id); shortest().appendChild(c); if (E) io.observe(c); }
-function rerender(id) { document.querySelectorAll('.pin[data-id="' + CSS.escape(id) + '"]').forEach(el => { if (el.querySelector(".edit")) return; el.innerHTML = cardHTML(id); hydrate(el, id); }); }
+function rerender(id) { document.querySelectorAll('.pin[data-id="' + CSS.escape(id) + '"]').forEach(el => { if (el.querySelector(".edit")) return; el.innerHTML = cardHTML(id); hydrateLazy(el, id); }); }
 function refreshMarks() { document.querySelectorAll(".pin[data-id]").forEach(el => rerender(el.dataset.id)); }
 
 const byRank = src => (a, b) => ((src[a].rank ?? -1) - (src[b].rank ?? -1)) || ((src[b].saved || 0) - (src[a].saved || 0));
@@ -665,11 +673,20 @@ function renderLocal() {
     return true;
   }).sort(byOrder(src));
   tagBar(); if (S.group) return renderGroups(ids);
+  const keepY = scrollY;
   S.gen++; order = ids; cols = []; $("#feed").innerHTML = ""; layout(true);
-  ids.forEach(addCard);
+  LQ = ids.slice(); addBatch(keepY + innerHeight * 2);
+  if (keepY && USER_SCROLLED) scrollTo(0, keepY);
   if (!ids.length) status(E ? "Aucune épingle" : (Object.keys(PP).length ? "Rien ici" : "Bientôt des vignettes"), E ? "Épingle des fichiers depuis « Tout Drive » avec « Enregistrer » ou le tag Public." : (Object.keys(PP).length ? "Aucune vignette ne correspond." : "Aucune vignette publique pour l'instant.")); else status();
 }
 
+// Vignettes du fil local ajoutées par lots : d'abord celles de l'écran, les suivantes au fil du défilement
+let LQ = [];
+function addBatch(minBottom) {
+  if (!LQ.length) return;
+  const feed = $("#feed"); let n = 0;
+  while (LQ.length && (n < ncols() * 2 || (feed.getBoundingClientRect().bottom + scrollY) < (minBottom || innerHeight * 2))) { addCard(LQ.shift()); n++; if (n > 400) break; }
+}
 const queue = []; let running = 0; const FORCE = new Set();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); enqueue(e.target.dataset.id); } }), {rootMargin: "600px"});
 async function enqueue(id) {
@@ -1285,7 +1302,7 @@ function renderTagGroups() {
     el.innerHTML = '<div class="collage">' + picks.map((id, i) => gcell(id, i === 0)).join("") + (picks.length < 3 ? '<div></div>'.repeat(3 - picks.length) : "") + "</div>" +
       '<h3><i style="background:' + esc(tagColor(t)) + '"></i>' + esc(t) + "</h3><p>" + ids.length + " vignette" + (ids.length > 1 ? "s" : "") + (sum ? " · " + esc(sum) : "") + "</p>";
     el.onclick = () => { S.tags = [t]; showFeed(); renderLocal(); scrollTo(0, 0); };
-    g.appendChild(el); if (picks[0]) hydrate(el, picks[0]);
+    g.appendChild(el); if (picks[0]) hydrateLazy(el, picks[0]);
   }
   if ($("#gman")) $("#gman").onclick = () => tagManager();
   tagBar();
@@ -1415,7 +1432,14 @@ function reset() {
   if (isLocal()) { renderLocal(); return; }
   S.gen++; S.token = null; S.done = false; S.loading = false; loadMore.retried = 0; order = []; cols = []; $("#feed").innerHTML = ""; layout(true); loadMore();
 }
-const sio = new IntersectionObserver(es => { if (es[0].isIntersecting) loadMore(); }, {rootMargin: "1200px"}); sio.observe($("#sentinel"));
+// À l'ouverture : toujours le haut de la page, tant que la personne n'a pas fait défiler elle-même
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+let USER_SCROLLED = false;
+{ const mark = () => { USER_SCROLLED = true; }; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t => addEventListener(t, mark, {passive: true, once: true}));
+  addEventListener("scroll", () => { if (!USER_SCROLLED && scrollY) scrollTo(0, 0); }, {passive: true});
+  setTimeout(() => { USER_SCROLLED = true; }, 12000); scrollTo(0, 0); }
+const sio = new IntersectionObserver(es => { if (es[0].isIntersecting) { if (isLocal() && LQ.length) moreLocal(); else loadMore(); } }, {rootMargin: "1200px"}); sio.observe($("#sentinel"));
+function moreLocal() { addBatch(scrollY + innerHeight * 3); requestAnimationFrame(() => { const r = $("#sentinel").getBoundingClientRect(); if (LQ.length && r.top < innerHeight + 1200) moreLocal(); }); }
 function checkSentinel() { const r = $("#sentinel").getBoundingClientRect(); if (r.top < innerHeight + 1200) loadMore(); }
 
 /* ---------- collages ---------- */
