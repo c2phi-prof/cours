@@ -664,7 +664,8 @@
       background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
       color: #0f172a;
       font-weight: 700;
-      border-bottom: 2px solid #eab308;
+      border-bottom: none;
+      text-decoration: none;
       box-shadow: 0 2px 8px rgba(234, 179, 8, 0.28);
       cursor: pointer;
     }
@@ -766,6 +767,10 @@
     .kw-popover-bubble.open {
       display: flex;
     }
+
+    /* Bulle ouverte au clic : un clic n'importe où dedans la ferme (plus de croix) */
+    .kw-popover-bubble { cursor: pointer; }
+    .kw-popover-close { display: none !important; }
 
     @keyframes popBubbleIn {
       from { opacity: 0; transform: translateY(6px) scale(0.96); }
@@ -2623,6 +2628,38 @@
     .mg-tog { display: block; margin: 4px auto 0; }
     @keyframes mgPulse { 50% { transform: scale(1.07); } }
     .mg-wrap [hidden] { display: none !important; }
+    /* Refonte : le tour présenté comme une carte, choix compacts à côté */
+    .mg-wrap.mg-play { max-width: 1040px; font-size: 16px; }
+    .mg-board { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+    .mg-board.mg-solo { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin: 0 auto; }
+    @media (max-width: 820px) { .mg-board { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+    .mg-tcard { position: relative; background: #fffdf7; border: 1px solid #d9c9a3; border-radius: 20px; padding: 34px 16px 34px; box-shadow: 0 10px 28px rgba(60,40,10,.14), inset 0 0 0 6px #fffdf7, inset 0 0 0 7px #e9dcc0; }
+    .mg-corner { position: absolute; z-index: 3; display: flex; gap: 3px; align-items: baseline; line-height: 1; font: 800 15px/1 Georgia, serif; color: #7c2d12; pointer-events: none; }
+    .mg-corner i { font-style: normal; font-size: 14px; }
+    .mg-corner.tl { top: 11px; left: 18px; }
+    .mg-corner.br { bottom: 11px; right: 18px; transform: rotate(180deg); }
+    .mg-tcard .mg-trick { position: relative; margin: 0; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid #eadfca; }
+    .mg-tcard .mg-trick img { display: block; width: 100%; height: clamp(230px, 32vw, 360px); max-height: none; object-fit: contain; border-radius: 0; background: #fff; padding: 10px 10px 64px; box-sizing: border-box; }
+    .mg-tcard .mg-trick figcaption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 26px 16px 12px; background: linear-gradient(to top, rgba(28,20,8,.92), rgba(28,20,8,.72) 60%, rgba(28,20,8,0)); color: #fff; text-align: left; gap: 3px; }
+    .mg-tcard .mg-trick figcaption b { font: 700 clamp(1.25rem, 2.4vw, 1.55rem)/1.15 Georgia, 'Times New Roman', serif; }
+    .mg-tcard .mg-trick figcaption span { font-size: .85rem; color: #f3e8d2; }
+    .mg-tcard .mg-sit { margin: 14px 6px 6px; font-size: clamp(1.08rem, 1.7vw, 1.22rem); line-height: 1.5; font-style: normal; color: #1f2937; }
+    .mg-tcard .mg-ask { margin: 6px 6px 0; font-size: .9rem; }
+    .mg-tcard .mg-trick.mg-inv img { height: auto; padding: 0; object-fit: initial; }
+    .mg-tcard .mg-trick.mg-inv figcaption { position: static; background: #2b2113; padding: 10px 14px; }
+    .mg-side { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .mg-side .mg-h { margin: 4px 0 2px; font-size: 1rem; }
+    .mg-side .mg-hand { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mg-side .mg-card { flex-direction: row; gap: 6px; padding: 6px 11px; border-radius: 999px; border-width: 1.5px; font-size: .9rem; min-height: 36px; text-align: left; width: auto; }
+    .mg-side .mg-card:hover { transform: none; box-shadow: 0 2px 8px rgba(15,23,42,.1); }
+    .mg-side .mg-card .mg-ico { font-size: 1.05rem; }
+    .mg-side .mg-card b { font-size: .88rem; font-weight: 700; }
+    .mg-side .mg-card small { display: none; }
+    .mg-desc { min-height: 1.3em; margin: 2px 2px 8px; font-size: .86rem; color: var(--muted); font-style: italic; }
+    .mg-side .mg-actions { justify-content: flex-start; margin: 10px 0 4px; }
+    .mg-side .mg-btn { padding: 8px 16px; font-size: .92rem; }
+    .mg-side .mg-msg { text-align: left; }
+    .mg-side .mg-msg.ok p { font-size: 1rem; line-height: 1.5; }
 </style>
   <style>
     /* Ajouts : sélecteur de leçon, vidéos, questionnaires, gestionnaire (le style d'origine est inchangé) */
@@ -3102,7 +3139,8 @@
     @media (prefers-reduced-motion: reduce) { .mm-fab, .mm-ico { animation: none; } }
     html.lesson-pager .lesson-track { overflow-x: hidden !important; scroll-snap-type: none !important; touch-action: pan-y pinch-zoom; overscroll-behavior-x: contain; }
     html.lesson-pager .lesson-slide { will-change: transform; }
-    #lesson-track .kw-discovery-bar, #lesson-track .kw-demo-play { display: none !important; }
+    #lesson-track .kw-discovery-bar, #lesson-track .kw-demo-play, #lesson-track .para-toolbar { display: none !important; }
+    .qz-marks, .qz-note { display: none !important; }
     .reading-section { background: var(--surface); border-radius: 18px; padding: 28px clamp(18px, 5vw, 56px) 34px; margin: 28px auto; max-width: 860px; box-shadow: 0 6px 24px rgba(15,23,42,.08); font-size: 1.04rem; line-height: 1.7; color: var(--body-ink); }
     .reading-section h2 { font-size: clamp(1.45rem, 3.4vw, 1.9rem); margin: 0 0 18px; line-height: 1.25; }
     .reading-section h3 { font-size: 1.22rem; margin: 30px 0 10px; color: var(--accent); line-height: 1.3; }
@@ -4179,12 +4217,8 @@ if (window.LM.lesson.base !== 'billets') {
         if (kwBubble) kwBubble.classList.remove('open');
       }
 
-      document.getElementById('kw-popover-close')?.addEventListener('click', closeKeywordBubble);
-      document.addEventListener('click', (e) => {
-        if (!kwBubble || !kwBubble.classList.contains('open')) return;
-        if (kwBubble.contains(e.target) || e.target.closest('.hidden-kw')) return;
-        closeKeywordBubble();
-      });
+      // La bulle reste affichée jusqu'à un clic n'importe où dans la bulle.
+      kwBubble?.addEventListener('click', (e) => { e.stopPropagation(); closeKeywordBubble(); });
 
       function openKeywordBubble(kwEl) {
         if (!kwBubble || !kwEl) return;
@@ -4216,6 +4250,9 @@ if (window.LM.lesson.base !== 'billets') {
         if (!meterBar) return;
         const kws = Array.from(wrapper.querySelectorAll('.hidden-kw'));
         const total = kws.length;
+        // 👍 👎 ❓ seulement là où une barre d'évaluation est affichée
+        const paraTools = wrapper.querySelector(':scope > .para-toolbar');
+        if (paraTools) paraTools.style.display = total === 0 ? 'none' : '';
         if (total === 0) {
           meterBar.style.display = 'none';
           return;
@@ -8736,7 +8773,7 @@ if (window.LM.lesson.base !== 'billets') {
     function start() { order = shuffle(ROUNDS.map((_, i) => i)); round = 0; score = 0; lives = 3; streak = 0; found = []; render(); }
     function options(map, good) { return shuffle([good].concat(shuffle(Object.keys(map).filter((k) => k !== good)).slice(0, 3))); }
     function card(kind, k, d) {
-      return `<button type="button" class="mg-card mg-${kind}" data-kind="${kind}" data-k="${k}"><span class="mg-ico">${d[0]}</span><b>${d[1]}</b><small>${d[2]}</small></button>`;
+      return `<button type="button" class="mg-card mg-${kind}" data-kind="${kind}" data-k="${k}" data-d="${d[2]}" title="${d[2]}"><span class="mg-ico">${d[0]}</span><b>${d[1]}</b><small>${d[2]}</small></button>`;
     }
     function puzzle() {
       let t = '';
@@ -8752,17 +8789,23 @@ if (window.LM.lesson.base !== 'billets') {
       selP = selC = null; hinted = false; tries = 0;
       r._p = options(P, r.p); r._c = options(C, r.c);
       host.innerHTML = '';
-      _append(el(`<div class="mg-wrap">
+      const suit = ['♠', '♥', '♦', '♣'][round % 4], num = round + 1;
+      _append(el(`<div class="mg-wrap mg-play">
         <div class="mg-top">${hud()}${puzzle()}</div>
-        <div class="mg-stage">
-          <figure class="mg-trick"><img src="${r.img}" alt="${r.title}"><figcaption><b>${r.title}</b><span>${r.src}</span></figcaption></figure>
-          <p class="mg-sit">${r.situation}</p>
-          <p class="mg-ask">Combinez la ruse du magicien 🎩 et le mécanisme de l\u2019esprit 🧠 qui expliquent ce tour.</p>
-        </div>
-        <h4 class="mg-h">🎩 La ruse du magicien</h4><div class="mg-hand" data-row="p">${r._p.map((k) => card('p', k, P[k])).join('')}</div>
-        <h4 class="mg-h">🧠 Le mécanisme de l\u2019esprit</h4><div class="mg-hand" data-row="c">${r._c.map((k) => card('c', k, C[k])).join('')}</div>
-        <div class="mg-actions"><button type="button" class="mg-btn mg-hint">🔎 Indice (−30)</button><button type="button" class="mg-btn mg-go" disabled>✨ Combiner</button></div>
-        <div class="mg-msg" aria-live="polite"></div></div>`));
+        <div class="mg-board">
+          <article class="mg-tcard">
+            <span class="mg-corner tl">${num}<i>${suit}</i></span><span class="mg-corner br">${num}<i>${suit}</i></span>
+            <figure class="mg-trick"><img src="${r.img}" alt="${r.title}"><figcaption><b>${r.title}</b><span>${r.src}</span></figcaption></figure>
+            <p class="mg-sit">${r.situation}</p>
+            <p class="mg-ask">Combinez la ruse du magicien 🎩 et le mécanisme de l\u2019esprit 🧠 qui expliquent ce tour.</p>
+          </article>
+          <div class="mg-side">
+            <h4 class="mg-h">🎩 La ruse du magicien</h4><div class="mg-hand" data-row="p">${r._p.map((k) => card('p', k, P[k])).join('')}</div><p class="mg-desc" data-for="p"></p>
+            <h4 class="mg-h">🧠 Le mécanisme de l\u2019esprit</h4><div class="mg-hand" data-row="c">${r._c.map((k) => card('c', k, C[k])).join('')}</div><p class="mg-desc" data-for="c"></p>
+            <div class="mg-actions"><button type="button" class="mg-btn mg-hint">🔎 Indice (−30)</button><button type="button" class="mg-btn mg-go" disabled>✨ Combiner</button></div>
+            <div class="mg-msg" aria-live="polite"></div>
+          </div>
+        </div></div>`));
       host.querySelectorAll('.mg-card').forEach((b) => b.addEventListener('click', () => pick(b)));
       host.querySelector('.mg-go').addEventListener('click', combine);
       host.querySelector('.mg-hint').addEventListener('click', hint);
@@ -8788,6 +8831,7 @@ if (window.LM.lesson.base !== 'billets') {
       const fig = host.querySelector('.mg-trick'); const img = fig.querySelector('img');
       const cards = Array.from(host.querySelectorAll('.mg-h,.mg-hand,.mg-actions'));
       cards.forEach((x) => x.hidden = true); host.querySelector('.mg-ask').hidden = true;
+      const board = host.querySelector('.mg-board'); board?.classList.add('mg-solo'); host.querySelectorAll('.mg-desc').forEach((x) => x.hidden = true);
       fig.classList.add('mg-inv');
       const scene = document.createElement('div'); scene.className = 'mg-scene'; img.replaceWith(scene); scene.appendChild(img);
       scene.insertAdjacentHTML('beforeend', XRAY);
@@ -8813,6 +8857,7 @@ if (window.LM.lesson.base !== 'billets') {
         panel.appendChild(el(`<p class="mg-invok">${skipped ? 'Voici la vue en coupe du dispositif.' : '🩻 Truc percé ! +' + gain + (miss === 0 && !lamp ? ' (enquête parfaite).' : '.')} Combinez maintenant la ruse et le mécanisme.</p>`));
         panel.appendChild(tog); typo(panel);
         cards.forEach((x) => x.hidden = false); host.querySelector('.mg-ask').hidden = false;
+        board?.classList.remove('mg-solo'); host.querySelectorAll('.mg-desc').forEach((x) => x.hidden = false);
         host.querySelector('.mg-hud').outerHTML = hud();
         setTimeout(() => host.querySelector('.mg-h')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 600);
       };
@@ -8853,6 +8898,7 @@ if (window.LM.lesson.base !== 'billets') {
       host.querySelectorAll(`.mg-card[data-kind="${kind}"]`).forEach((x) => x.classList.remove('sel'));
       b.classList.add('sel');
       if (kind === 'p') selP = b.dataset.k; else selC = b.dataset.k;
+      const desc = host.querySelector(`.mg-desc[data-for="${kind}"]`); if (desc) desc.textContent = b.dataset.d || '';
       host.querySelector('.mg-go').disabled = !(selP && selC);
     }
     function hint() {
@@ -9417,7 +9463,7 @@ if (window.LM.lesson.base !== 'billets') {
 (function () {
   // Quand un mot-clé s'allume, son information apparaît un instant en surimpression,
   // puis s'efface progressivement avec le temps et avec le défilement de l'écran.
-  const HOLD = 1400, FADE = 3200, SCROLL_FADE = 260;
+  const HOLD = 2400, FADE = 3200, SCROLL_FADE = 260;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let known = new Set();
   function flash(kw) {
