@@ -932,10 +932,10 @@ function renderBoards() {
   if (S.view === "groups") return renderTagGroups();
   const v = $("#bview"); if (S.view === "feed") return; const BM = boardsMap();
   if (S.board) {
-    const ids = pinsIn(S.board); const b = BM[S.board] || {name: "Collection"}; const bv = b.vis || "private";
+    const all = pinsIn(S.board); const ids = all.filter(typeOk); const b = BM[S.board] || {name: "Collection"}; const bv = b.vis || "private";
     v.innerHTML = '<div class="bhead"><button class="plainico" id="bback" aria-label="Retour">←</button><h2>' + esc(b.name) + '</h2><span class="cnt" style="color:var(--mute)">' + ids.length + " épingle" + (ids.length > 1 ? "s" : "") + "</span>" +
       (E ? '<button class="vis ' + bv + '" id="bvis">' + VLAB[bv] + '</button><span class="grow"></span><button class="btn" id="bsel">Sélectionner</button><button class="btn" id="bexp">Exporter</button><button class="btn" id="bren">Renommer</button><button class="btn" id="bdel">Supprimer</button>' : "") +
-      '</div><div class="mini" id="bgrid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div>' + (ids.length ? "" : '<p style="color:var(--mute)">Rien pour l\'instant.</p>');
+      '</div><div class="mini" id="bgrid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div>' + (ids.length ? "" : '<p style="color:var(--mute)">' + (all.length ? "Aucune vignette de ce type dans cette collection." : "Rien pour l\'instant.") + '</p>');
     const g = $("#bgrid");
     for (const id of ids) { const c = makeCard(id); g.appendChild(c); c.querySelectorAll(".desc,.meta,.tags").forEach(x => x.style.display = "flex"); if (E) io.observe(c); }
     $("#bback").onclick = () => { S.board = null; renderBoards(); };
@@ -952,7 +952,7 @@ function renderBoards() {
   v.innerHTML = '<div class="bhead"><h2>' + (E ? "Toutes les collections" : "Collections") + '</h2><span class="grow"></span>' + (E ? '<button class="btn" id="imp">Importer JSON</button><button class="btn" id="exp">Exporter JSON</button><button class="btn pri" id="nbb">Créer une collection</button>' : "") + '</div><div id="boards"></div>' + (bs.length ? "" : '<p style="color:var(--mute)">' + (E ? "Aucune collection. Crée-en une ou utilise « Enregistrer » sur une vignette." : "Aucune collection publique pour l'instant.") + "</p>");
   const g = $("#boards");
   for (const [bid, b] of bs) {
-    const ids = pinsIn(bid); const cells = [];
+    const ids = pinsIn(bid).filter(typeOk); const cells = [];
     for (const id of ids.slice(0, 3)) { const c = cover(id); const k = kind(meta(id).mimeType); cells.push(c?.img ? "background-image:url(" + c.img + ")" : "background:" + (c?.page ? "#fff" : c?.color || TCOL[k])); }
     while (cells.length < 3) cells.push("");
     const el = document.createElement("button"); el.className = "board";
@@ -1410,7 +1410,11 @@ function chips() {
 }
 $("#by").innerHTML = BY.map(([v, l]) => '<option value="' + v + '">↕ ' + l + "</option>").join(""); $("#by").value = S.by;
 $("#by").onchange = e => { S.by = e.target.value; if (S.view !== "feed") showFeed(); reset(); scrollTo(0, 0); };
-$("#types").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (!b) return; S.type = b.dataset.type; if (E && S.type === "video" && !isLocal()) S.src = "pinned"; chips(); showFeed(); reset(); scrollTo(0, 0); });
+$("#types").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (!b) return; S.type = b.dataset.type;
+  // Dans les collections, le filtre de type s'applique sans quitter la collection choisie
+  if (S.view === "boards") { chips(); renderBoards(); return; }
+  if (E && S.type === "video" && !isLocal()) S.src = "pinned"; chips(); showFeed(); reset(); scrollTo(0, 0); });
+const typeOk = id => S.type === "all" || typeOf(meta(id)) === S.type;
 $("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.src) S.src = b.dataset.src; if (b.dataset.type) S.type = b.dataset.type; if (b.dataset.vis) S.vis = b.dataset.vis; chips(); showFeed(); reset(); });
 $("#sform").onsubmit = e => { e.preventDefault(); S.q = $("#q").value.trim(); showFeed(); reset(); };
 $("#q").addEventListener("search", () => { if (!$("#q").value && S.q) { S.q = ""; reset(); } });
