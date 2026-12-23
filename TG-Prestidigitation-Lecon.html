@@ -2660,6 +2660,21 @@
     .mg-side .mg-btn { padding: 8px 16px; font-size: .92rem; }
     .mg-side .mg-msg { text-align: left; }
     .mg-side .mg-msg.ok p { font-size: 1rem; line-height: 1.5; }
+    /* Gravure à gauche, texte du tour à droite ; les choix passent dessous */
+    .mg-wrap.mg-play { container-type: inline-size; }
+    .mg-play .mg-board, .mg-play .mg-board.mg-solo { grid-template-columns: minmax(0, 1fr); max-width: none; gap: 18px; }
+    .mg-tcard .mg-trick img { height: auto; max-height: 420px; padding: 10px; }
+    .mg-tcard .mg-trick figcaption { position: static; background: #2b2113; padding: 10px 14px; }
+    .mg-tcard .mg-trick.mg-inv img { max-height: none; padding: 0; }
+    .mg-txt { min-width: 0; }
+    .mg-txt .mg-msg.ok { text-align: left; margin: 12px 0 0; }
+    .mg-txt .mg-msg.ok p { font-size: 1rem; line-height: 1.5; }
+    .mg-side .mg-actions, .mg-side .mg-msg { grid-column: 1 / -1; }
+    @container (min-width: 560px) {
+      .mg-tcard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+      .mg-tcard .mg-sit { margin-top: 2px; }
+      .mg-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 22px; }
+    }
 </style>
   <style>
     /* Ajouts : sélecteur de leçon, vidéos, questionnaires, gestionnaire (le style d'origine est inchangé) */
@@ -8796,12 +8811,12 @@ if (window.LM.lesson.base !== 'billets') {
           <article class="mg-tcard">
             <span class="mg-corner tl">${num}<i>${suit}</i></span><span class="mg-corner br">${num}<i>${suit}</i></span>
             <figure class="mg-trick"><img src="${r.img}" alt="${r.title}"><figcaption><b>${r.title}</b><span>${r.src}</span></figcaption></figure>
-            <p class="mg-sit">${r.situation}</p>
-            <p class="mg-ask">Combinez la ruse du magicien 🎩 et le mécanisme de l\u2019esprit 🧠 qui expliquent ce tour.</p>
+            <div class="mg-txt"><p class="mg-sit">${r.situation}</p>
+            <p class="mg-ask">Combinez la ruse du magicien 🎩 et le mécanisme de l\u2019esprit 🧠 qui expliquent ce tour.</p></div>
           </article>
           <div class="mg-side">
-            <h4 class="mg-h">🎩 La ruse du magicien</h4><div class="mg-hand" data-row="p">${r._p.map((k) => card('p', k, P[k])).join('')}</div><p class="mg-desc" data-for="p"></p>
-            <h4 class="mg-h">🧠 Le mécanisme de l\u2019esprit</h4><div class="mg-hand" data-row="c">${r._c.map((k) => card('c', k, C[k])).join('')}</div><p class="mg-desc" data-for="c"></p>
+            <div class="mg-col"><h4 class="mg-h">🎩 La ruse du magicien</h4><div class="mg-hand" data-row="p">${r._p.map((k) => card('p', k, P[k])).join('')}</div><p class="mg-desc" data-for="p"></p></div>
+            <div class="mg-col"><h4 class="mg-h">🧠 Le mécanisme de l\u2019esprit</h4><div class="mg-hand" data-row="c">${r._c.map((k) => card('c', k, C[k])).join('')}</div><p class="mg-desc" data-for="c"></p></div>
             <div class="mg-actions"><button type="button" class="mg-btn mg-hint">🔎 Indice (−30)</button><button type="button" class="mg-btn mg-go" disabled>✨ Combiner</button></div>
             <div class="mg-msg" aria-live="polite"></div>
           </div>
@@ -8931,6 +8946,7 @@ if (window.LM.lesson.base !== 'billets') {
         host.querySelector('.mg-top').innerHTML = hud() + puzzle();
         typo(msg);
         host.querySelector('.mg-next').addEventListener('click', () => { round++; render(); });
+        host.querySelector('.mg-txt').appendChild(msg); host.querySelector('.mg-ask').hidden = true;
         msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } else {
         streak = 0; lives--;
